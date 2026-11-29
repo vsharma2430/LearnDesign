@@ -11,6 +11,21 @@ A strong interview answer should cover more than endpoint names. It should expla
 5. How compatibility is maintained as the API evolves.
 6. How latency, errors, and traffic are measured.
 
+### Learning objectives
+
+By the end of this lesson, you should be able to:
+
+- choose an API style from the required interaction pattern;
+- define resource contracts and predictable HTTP behavior;
+- handle retries, concurrency, pagination, and partial failures;
+- protect APIs with validation and fine-grained authorization;
+- evolve a public or internal contract without silently breaking consumers; and
+- explain API choices using trade-offs rather than personal preference.
+
+### Suggested study flow
+
+Read the fundamentals and REST sections first. Then study at least one RPC or GraphQL section, followed by idempotency, versioning, security, and observability. During practice, write a request, response, error, and retry example for each design you propose.
+
 ```mermaid
 flowchart LR
     C[Client] --> GW[Gateway / Edge]
@@ -107,6 +122,17 @@ This distinction matters operationally. A synchronous API makes the caller wait 
 | WebSocket | Long-lived bidirectional stream | Interactive real-time sessions | Connection scale and backpressure |
 | Webhook | Server-initiated callback | External notifications | Authentication and retries |
 
+### Decision snapshot
+
+| Requirement | Preferred starting point |
+|---|---|
+| External resource CRUD | REST |
+| One UI needs multiple projections of related data | GraphQL |
+| High-frequency typed service-to-service calls | gRPC |
+| Producer should not wait for downstream workflows | Events |
+| Client and server exchange live updates | WebSocket or server streaming |
+| External service should receive a later notification | Webhook |
+
 ```mermaid
 sequenceDiagram
     participant C as Client
@@ -121,7 +147,7 @@ sequenceDiagram
 **REST vs GraphQL vs gRPC**
 
 | Dimension | REST | GraphQL | gRPC |
-|---|---:|---:|---:|
+|---|---|---|---|
 | Payload | JSON, usually larger | JSON, selected fields | Protobuf, compact |
 | Browser support | Native | Native | Limited |
 | Cache support | Excellent with HTTP semantics | Custom or application-level | Application-level |
@@ -161,6 +187,16 @@ A good REST contract feels predictable even when a developer has not read the im
 | `POST /orders/123/cancellations` | `DELETE /orders/123` | Cancellation is a state transition with domain meaning |
 
 Use plural nouns, lowercase paths, stable IDs, and consistent query parameters. Do not expose table names or internal implementation classes.
+
+```text
+GET    /orders/123
+POST   /orders
+PATCH  /orders/123
+POST   /orders/123/cancellations
+GET    /users/123/orders?status=OPEN&limit=20
+```
+
+Prefer collection and item URLs for resource discovery. Use a sub-resource or domain action only when the nested operation or state transition has distinct semantics.
 
 ### PUT versus PATCH
 
@@ -617,6 +653,23 @@ flowchart TD
     S --> SDK[Generated SDK]
     S --> T[Contract Tests]
     S --> M[Mock Server]
+```
+
+```yaml
+paths:
+  /orders/{orderId}:
+    get:
+      parameters:
+        - name: orderId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Order found
+        "404":
+          description: Order not found
 ```
 
 | Artifact | What it helps |

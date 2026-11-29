@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <meta name="description" content="A practical, self-paced path through networking, operating systems, databases, high-level design, and low-level design.">
+    <title>System Design Learning Path</title>
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/styles.css">
+    <script src="assets/app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <nav class="top-nav" aria-label="Main navigation">
+        <a class="brand" href="#top" aria-label="System Design Learning Path home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M16 3.5 27 9.75v12.5L16 28.5 5 22.25V9.75L16 3.5Z" stroke="currentColor" stroke-width="1.7"/>
+              <path d="m5.5 10 10.5 6 10.5-6M16 16v12" stroke="currentColor" stroke-width="1.7"/>
+              <circle cx="16" cy="16" r="2.1" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="brand-name">System Design <span>/ Learn</span></span>
+        </a>
+        <details class="nav-menu" open>
+          <summary aria-label="Open navigation menu">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <path d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </summary>
+          <div class="nav-links">
+            <a href="#tracks">Learning tracks</a>
+            <a href="#study-plan">12-week plan</a>
+            <a href="#study-loops">Study loops</a>
+            <a class="repo-link" href="https://github.com/vsharma2430/LearnDesign" target="_blank" rel="noreferrer">View repository <span aria-hidden="true">↗</span></a>
+            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+              <svg class="theme-icon theme-icon-moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.6 8.6 0 1 0 20.2 15.1Z"/></svg>
+              <svg class="theme-icon theme-icon-sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+              <span class="theme-label">Theme</span>
+            </button>
+          </div>
+        </details>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero page-width" id="top" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> A practical path to better design</p>
+          <h1 id="page-title">Understand the building blocks.<br><span>Design the whole system.</span></h1>
+          <p class="hero-description">A structured, self-paced study path from engineering fundamentals to architecture and object-oriented design. Learn the ideas, compare trade-offs, and practise explaining your decisions.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#tracks">Explore the learning tracks <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="https://github.com/vsharma2430/LearnDesign/blob/main/README.md" target="_blank" rel="noreferrer">Read the repository guide <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hero-note"><span class="note-icon" aria-hidden="true">i</span> For learning and interview preparation. Follow the links to the source lessons and practice material.</div>
+        </div>
+        <div class="hero-art" aria-label="A simplified diagram showing fundamentals connecting to system design">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="diagram-card diagram-core">
+            <span class="diagram-kicker">SYSTEM DESIGN</span>
+            <span class="diagram-glyph" aria-hidden="true">⌘</span>
+            <span class="diagram-caption">Make the trade-offs<br>make sense.</span>
+          </div>
+          <div class="diagram-card diagram-node node-network"><span class="node-icon" aria-hidden="true">↔</span><span>Network</span></div>
+          <div class="diagram-card diagram-node node-database"><span class="node-icon" aria-hidden="true">▤</span><span>Data</span></div>
+          <div class="diagram-card diagram-node node-architecture"><span class="node-icon" aria-hidden="true">◈</span><span>Architecture</span></div>
+          <span class="art-spark spark-one" aria-hidden="true">✳</span>
+          <span class="art-spark spark-two" aria-hidden="true">·</span>
+        </div>
+      </section>
+
+      <section class="overview-strip page-width" aria-label="Learning path overview">
+        <div class="overview-intro"><span class="overview-label">THE LEARNING PATH</span><span>From fundamentals to design practice</span></div>
+        <div class="overview-stat"><strong>5</strong><span>learning tracks</span></div>
+        <div class="overview-stat"><strong>80</strong><span>guided modules</span></div>
+        <div class="overview-stat"><strong>12</strong><span>suggested weeks</span></div>
+      </section>
+
+      <section class="tracks-section page-width section-space" id="tracks" aria-labelledby="tracks-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">THE LIBRARY</p>
+            <h2 id="tracks-heading">Choose a track. Build your foundation.</h2>
+            <p class="section-description">Start with the fundamentals, then connect them to high-level architecture and low-level design. The repo's lessons, roadmaps, practice exercises, and interview prompts connect the ideas.</p>
+          </div>
+          <div class="library-tools">
+            <label class="search-box">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.3 4.3"/></svg>
+              <span class="visually-hidden">Search tracks and modules</span>
+              <input id="track-search" type="search" placeholder="Search topics or modules…" autocomplete="off">
+              <kbd>/</kbd>
+            </label>
+            <button class="text-button" id="roadmap-toggle" type="button" aria-expanded="false">Expand roadmaps</button>
+          </div>
+        </div>
+        <p class="search-status" id="search-status" role="status" aria-live="polite"></p>
+
+        <div class="track-grid" id="track-grid">
+          <article class="track-card track-network" data-track="network" id="network-track">
+            <div class="track-topline"><span class="track-icon" aria-hidden="true">↔</span><span class="track-step">01 · FOUNDATIONS</span></div>
+            <h3>Networking</h3>
+            <p class="track-summary">Follow a request across the network, from addressing and transport to modern web communication.</p>
+            <div class="topic-list" aria-label="Networking topics">
+              <span>Network foundations</span><span>IP addressing &amp; routing</span><span>TCP / UDP</span><span>DNS</span><span>HTTP / HTTPS</span><span>Modern communication protocols</span><span>Networking for system design</span>
+            </div>
+            <details class="roadmap">
+              <summary><span>Browse 8 modules</span><span class="summary-arrow" aria-hidden="true">⌄</span></summary>
+              <ol class="module-list">
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/network/01-network-foundations/lessons.md" target="_blank" rel="noreferrer">Network Foundations</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/network/02-ip-addressing-and-routing/lessons.md" target="_blank" rel="noreferrer">IP Addressing and Routing</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/network/03-transport-layer/lessons.md" target="_blank" rel="noreferrer">Transport Layer</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/network/04-dns/lessons.md" target="_blank" rel="noreferrer">DNS</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/network/05-http-and-https/lessons.md" target="_blank" rel="noreferrer">HTTP and HTTPS</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/network/06-modern-web-communication/lessons.md" target="_blank" rel="noreferrer">Modern Web Communication</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/network/07-networking-for-system-design/lessons.md" target="_blank" rel="noreferrer">Networking for System Design</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/network/08-interview-preparation/lessons.md" target="_blank" rel="noreferrer">Interview Preparation</a></li>
+              </ol>
+              <a class="roadmap-source" href="https://github.com/vsharma2430/LearnDesign/blob/main/topics/network.md" target="_blank" rel="noreferrer">Open networking roadmap <span aria-hidden="true">↗</span></a>
+            </details>
+          </article>
+
+          <article class="track-card track-os" data-track="os" id="os-track">
+            <div class="track-topline"><span class="track-icon" aria-hidden="true">⌘</span><span class="track-step">02 · FOUNDATIONS</span></div>
+            <h3>Operating systems</h3>
+            <p class="track-summary">Understand how programs run, share resources, communicate, and recover from failure.</p>
+            <div class="topic-list" aria-label="Operating system topics">
+              <span>Processes &amp; threads</span><span>Scheduling</span><span>Synchronization</span><span>Deadlocks</span><span>Memory management</span><span>IPC</span><span>File systems &amp; I/O</span><span>Concurrency &amp; Linux</span>
+            </div>
+            <details class="roadmap">
+              <summary><span>Browse 11 modules</span><span class="summary-arrow" aria-hidden="true">⌄</span></summary>
+              <ol class="module-list">
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/os/01-core-concepts/lessons.md" target="_blank" rel="noreferrer">Core Concepts</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/os/02-processes-and-threads/lessons.md" target="_blank" rel="noreferrer">Processes and Threads</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/os/03-cpu-scheduling/lessons.md" target="_blank" rel="noreferrer">CPU Scheduling</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/os/04-synchronization-and-concurrency/lessons.md" target="_blank" rel="noreferrer">Synchronization and Concurrency</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/os/05-deadlocks/lessons.md" target="_blank" rel="noreferrer">Deadlocks</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/os/06-memory-management/lessons.md" target="_blank" rel="noreferrer">Memory Management</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/os/07-inter-process-communication/lessons.md" target="_blank" rel="noreferrer">Inter-Process Communication</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/os/08-file-systems-and-storage/lessons.md" target="_blank" rel="noreferrer">File Systems and Storage</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/os/09-input-output-systems/lessons.md" target="_blank" rel="noreferrer">Input/Output Systems</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/os/10-concurrency-and-parallelism/lessons.md" target="_blank" rel="noreferrer">Concurrency and Parallelism</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/os/11-linux-and-interview-preparation/lessons.md" target="_blank" rel="noreferrer">Linux and Interview Preparation</a></li>
+              </ol>
+              <a class="roadmap-source" href="https://github.com/vsharma2430/LearnDesign/blob/main/topics/os.md" target="_blank" rel="noreferrer">Open OS roadmap <span aria-hidden="true">↗</span></a>
+            </details>
+          </article>
+
+          <article class="track-card track-sql" data-track="sql" id="sql-track">
+            <div class="track-topline"><span class="track-icon" aria-hidden="true">▤</span><span class="track-step">03 · FOUNDATIONS</span></div>
+            <h3>SQL &amp; databases</h3>
+            <p class="track-summary">Model data, write clear queries, reason about transactions, and explore ways to scale.</p>
+            <div class="topic-list" aria-label="SQL and database topics">
+              <span>Relational design</span><span>Normalization</span><span>Transactions &amp; isolation</span><span>Indexing</span><span>Query optimization</span><span>Database scaling</span><span>SQL queries &amp; joins</span><span>Interview patterns</span>
+            </div>
+            <details class="roadmap">
+              <summary><span>Browse 11 modules</span><span class="summary-arrow" aria-hidden="true">⌄</span></summary>
+              <ol class="module-list">
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/sql/01-database-fundamentals-and-architecture/lessons.md" target="_blank" rel="noreferrer">Database Fundamentals and Architecture</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/sql/02-relational-database-design/lessons.md" target="_blank" rel="noreferrer">Relational Database Design</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/sql/03-transactions-and-concurrency/lessons.md" target="_blank" rel="noreferrer">Transactions and Concurrency</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/sql/04-indexing/lessons.md" target="_blank" rel="noreferrer">Indexing</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/sql/05-query-optimization-basics/lessons.md" target="_blank" rel="noreferrer">Query Optimization Basics</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/sql/06-database-scaling/lessons.md" target="_blank" rel="noreferrer">Database Scaling</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/sql/07-sql-query-basics/lessons.md" target="_blank" rel="noreferrer">SQL Query Basics</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/sql/08-sql-filtering-and-aggregation/lessons.md" target="_blank" rel="noreferrer">SQL Filtering and Aggregation</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/sql/09-sql-joins/lessons.md" target="_blank" rel="noreferrer">SQL Joins</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/sql/10-advanced-sql/lessons.md" target="_blank" rel="noreferrer">Advanced SQL</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/sql/11-sql-optimization-and-interview-preparation/lessons.md" target="_blank" rel="noreferrer">SQL Optimization and Interview Preparation</a></li>
+              </ol>
+              <a class="roadmap-source" href="https://github.com/vsharma2430/LearnDesign/blob/main/topics/sql.md" target="_blank" rel="noreferrer">Open database roadmap <span aria-hidden="true">↗</span></a>
+            </details>
+          </article>
+
+          <article class="track-card track-hld" data-track="hld" id="hld-track">
+            <div class="track-topline"><span class="track-icon" aria-hidden="true">◈</span><span class="track-step">04 · ARCHITECTURE</span></div>
+            <h3>High-level design</h3>
+            <p class="track-summary">Connect architecture components and distributed-systems concepts to real constraints and trade-offs.</p>
+            <div class="topic-list" aria-label="High-level design topics">
+              <span>Scalability &amp; availability</span><span>Caching &amp; messaging</span><span>Storage &amp; data</span><span>Distributed systems</span><span>Architecture patterns</span><span>Reliability</span><span>Trade-offs</span>
+            </div>
+            <details class="roadmap">
+              <summary><span>Browse 34 modules</span><span class="summary-arrow" aria-hidden="true">⌄</span></summary>
+              <ol class="module-list">
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/hld/01-hld-introduction-to-system-design/lessons.md" target="_blank" rel="noreferrer">Introduction to System Design</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/hld/02-hld-core-system-design-concepts/lessons.md" target="_blank" rel="noreferrer">Core System Design Concepts</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/hld/03-hld-networking-fundamentals/lessons.md" target="_blank" rel="noreferrer">Networking Fundamentals</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/hld/04-hld-load-balancing/lessons.md" target="_blank" rel="noreferrer">Load Balancing</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/hld/05-hld-api-design/lessons.md" target="_blank" rel="noreferrer">API Design</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/hld/06-hld-api-infrastructure/lessons.md" target="_blank" rel="noreferrer">API Infrastructure</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/hld/07-hld-api-security/lessons.md" target="_blank" rel="noreferrer">API Security</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/hld/08-hld-rate-limiting-and-traffic-management/lessons.md" target="_blank" rel="noreferrer">Rate Limiting and Traffic Management</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/hld/09-hld-communication-patterns/lessons.md" target="_blank" rel="noreferrer">Communication Patterns</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/hld/10-hld-messaging-systems/lessons.md" target="_blank" rel="noreferrer">Messaging Systems</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/hld/11-hld-real-time-systems/lessons.md" target="_blank" rel="noreferrer">Real-Time Systems</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/hld/12-hld-caching/lessons.md" target="_blank" rel="noreferrer">Caching</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/hld/13-hld-content-delivery-and-media/lessons.md" target="_blank" rel="noreferrer">Content Delivery and Media</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/hld/14-hld-database-fundamentals-and-storage-engines/lessons.md" target="_blank" rel="noreferrer">Database Fundamentals and Storage Engines</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/hld/15-hld-database-read-and-write-scaling/lessons.md" target="_blank" rel="noreferrer">Database Read and Write Scaling</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/hld/16-hld-storage-systems/lessons.md" target="_blank" rel="noreferrer">Storage Systems</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/hld/17-hld-search-systems/lessons.md" target="_blank" rel="noreferrer">Search Systems</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/hld/18-hld-system-design-tradeoffs/lessons.md" target="_blank" rel="noreferrer">System Design Trade-offs</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/hld/19-hld-distributed-systems-fundamentals/lessons.md" target="_blank" rel="noreferrer">Distributed Systems Fundamentals</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/hld/20-hld-failure-handling/lessons.md" target="_blank" rel="noreferrer">Failure Handling</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/hld/21-hld-high-availability-and-disaster-recovery/lessons.md" target="_blank" rel="noreferrer">High Availability and Disaster Recovery</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/hld/22-hld-time-and-ordering/lessons.md" target="_blank" rel="noreferrer">Time and Ordering</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/hld/23-hld-coordination-and-consensus/lessons.md" target="_blank" rel="noreferrer">Coordination and Consensus</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/hld/24-hld-distributed-transactions/lessons.md" target="_blank" rel="noreferrer">Distributed Transactions</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/hld/25-hld-data-structures-for-scale/lessons.md" target="_blank" rel="noreferrer">Data Structures for Scale</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/hld/26-hld-architectural-patterns/lessons.md" target="_blank" rel="noreferrer">Architectural Patterns</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/hld/27-hld-microservices-patterns/lessons.md" target="_blank" rel="noreferrer">Microservices Patterns</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/hld/28-hld-domain-driven-design/lessons.md" target="_blank" rel="noreferrer">Domain-Driven Design</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/hld/29-hld-multi-tenancy/lessons.md" target="_blank" rel="noreferrer">Multi-Tenancy</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/hld/30-hld-big-data-processing/lessons.md" target="_blank" rel="noreferrer">Big Data Processing</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/hld/31-hld-observability/lessons.md" target="_blank" rel="noreferrer">Observability</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/hld/32-hld-advanced-security/lessons.md" target="_blank" rel="noreferrer">Advanced Security</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/hld/33-hld-system-design-interview-preparation/lessons.md" target="_blank" rel="noreferrer">System Design Interview Preparation</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/hld/34-hld-deep-dive-study-additions/lessons.md" target="_blank" rel="noreferrer">Deep-Dive Study Additions</a></li>
+              </ol>
+              <a class="roadmap-source" href="https://github.com/vsharma2430/LearnDesign/blob/main/hld/README.md" target="_blank" rel="noreferrer">Open HLD roadmap <span aria-hidden="true">↗</span></a>
+            </details>
+          </article>
+
+          <article class="track-card track-lld" data-track="lld" id="lld-track">
+            <div class="track-topline"><span class="track-icon" aria-hidden="true">⌗</span><span class="track-step">05 · IMPLEMENTATION</span></div>
+            <h3>Low-level design</h3>
+            <p class="track-summary">Practise modeling software with clear responsibilities, design principles, patterns, and clean code.</p>
+            <div class="topic-list" aria-label="Low-level design topics">
+              <span>OOP</span><span>Class relationships</span><span>Design principles</span><span>UML</span><span>Design patterns</span><span>Concurrency</span><span>Error handling</span><span>Clean code</span>
+            </div>
+            <details class="roadmap">
+              <summary><span>Browse 16 modules</span><span class="summary-arrow" aria-hidden="true">⌄</span></summary>
+              <ol class="module-list">
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/lld/01-lld-introduction/README.md" target="_blank" rel="noreferrer">LLD Introduction</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/lld/02-oop-fundamentals/README.md" target="_blank" rel="noreferrer">OOP Fundamentals</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/lld/03-class-relationships/README.md" target="_blank" rel="noreferrer">Class Relationships</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/lld/04-design-principles/README.md" target="_blank" rel="noreferrer">Design Principles</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/lld/05-solid-principles/README.md" target="_blank" rel="noreferrer">SOLID Principles</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/lld/06-uml-diagrams/README.md" target="_blank" rel="noreferrer">UML Diagrams</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/lld/07-patterns-introduction/README.md" target="_blank" rel="noreferrer">Design Patterns Introduction</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/lld/08-creational-patterns/README.md" target="_blank" rel="noreferrer">Creational Patterns</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/lld/09-structural-patterns/README.md" target="_blank" rel="noreferrer">Structural Patterns</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/lld/10-behavioral-patterns/README.md" target="_blank" rel="noreferrer">Behavioral Patterns</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/lld/11-architecture-practical-patterns/README.md" target="_blank" rel="noreferrer">Architectural and Practical Patterns</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/lld/12-concurrency-thread-safety/README.md" target="_blank" rel="noreferrer">Concurrency and Thread Safety</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/lld/13-error-handling-reliability/README.md" target="_blank" rel="noreferrer">Error Handling and Reliability</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/lld/14-dependency-extensibility/README.md" target="_blank" rel="noreferrer">Dependency Management and Extensibility</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/lld/15-clean-code/README.md" target="_blank" rel="noreferrer">Clean Code for LLD</a></li>
+                <li><a href="https://github.com/vsharma2430/LearnDesign/blob/main/lld/16-interview-approach/README.md" target="_blank" rel="noreferrer">LLD Interview Approach</a></li>
+              </ol>
+              <a class="roadmap-source" href="https://github.com/vsharma2430/LearnDesign/blob/main/lld/README.md" target="_blank" rel="noreferrer">Open LLD roadmap <span aria-hidden="true">↗</span></a>
+            </details>
+          </article>
+        </div>
+        <div class="no-results" id="no-results" hidden>
+          <span aria-hidden="true">⌕</span>
+          <strong>No matching topics found</strong>
+          <p>Try a different search, such as “caching”, “threads”, or “SQL”.</p>
+        </div>
+      </section>
+
+      <section class="study-section page-width section-space" id="study-plan" aria-labelledby="plan-heading">
+        <div class="section-heading plan-heading">
+          <div>
+            <p class="eyebrow">A SUGGESTED ROUTE</p>
+            <h2 id="plan-heading">A steady 12-week study plan.</h2>
+            <p class="section-description">Adjust the pace to fit your goals. Build understanding in layers, then practise bringing the pieces together.</p>
+          </div>
+          <a class="text-link" href="https://github.com/vsharma2430/LearnDesign/blob/main/README.md#suggested-timeline" target="_blank" rel="noreferrer">See the full guide <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="timeline">
+          <article class="phase-card">
+            <span class="phase-number">01</span><div class="phase-meta"><span>WEEKS 1–3</span><h3>Engineering foundations</h3></div>
+            <p>Build networking fundamentals, operating-system concepts, and relational data and transaction basics.</p>
+            <div class="phase-tags"><span>Networking</span><span>Operating systems</span><span>SQL</span></div>
+          </article>
+          <article class="phase-card">
+            <span class="phase-number">02</span><div class="phase-meta"><span>WEEKS 4–6</span><h3>Core system design</h3></div>
+            <p>Connect load balancing, APIs, traffic management, storage, caching, and messaging to real constraints.</p>
+            <div class="phase-tags"><span>HLD foundations</span><span>Data</span><span>Trade-offs</span></div>
+          </article>
+          <article class="phase-card">
+            <span class="phase-number">03</span><div class="phase-meta"><span>WEEKS 7–9</span><h3>Distributed systems</h3></div>
+            <p>Explore consistency, failure handling, availability, recovery, architecture patterns, and observability.</p>
+            <div class="phase-tags"><span>Distributed systems</span><span>Reliability</span><span>Architecture</span></div>
+          </article>
+          <article class="phase-card">
+            <span class="phase-number">04</span><div class="phase-meta"><span>WEEKS 10–12</span><h3>Design practice</h3></div>
+            <p>Work through LLD, revisit challenging fundamentals, sketch designs, and practise interview explanations.</p>
+            <div class="phase-tags"><span>LLD</span><span>Practice</span><span>Interview prep</span></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="practice-section page-width section-space" id="study-loops" aria-labelledby="loops-heading">
+        <div class="practice-heading">
+          <p class="eyebrow">LEARN BY DOING</p>
+          <h2 id="loops-heading">Turn reading into design instincts.</h2>
+          <p class="section-description">Use a simple loop for each subject. Explain the why, look for the edge cases, and make the trade-offs explicit.</p>
+        </div>
+        <div class="loop-grid">
+          <article class="loop-card"><span class="loop-number">01</span><h3>Fundamentals</h3><p>Concept <span>→</span> worked example <span>→</span> edge cases <span>→</span> interview explanation</p></article>
+          <article class="loop-card"><span class="loop-number">02</span><h3>System design</h3><p>Concept <span>→</span> trade-offs <span>→</span> constraints <span>→</span> alternatives <span>→</span> validation</p></article>
+          <article class="loop-card"><span class="loop-number">03</span><h3>Low-level design</h3><p>Requirements <span>→</span> entities <span>→</span> interactions <span>→</span> edge cases <span>→</span> tests</p></article>
+          <article class="loop-card"><span class="loop-number">04</span><h3>SQL</h3><p>Model the data <span>→</span> write the query <span>→</span> check correctness <span>→</span> inspect performance</p></article>
+        </div>
+      </section>
+
+      <section class="closing-banner page-width" aria-label="Learning goals">
+        <div class="closing-mark" aria-hidden="true">✳</div>
+        <div><p class="eyebrow">THE GOAL</p><h2>Reason through the design,<br>not just recall the terminology.</h2></div>
+        <p>Connect fundamentals to architecture. Practise clear explanations. Get comfortable weighing real-world trade-offs.</p>
+        <a class="button button-light" href="#tracks">Pick a track <span aria-hidden="true">↑</span></a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner page-width">
+        <a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 3.5 27 9.75v12.5L16 28.5 5 22.25V9.75L16 3.5Z" stroke="currentColor" stroke-width="1.7"/><path d="m5.5 10 10.5 6 10.5-6M16 16v12" stroke="currentColor" stroke-width="1.7"/><circle cx="16" cy="16" r="2.1" fill="currentColor"/></svg></span><span class="brand-name">System Design <span>/ Learn</span></span></a>
+        <p>A learning companion for <a href="https://github.com/vsharma2430/LearnDesign" target="_blank" rel="noreferrer">LearnDesign</a>. Study with curiosity; verify ideas against the source material.</p>
+        <a class="back-to-top" href="#top">Back to top ↑</a>
+      </div>
+    </footer>
+  </body>
+</html>
