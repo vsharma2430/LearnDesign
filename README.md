@@ -4,6 +4,8 @@ A structured study path for software architecture, distributed systems, and inte
 
 This repository brings together practical notes, roadmaps, and modular exercises for both High-Level Design (HLD) and Low-Level Design (LLD). It is designed for engineers who want to strengthen architecture reasoning, design trade-offs, and object-oriented problem-solving.
 
+**Learning site:** [System Design Learning Path](https://vsharma2430.github.io/LearnDesign/) · [Site source](./site/). The site is deployed to GitHub Pages from the `site/` directory when changes are pushed to `main`.
+
 ## What this repo covers
 
 - **Networking:** network foundations, IP addressing and routing, TCP/UDP, DNS, HTTP/HTTPS, modern communication protocols, and networking for system design
@@ -15,6 +17,7 @@ This repository brings together practical notes, roadmaps, and modular exercises
 
 ## Repository map
 
+- [site/](./site/) — responsive learning website for browsing all study tracks and modules
 - [network/](./network) — numbered networking lessons, from fundamentals to interview preparation
 - [topics/network.md](./topics/network.md) — networking roadmap and topic checklist
 - [os/](./os) — numbered operating-systems lessons, from core concepts to Linux and interview preparation
