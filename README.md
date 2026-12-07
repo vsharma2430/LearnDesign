@@ -1,88 +1,84 @@
 # System Design Learning Repository
 
-A structured study path for software architecture, distributed systems, and interview preparation.
+[![GitHub Pages](https://img.shields.io/badge/GitHub-Pages-blue)](https://vsharma2430.github.io/LearnDesign/)
 
-This repository brings together practical notes, roadmaps, and modular exercises for both High-Level Design (HLD) and Low-Level Design (LLD). It is designed for engineers who want to strengthen architecture reasoning, design trade-offs, and object-oriented problem-solving.
+A structured learning repository for software engineers preparing for system design interviews or strengthening their architecture fundamentals.
 
-**Learning site:** [System Design Learning Path](https://vsharma2430.github.io/LearnDesign/) · [Site source](./site/). The site is deployed to GitHub Pages from the `site/` directory when changes are pushed to `main`.
+**[Open the interactive learning site](https://vsharma2430.github.io/LearnDesign/)**
 
-The site catalog is generated from `topics/*.md` and the matching lesson folders during deployment. To preview it locally, run `node scripts/build-site.mjs`, then serve the `site/` directory with a local web server. The lesson reader renders the repository Markdown and saves completed lessons in your browser.
+The site provides searchable lesson tracks, a Markdown reader, and browser-saved lesson progress. Its catalog is generated from `topics/*.md` and the matching lesson directories.
 
-## What this repo covers
+## Learning tracks
 
-- **Networking:** network foundations, IP addressing and routing, TCP/UDP, DNS, HTTP/HTTPS, modern communication protocols, and networking for system design
-- **Operating systems:** processes and threads, scheduling, synchronization, deadlocks, memory management, IPC, file systems, I/O, concurrency, and Linux
-- **SQL and databases:** relational design, normalization, transactions, isolation, indexing, query optimization, scaling, SQL queries, joins, and interview patterns
-- **High-Level Design (HLD):** scalability, availability, caching, messaging, storage, distributed systems, architecture, reliability, and trade-offs
-- **Low-Level Design (LLD):** OOP, class relationships, design principles, UML, design patterns, concurrency, error handling, and clean code
-- Lessons, roadmaps, practice exercises, and interview prompts to connect fundamentals with system design
+| Track | What you will learn | Start here |
+| --- | --- | --- |
+| Networking | Network foundations, routing, transport protocols, DNS, HTTP/HTTPS, and request flow | [Roadmap](./topics/network.md) · [Lessons](./network/) |
+| Operating systems | Processes, threads, scheduling, synchronization, memory, I/O, file systems, and Linux | [Roadmap](./topics/os.md) · [Lessons](./os/) |
+| SQL and databases | Relational modeling, transactions, indexing, query plans, joins, scaling, and SQL practice | [Roadmap](./topics/sql.md) · [Lessons](./sql/) |
+| High-Level Design | Scalability, availability, caching, storage, messaging, distributed systems, and architecture trade-offs | [Roadmap](./topics/hld.md) · [Modules](./hld/) |
+| Low-Level Design | OOP, relationships, SOLID principles, UML, design patterns, concurrency, and clean code | [Roadmap](./topics/lld.md) · [Modules](./lld/) |
 
-## Repository map
+## How to use this repository
 
-- [site/](./site/) — responsive learning website for browsing all study tracks and modules
-- [network/](./network) — numbered networking lessons, from fundamentals to interview preparation
-- [topics/network.md](./topics/network.md) — networking roadmap and topic checklist
-- [os/](./os) — numbered operating-systems lessons, from core concepts to Linux and interview preparation
-- [topics/os.md](./topics/os.md) — operating-systems roadmap and topic checklist
-- [sql/](./sql) — numbered database and SQL lessons, from relational fundamentals to query optimization
-- [topics/sql.md](./topics/sql.md) — database and SQL roadmap and topic checklist
-- [hld/](./hld) — HLD modules with lessons, mocks, and practice material
-- [topics/hld.md](./topics/hld.md) — HLD roadmap and topic checklist
-- [lld/](./lld) — LLD modules with lessons, mocks, and practice material
-- [topics/lld.md](./topics/lld.md) — LLD roadmap and topic checklist
+1. **Build your foundation.** Study networking, operating systems, and databases alongside one another.
+2. **Move to high-level design.** Learn how requirements become architecture, and compare alternatives for scalability and reliability.
+3. **Practice low-level design.** Model responsibilities and class interactions, then implement or test a small solution.
+4. **Use active recall.** Close the notes and explain the concept, draw the flow, and defend each design decision.
+5. **Repeat and revise.** Revisit weak areas through the roadmaps and interview-style prompts.
 
-## Recommended learning flow
+### 12-week study plan
 
-1. Build foundations with [networking](./network/), [operating systems](./os/), and [SQL and databases](./sql/). These tracks can be studied in parallel.
-2. Follow the [HLD roadmap](./topics/hld.md) and work through the modules in [hld/](./hld/) to learn how these foundations shape system architecture.
-3. Use the [LLD roadmap](./topics/lld.md) and [lld/](./lld/) to practice object-oriented modeling, patterns, and implementation-level design.
-4. For each topic, explain the core idea, compare trade-offs, and work through the linked practice or mock questions.
-5. Revisit topics with system-design scenarios and interview prompts to strengthen recall and communication.
+| Phase | Weeks | Focus |
+| --- | --- | --- |
+| Foundations | 1–3 | Networking, operating systems, relational design, transactions, and SQL |
+| Core architecture | 4–6 | APIs, load balancing, caching, storage, messaging, and traffic management |
+| Distributed systems | 7–9 | Consistency, failure handling, availability, consensus, observability, and architecture patterns |
+| Interview practice | 10–12 | HLD scenarios, LLD implementation, diagrams, mock prompts, and timed explanations |
 
-## Suggested timeline
+Adjust the pace to your background. The same topic can be revisited in several study loops:
 
-### Phase 1: Engineering foundations (Weeks 1-3)
-- Study networking fundamentals, including routing, transport protocols, DNS, and HTTP
-- Learn operating-system concepts such as processes, threads, memory, and synchronization
-- Practice relational modeling, SQL queries, and transaction fundamentals
+- **Fundamentals:** concept → example → edge cases → explanation
+- **HLD:** requirements → constraints → architecture → trade-offs → validation
+- **LLD:** requirements → entities → responsibilities → interactions → edge cases → tests
+- **SQL:** model the data → write the query → verify correctness → inspect performance
 
-### Phase 2: Core system design (Weeks 4-6)
-- Start HLD with system design fundamentals, networking, load balancing, APIs, and traffic management
-- Connect database fundamentals to storage, caching, messaging, and search
-- Practice identifying requirements, bottlenecks, and architectural trade-offs
+## Repository layout
 
-### Phase 3: Distributed systems and architecture (Weeks 7-9)
-- Study distributed systems, consistency, failure handling, availability, and disaster recovery
-- Explore architectural patterns, microservices, domain-driven design, and observability
-- Work through end-to-end design scenarios and explain decisions under constraints
+```text
+network/         Numbered networking lessons
+os/              Numbered operating-systems lessons
+sql/             Numbered database and SQL lessons
+hld/             High-level design modules, lessons, mocks, and practice
+lld/             Low-level design modules, lessons, and practice
+topics/          Roadmaps and topic checklists used to build the site catalog
+site/            Static learning-site source and generated content
+scripts/         Node.js script that builds the lesson catalog
+books/           Supplemental PDF study material
+```
 
-### Phase 4: Design practice and interview readiness (Weeks 10-12)
-- Complete LLD modules covering OOP, design principles, patterns, concurrency, and clean code
-- Revisit SQL, OS, networking, HLD, and LLD topics where you need more practice
-- Simulate interviews, refine diagrams, and prepare concise explanations
+## Run the learning site locally
 
-## Suggested study loops
+The site build has no third-party dependencies. Node.js 18 or newer is recommended.
 
-- Fundamentals loop: concept → worked example → edge cases → interview explanation
-- System design loop: concept → trade-offs → constraints → alternatives → validation
-- LLD loop: requirements → entities → responsibilities → interactions → edge cases → tests
-- SQL loop: model the data → write the query → check correctness → inspect performance
+```bash
+# From the repository root
+node scripts/build-site.mjs
 
-## Goals
+# Start a static server in another terminal
+cd site
+python3 -m http.server 4173
+```
 
-- Build a broad foundation across networking, operating systems, databases, HLD, and LLD
-- Understand how low-level fundamentals influence scalable system architecture
-- Improve confidence for software engineering and system design interviews
-- Practice reasoning over memorization
-- Connect theory with real-world software design decisions
+Open `http://localhost:4173/`. Run `node scripts/build-site.mjs` again whenever repository Markdown or module directories change.
 
-## Contributing and extending the repo
+GitHub Pages deployment is handled by [`.github/workflows/pages.yml`](./.github/workflows/pages.yml). Pushing changes to `main` rebuilds and deploys the `site/` directory.
 
-This repository is intended to grow with guided study and real-world design exercises. If you are adding new material, prefer:
+## Contributing
 
-- clear, structured notes
-- measurable learning objectives
-- practice prompts and trade-off analysis
-- short examples that reinforce the concept
+Contributions should make the material easier to understand and practice.
 
-A well-structured repo is most useful when each topic is easy to navigate and easy to revisit.
+- Add or update content in the appropriate `network/`, `os/`, `sql/`, `hld/`, or `lld/` module.
+- Keep lesson titles and numbering consistent with the surrounding track.
+- Include learning objectives, examples, trade-offs, and practice prompts where relevant.
+- Update the matching file in `topics/` when a roadmap or topic checklist changes.
+- Build the local site and check the changed pages before opening a pull request.
