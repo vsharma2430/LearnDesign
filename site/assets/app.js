@@ -8,6 +8,32 @@ const roadmapToggle = document.querySelector("#roadmap-toggle");
 const mobileNavigation = window.matchMedia("(max-width: 680px)");
 const themeKey = "learndesign-theme";
 
+const initializeRevisionDiagram = async () => {
+  const diagram = document.querySelector(".revision-flow .mermaid");
+  if (!diagram) return;
+
+  const showUnavailableMessage = (details = "") => {
+    const notice = document.createElement("p");
+    notice.className = "mermaid-render-error";
+    notice.setAttribute("role", "status");
+    notice.textContent = `Diagram preview unavailable; follow the revision steps above.${details}`;
+    diagram.replaceWith(notice);
+  };
+
+  if (!window.mermaid) {
+    showUnavailableMessage();
+    return;
+  }
+
+  try {
+    window.mermaid.initialize({ startOnLoad: false, theme: "neutral" });
+    await window.mermaid.run({ nodes: [diagram] });
+  } catch (error) {
+    const details = error instanceof Error ? ` ${error.message}` : "";
+    showUnavailableMessage(details);
+  }
+};
+
 const setTheme = (theme) => {
   root.dataset.theme = theme;
   themeToggle.setAttribute("aria-label", `Switch to ${theme === "dark" ? "light" : "dark"} theme`);
@@ -95,10 +121,6 @@ const initialize = async () => {
     const catalog = await response.json();
     trackGrid.innerHTML = catalog.tracks.map(renderTrack).join("");
 
-    const stats = document.querySelectorAll(".overview-stat strong");
-    stats[0].textContent = catalog.tracks.length;
-    stats[1].textContent = catalog.tracks.reduce((count, track) => count + track.modules.length, 0);
-
     searchInput.addEventListener("input", updateSearch);
     initializeRoadmaps();
   } catch (error) {
@@ -128,4 +150,5 @@ for (const link of document.querySelectorAll(".nav-links a")) {
   });
 }
 
+initializeRevisionDiagram();
 initialize();

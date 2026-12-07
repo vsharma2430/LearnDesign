@@ -6,7 +6,7 @@ A structured learning repository for software engineers preparing for system des
 
 **[Open the interactive learning site](https://vsharma2430.github.io/LearnDesign/)**
 
-The site provides searchable lesson tracks, a Markdown reader, and browser-saved lesson progress. Its catalog is generated from `topics/*.md` and the matching lesson directories.
+The concise landing page provides searchable lesson tracks and a revision loop; the mobile-friendly reader renders Markdown and Mermaid diagrams and saves lesson progress in the browser. Bootstrap and Mermaid are loaded from jsDelivr. The lesson catalog is generated from `topics/*.md` and the matching lesson directories.
 
 ## Learning tracks
 
