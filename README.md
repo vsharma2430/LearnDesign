@@ -6,6 +6,8 @@ This repository brings together practical notes, roadmaps, and modular exercises
 
 **Learning site:** [System Design Learning Path](https://vsharma2430.github.io/LearnDesign/) · [Site source](./site/). The site is deployed to GitHub Pages from the `site/` directory when changes are pushed to `main`.
 
+The site catalog is generated from `topics/*.md` and the matching lesson folders during deployment. To preview it locally, run `node scripts/build-site.mjs`, then serve the `site/` directory with a local web server. The lesson reader renders the repository Markdown and saves completed lessons in your browser.
+
 ## What this repo covers
 
 - **Networking:** network foundations, IP addressing and routing, TCP/UDP, DNS, HTTP/HTTPS, modern communication protocols, and networking for system design
