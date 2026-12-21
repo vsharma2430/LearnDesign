@@ -1,5 +1,21 @@
 # Class Relationships — Lessons
 
+## Chapter orientation
+
+> **The central question:** What does each relationship promise about knowledge, ownership, lifetime, or substitutability?
+
+Read a relationship as a claim about runtime behavior, not just as UML notation. For each link, ask who keeps the reference, whether either object can outlive the other, and what a caller may safely assume if an implementation is replaced.
+
+### Chapter map
+
+1. **Before choosing a relationship** — decide whether the link persists, owns, or substitutes.
+2. **Association, aggregation, and composition** — distinguish a lasting link from whole/part relationships with different lifetimes.
+3. **Dependency** — model temporary use without implying retained ownership.
+4. **Realization / implementation** — show how a concrete type fulfills a contract.
+5. **Generalization / inheritance** — require behavioral substitutability, not just shared code.
+6. **Selection and comparison** — check multiplicity, lifecycle, and dependency direction against the domain.
+
+
 Relationships describe how types collaborate. The best relationship is the one that matches runtime ownership, lifetime, and substitutability—not the one that makes the diagram look neat.
 
 This lesson covers the six core relationships that show up in design interviews and UML diagrams:
@@ -380,3 +396,22 @@ A strong answer sounds like this:
 > “I would choose composition when the part has no independent identity and is created and destroyed with the whole. I would choose aggregation when the whole contains references to parts that can still exist elsewhere. I would choose dependency when the usage is temporary and method-scoped. I would choose inheritance only when the subtype really satisfies the base contract; otherwise I prefer composition or an interface.”
 
 That phrasing demonstrates that you are reasoning about ownership, lifecycle, and substitutability—not just drawing arrows.
+
+
+## Worked example: an order and its line items
+
+Model `Order` as linked to `Customer` by association: both have identity and can exist independently. Model `Order` and its `LineItem` values as composition if the line items have no independent identity in this domain and are removed with the order. The order owns the operation that adds or removes a line item, so it can keep totals and item membership consistent. A catalog `Product`, by contrast, may be referenced by SKU; the order should preserve its own price snapshot rather than own the catalog product's lifecycle.
+
+If a requirement changes so line items are independently audited and retained after an order is archived, revisit that lifecycle assumption. UML diamonds do not enforce deletion or ownership by themselves. Tests should verify the actual behavior—for example, removing a line item updates the order total, while removing an order does not delete a separately managed product. Use a simple association instead of composition if the domain cannot justify lifecycle ownership.
+
+---
+
+## Chapter check
+
+Use the order example to check the relationship claims:
+
+1. Which objects can outlive one another, and which object controls each lifecycle?
+2. When is a persistent association different from a method-scoped dependency?
+3. What contract must a subtype preserve, and what runtime test would reveal a violation?
+
+If you can defend each UML link with a domain rule rather than a drawing convention, use [practice exercises](./practice.md) and [interview scenarios](./mock.md) to test the result.

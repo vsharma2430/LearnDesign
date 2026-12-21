@@ -6,6 +6,16 @@ Each module contains topic notes, interview-style prompts, and practice-oriented
 
 ## How to use this folder
 
+### Three-pass study method
+
+Treat each chapter like a short design book:
+
+1. **Orient:** read the chapter map and identify the system boundary.
+2. **Reason:** compare alternatives by asking what they optimize, what they cost, and how they fail.
+3. **Apply:** draw the request flow, state assumptions, and explain the design in plain language.
+
+After a chapter, do the practice set before looking at the reference answers. Then return to the chapter check and explain the decision again from memory.
+
 1. Start with the foundational modules and build terminology.
 2. Progress through the design topics in sequence.
 3. For each topic, read the lesson notes and answer the mock/practice questions without looking at the answer first.

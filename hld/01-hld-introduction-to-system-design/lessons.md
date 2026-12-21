@@ -1,5 +1,19 @@
 # Introduction to System Design
 
+## Chapter orientation
+
+> **The design question:** How do you turn a product request into a system that still behaves correctly as traffic, data, and failure grow?
+
+Treat the design as a chain of decisions: define the user-visible guarantee, trace the request and data, then add only the components needed to meet the constraints. A box diagram is the result of that reasoning, not the starting point.
+
+### Chapter map
+
+1. **What is System Design?** — Translate a product goal into requirements, boundaries, and quality targets.
+2. **HLD vs LLD vs Machine Coding** — Choose the right level of detail for architecture, implementation, or a working prototype.
+3. **How System Design is evaluated in interviews** — Show assumptions, alternatives, and failure behavior—not just components.
+4. **Quick revision checklist** — Rehearse the questions that reveal missing constraints.
+5. **Summary** — Carry the reasoning process into later design problems.
+
 ### Key topics
 - What is System Design?
 - HLD vs LLD vs Machine Coding
@@ -354,3 +368,24 @@ For this module, the key message is simple:
 This foundation will make the rest of the HLD modules much easier to understand.
 
 For a realistic mock interview walkthrough, refer to [mock.md](./mock.md).
+
+## Worked example: From checkout button to reliable order
+
+Suppose a checkout request reserves inventory, charges a payment provider, and creates an order. The high-level design names the owners and the path between them; the lower-level design specifies request fields, transaction boundaries, and retry behavior. If payment times out, the design must distinguish “not charged” from “charge outcome unknown” before the client retries.
+
+| Design view | Question to settle | Why it matters |
+|---|---|---|
+| High-level | Which service owns the order and which work is asynchronous? | Establishes boundaries and failure paths before implementation. |
+| Low-level | How is a repeated checkout request deduplicated? | Prevents a timeout retry from creating a second charge or order. |
+
+---
+
+## Chapter check
+
+Before moving on, answer these questions without relying on the wording of the lesson:
+
+1. For the checkout example, name the functional requirement and two non-functional targets.
+2. Explain what belongs on an HLD diagram and what belongs in an API or class-level design.
+3. Describe what the client should see when the payment provider times out after receiving a charge request.
+
+If you can state the core user journey, its most important guarantee, and one failure path, you have a useful starting design. Use [practice exercises](./practice.md) and [interview scenarios](./mock.md) to rehearse it.

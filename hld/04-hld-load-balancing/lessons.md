@@ -1,5 +1,25 @@
 # Load Balancing
 
+## Chapter orientation
+
+> **The design question:** How should requests be assigned to healthy backends when capacity, request cost, and failure are uneven?
+
+A load balancer can distribute work only among the targets it can see and measure. It is a traffic director, not extra application or database capacity; routing policy, health signals, and state placement must agree.
+
+### Chapter map
+
+1. **What are Load Balancers?** — Locate the routing decision and distinguish L4 from L7 behavior.
+2. **Load Balancing Algorithms** — Match a policy to request duration, capacity, and affinity.
+3. **DNS Load Balancing** — Use name resolution for coarse distribution with TTL limits in mind.
+4. **Anycast Routing** — Direct clients toward a network-announced nearby edge.
+5. **Global vs Regional Load Balancers** — Separate geographic steering from in-region backend selection.
+6. **Hardware vs Software Load Balancers** — Compare managed appliances with programmable software options.
+7. **Rendezvous Hashing** — Assign keys while limiting remapping as membership changes.
+8. **Health Checks (Active vs Passive)** — Decide how unhealthy targets are detected.
+9. **Sticky Sessions** — Understand the cost of affinity and the case for shared state.
+10. **Load Balancer Failover** — Plan for failure of the routing layer itself.
+11. **Load Shedding** — Protect critical work when demand exceeds safe capacity.
+
 Load balancing distributes incoming traffic across multiple backend servers so no single node becomes overloaded, unavailable, or a bottleneck. In production systems, it improves throughput, availability, fault tolerance, and user experience.
 
 At a high level, it sits in front of application servers, databases, caches, or even entire data centers and decides where to send each request based on health, capacity, geography, or routing policy.
@@ -550,3 +570,24 @@ The key interview idea is not to memorize terms but to explain the trade-offs:
 - failover and load shedding protect availability when systems approach overload
 
 When you can explain why a design decision is chosen and what trade-offs it introduces, you are already thinking like a strong system design candidate.
+
+## Worked example: A slow export beside quick reads
+
+Imagine two backends with equal capacity but very different request durations: most calls return quickly, while exports hold connections for seconds. Round robin can send a new export to a backend already tied up with long work. Least-connections may distribute that mix better, but it still does not know the true CPU or database cost of every request.
+
+| Policy | Useful when | Blind spot |
+|---|---|---|
+| Round robin | Requests and targets are roughly alike. | Ignores active work and service time. |
+| Least connections | Connections represent occupied capacity reasonably well. | Connection count may not reflect CPU, queue, or downstream saturation. |
+
+---
+
+## Chapter check
+
+Before moving on, answer these questions without relying on the wording of the lesson:
+
+1. When is round robin a sensible choice?
+2. Why can sticky sessions make backend distribution uneven?
+3. What should happen when every backend is unhealthy or saturated?
+
+Choose a routing algorithm from the work and signals it can observe; then explain how health checks and overload handling complement it. See [practice exercises](./practice.md) and [interview scenarios](./mock.md).

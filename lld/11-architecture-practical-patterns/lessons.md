@@ -1,5 +1,22 @@
 # Architectural and Practical Patterns — Lesson Notes
 
+## Chapter orientation
+
+> **The central question:** Where should each decision live as a request crosses presentation, application, domain, and infrastructure boundaries?
+
+Architectural patterns are useful when they clarify dependency direction, request ownership, persistence boundaries, or cross-cutting behavior. Follow one request through the layers and ask which layer enforces each rule and which details must not leak inward.
+
+### Chapter map
+
+1. **MVC and MVVM** — separate UI input/rendering from presentation state and domain behavior.
+2. **Layered architecture** — direct dependencies toward stable policy and avoid pass-through layers.
+3. **Repository and Unit of Work** — define data access and commit boundaries explicitly.
+4. **Specification** — name and compose business predicates when reuse warrants it.
+5. **Middleware and request context** — define pipeline order and request-scoped metadata.
+6. **Controllers, handlers, services, and BLL** — distinguish protocol adaptation, orchestration, and domain rules.
+7. **Tracing a request through boundaries** — test the complete collaboration and its failure semantics.
+
+
 Architectural patterns organize responsibilities across application boundaries. Their purpose is to make policy, request handling, and infrastructure ownership easier to understand and change. Names such as controller, service, and handler vary across frameworks; define responsibilities and dependency direction instead of relying on labels.
 
 ## MVC
@@ -8,11 +25,15 @@ Model–View–Controller separates application state and behavior (Model), pres
 
 MVC implementations vary: some frameworks let views observe models directly, while others route updates through controllers. Keep domain decisions out of presentation glue and avoid controllers that become large workflow owners. MVC is a useful presentation organization, not a complete prescription for persistence or domain architecture.
 
+For an appointment screen, the controller accepts the selected time and invokes an application operation, the model owns the appointment rules, and the view renders available slots and the outcome. A controller that checks availability itself can duplicate the domain rule and create disagreement with other entry points.
+
 ## MVVM
 
 Model–View–ViewModel gives the view a presentation-oriented model of state and actions. The ViewModel transforms domain/application results into display-ready values, coordinates UI state such as loading and validation, and exposes commands or actions to the view.
 
 MVVM is particularly useful with data binding or complex UI state because view behavior can be tested without rendering the screen. Keep the ViewModel independent of concrete widgets where practical. Do not copy all domain rules into it or let it become a second domain model; it should adapt application capabilities to presentation needs.
+
+A `ScheduleViewModel` can expose display-ready slot labels, a loading state, and a `book(slot)` action to the view. It adapts the application result for presentation, while the domain still decides whether that slot can be booked. This keeps UI tests focused without making the ViewModel the second owner of booking policy.
 
 ## Layered architecture
 
@@ -36,6 +57,8 @@ The diagram shows responsibility boundaries rather than a requirement for one cl
 Repository presents a domain-oriented boundary for retrieving and persisting aggregates or other application-owned data. It lets use-case and domain code express intent without embedding database query syntax or vendor types.
 
 Use focused contracts such as `loadOrder(id)` or `save(order)` where they express actual use cases. A generic repository with arbitrary query methods can leak persistence details or become a dumping ground. Decide whether the repository returns aggregates, projections, or both, and make transaction and not-found semantics explicit. A repository does not automatically make a system database-independent if database semantics still shape the domain contract.
+
+An `OrderRepository` can expose `loadOrder(id)` and `save(order)` while hiding SQL or document-store details. A reporting screen that needs only totals may instead depend on a projection query; forcing it to load and hydrate a full aggregate can waste work and couple the read path to write behavior.
 
 ## Specification
 
@@ -120,3 +143,22 @@ sequenceDiagram
 ```
 
 In a Unit of Work design, repository writes may be staged and committed at a clearly chosen boundary rather than each `save` committing independently. The transaction scope and error mapping must match the application's consistency requirements.
+
+
+## Worked example: place an order across layers
+
+A controller parses the request and maps protocol details; an application handler coordinates loading inventory, creating the order, and saving it; domain objects enforce order rules; repository ports describe the needed persistence operations; infrastructure adapts those ports to a database. Middleware can authenticate and trace the call before the handler runs. A Unit of Work can commit the order and inventory changes together when the storage transaction supports that boundary.
+
+The central invariant is that the response must not report a confirmed order if the required commit failed. A repository abstraction does not make an external payment call part of the database transaction; that needs a separate consistency strategy. For a small application, fewer layers may make the flow clearer, provided transport and storage details do not leak into the rule that determines whether an order is valid.
+
+---
+
+## Chapter check
+
+Use an order-placement request to review the boundaries:
+
+1. Which layer owns the rule that an order cannot exceed available inventory?
+2. Where should a database transaction begin and who reports a failed commit?
+3. Which middleware order or request-context lifetime would change observable behavior?
+
+If you can trace the request, locate its invariants and commit boundary, and distinguish a useful layer from a forwarding wrapper, use [practice exercises](./practice.md) and [interview scenarios](./mock.md) to test the result.

@@ -1,5 +1,22 @@
 # UML Diagrams — Lesson Notes
 
+## Chapter orientation
+
+> **The central question:** Which view makes the design question visible without implying details the diagram cannot guarantee?
+
+Choose a diagram by the question: scope, static structure, one interaction, a workflow, a concrete object graph, a lifecycle, or module boundaries. Add only the notation needed to make assumptions, ownership, and important alternatives discussable.
+
+### Chapter map
+
+1. **Class and component diagrams** — show types, ownership, dependencies, and module boundaries.
+2. **Use case diagrams** — establish actors, goals, and system scope.
+3. **Sequence diagrams** — trace ordered calls for one scenario, including a failure branch.
+4. **Activity diagrams** — explain decisions and parallel steps in a workflow.
+5. **Object diagrams** — make one concrete instance graph inspectable.
+6. **State diagrams** — expose lifecycle transitions and guards.
+7. **Diagram choice in interviews** — use the smallest view that answers the current question.
+
+
 UML is a notation family, not a design method. The real goal is to communicate a specific design question clearly: structure, flow, lifecycle, scope, or implementation boundaries. The best diagram is the one that answers the question with the least accidental complexity.
 
 ## 1. Class diagram
@@ -301,3 +318,22 @@ A strong interview approach is:
 - Module boundary question? Use a component diagram.
 
 The key is not to memorize UML symbols; it is to choose the right view and avoid pretending that a diagram can answer a question it was never meant to answer.
+
+
+## Worked example: borrow a library book
+
+Start with a use case view if the unresolved question is who can borrow, return, or reserve books. Once scope is clear, use a class diagram to discuss `Member`, `BookCopy`, and `Loan`; a loan is associated with its member and copy, while a `BookCopy` has a lifecycle independent of an individual loan. Use a state diagram for the loan states and legal transitions, then a sequence diagram to trace `borrow`: check eligibility, ensure the copy is available, create the loan, and mark the copy unavailable.
+
+These are complementary views, not four versions of the same diagram. A class diagram alone does not prove that availability is checked atomically; the interaction or a written invariant must state that two requests cannot create active loans for the same copy. If the question is only about user-visible scope, stop at the use case diagram rather than drawing an implementation model prematurely.
+
+---
+
+## Chapter check
+
+Use the library example to select and interpret views:
+
+1. Which diagram clarifies scope, and which one makes the loan lifecycle explicit?
+2. What important guarantee is absent from a static class diagram?
+3. What would you add to the sequence for a copy that is already on loan?
+
+If you can explain both what a view communicates and what it leaves unspecified, use [practice exercises](./practice.md) and [interview scenarios](./mock.md) to test the result.

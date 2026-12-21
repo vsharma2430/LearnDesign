@@ -1,5 +1,23 @@
 # Creational Design Patterns — Lesson Notes
 
+## Chapter orientation
+
+> **The central question:** What makes object creation difficult here: product choice, compatible families, many construction steps, copying, or resource limits?
+
+Creation is a design responsibility when construction rules or lifetimes carry policy. Compare the pattern with a direct constructor or conditional, and make selection, validation, sharing, and cleanup ownership explicit.
+
+### Chapter map
+
+1. **Singleton** — constrain identity only when shared lifetime is part of the requirement.
+2. **Thread-safe Singleton** — guarantee one-time initialization and safe publication under concurrent access.
+3. **Factory Method** — vary product creation while keeping the creator workflow stable.
+4. **Abstract Factory** — create products that must belong to a compatible family.
+5. **Builder** — assemble complex values while enforcing required fields and cross-field rules.
+6. **Prototype** — copy configured examples only after defining copy depth and ownership.
+7. **Object Pool** — reuse costly bounded resources with explicit acquire/release rules.
+8. **Choosing a creation approach** — select the simplest mechanism for the actual pressure.
+
+
 Creational patterns address how objects are selected, assembled, shared, or copied. They are useful when construction itself contains meaningful policy or complexity. They are not a reason to hide a simple constructor behind extra types: choose the least complicated creation mechanism that keeps decisions clear and dependencies visible.
 
 ## Singleton
@@ -17,6 +35,8 @@ If a Singleton must initialize lazily under concurrent access, the initializatio
 Hand-written double-checked locking is easy to get wrong when memory visibility and ordering are not handled correctly. Also distinguish initialization safety from safe use: a safely constructed Singleton may still contain mutable data that concurrent callers race to modify.
 
 Test simultaneous first access if initialization is lazy, and test the service's own concurrency contract separately. If the language or framework already guarantees eager initialization, that is often simpler.
+
+For example, if the first request lazily creates a shared metrics registry, two simultaneous first callers must receive the same fully initialized registry. A standard once-only initialization facility is safer than hand-rolled locking; the registry still needs its own contract for concurrent updates.
 
 ## Factory Method
 
@@ -67,6 +87,8 @@ A builder should make required information and invalid combinations apparent. On
 
 Builders can become verbose when used for simple objects. Prefer named constructor arguments or a small parameter object when those already communicate intent. Consider whether a builder is mutable and reusable; accidental reuse can leak values from one object construction into the next.
 
+A request builder is useful when a request requires a method and destination but allows optional headers, a body, and a timeout. It can reject a missing destination or an invalid body/method combination at `build`, so callers never receive a half-valid request. For two fixed fields, an ordinary constructor is usually clearer.
+
 ## Prototype
 
 Prototype creates a new object by copying a configured exemplar. It can be useful when initialization is expensive or when many objects begin from a user-customizable template.
@@ -74,6 +96,8 @@ Prototype creates a new object by copying a configured exemplar. It can be usefu
 Define copy semantics before using it. A shallow copy duplicates the top-level object but may retain references to nested mutable objects. A deep copy duplicates the relevant object graph, but may be expensive or inappropriate for resources such as open files, sockets, or database handles. Decide which state is copied, reset, shared intentionally, or excluded.
 
 Prefer an explicit `copy` operation with documented ownership behavior over language-level cloning whose semantics are unclear. Tests should verify that mutable state which must be independent is not shared, and that intentionally shared immutable data remains safe.
+
+A report template is a practical prototype when users configure a starting layout and then create many independent reports from it. Copy the layout and its mutable section list, but share immutable style values; otherwise editing one report can unexpectedly change every report created from the template.
 
 ## Object Pool
 
@@ -105,3 +129,22 @@ flowchart TD
 ```
 
 The diagram narrows the options; it does not replace checking lifecycle, ownership, testability, and the simpler alternative.
+
+
+## Worked example: construct an import job
+
+An import job needs a parser, a validator, and options such as a delimiter and whether headers are present. If there is one format and a few stable settings, a constructor with a small options value is clearer than a builder. As format selection becomes configurable, a factory can choose the parser. If each format requires a matching parser and validator, an Abstract Factory can keep those products compatible. A builder earns its place only when many optional settings or cross-field validation make construction error-prone.
+
+The job should begin valid: its parser and required source must be present, and unsupported combinations should fail during creation rather than halfway through import. A template can be copied with Prototype only if copy semantics are explicit; a connection should come from a bounded pool only when its creation cost or capacity warrants one. Each pattern solves a different creation pressure, so do not stack them by default.
+
+---
+
+## Chapter check
+
+Use an import request to compare creation choices:
+
+1. When is a parser conditional enough, and what variation would justify a factory?
+2. What property must remain true across an Abstract Factory product family?
+3. What state must a Prototype copy isolate, and what resource would you avoid cloning?
+
+If you can name the creation policy and its lifecycle invariant, then explain why a constructor or simpler alternative is insufficient, use [practice exercises](./practice.md) and [interview scenarios](./mock.md) to test the result.

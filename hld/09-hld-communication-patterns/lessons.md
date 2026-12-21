@@ -1,5 +1,25 @@
 # Communication Patterns
 
+## Chapter orientation
+
+> **The design question:** Should a caller wait for a result, receive a later notification, or keep a live channel open?
+
+Choose communication from the timing and direction of the interaction. Synchronous calls couple a caller to a dependency’s latency; asynchronous messaging decouples completion but introduces delivery state; persistent streams reduce update delay while creating connection and backpressure work.
+
+### Chapter map
+
+1. **Synchronous Communication** — Use a request/response path when the caller needs an immediate result.
+2. **Asynchronous Communication** — Decouple work whose completion can happen later.
+3. **Real-Time Communication** — Model ongoing updates and connection lifecycle.
+4. **Long Polling** — Use a held HTTP request for occasional server updates.
+5. **WebSockets** — Support full-duplex communication over a persistent connection.
+6. **Server-Sent Events (SSE)** — Stream one-way server updates over HTTP.
+7. **Webhooks** — Deliver server-originated events to an external endpoint.
+8. **WebRTC** — Exchange low-latency peer media/data with signaling support.
+9. **Message Queues** — Buffer work between producers and consumers.
+10. **Message Delivery Semantics** — Make duplicate, loss, and ordering behavior explicit.
+11. **Backpressure Handling** — Prevent a fast producer from overwhelming a slower consumer.
+
 Communication patterns describe how components exchange requests, events, and streams of data. Choosing a pattern is a system-design decision: it affects latency, coupling, failure propagation, ordering, resource use, and what the caller can promise to a user. Start with the interaction's contract—how quickly a result is needed, how long the producer and consumer may be unavailable, and what loss or duplication is acceptable—then choose a transport and delivery mechanism.
 
 ## 1. Synchronous Communication
@@ -177,3 +197,24 @@ The relay can publish and crash before marking the outbox row, causing a duplica
 | Database changes feed downstream systems | CDC | Snapshot recovery, log lag, schema and event meaning |
 
 For every design, document the acceptance point, delivery guarantee, ordering scope, timeout, retry policy, overload behavior, recovery path, and observability signals. Those operational details are part of the communication contract.
+
+## Worked example: An order update travels to a browser and an email provider
+
+Creating an order usually needs a synchronous acknowledgment that the order was accepted. Email delivery can happen asynchronously from a durable event. A browser that needs live status can use SSE when updates flow only from server to client, or WebSockets when the interaction is genuinely bidirectional; neither changes the order service’s source of truth.
+
+| Interaction | Good fit | Cost |
+|---|---|---|
+| Create order and return its ID | Synchronous HTTP request | Caller waits for the critical path. |
+| Deliver status changes later | Event/queue plus SSE or webhook | Retries, connection state, and eventual delivery need handling. |
+
+---
+
+## Chapter check
+
+Before moving on, answer these questions without relying on the wording of the lesson:
+
+1. When should a request/response call become asynchronous work?
+2. Compare SSE and WebSockets by direction of communication.
+3. What does backpressure protect when a consumer is slower than its producer?
+
+The transport answers how data moves; the product contract still defines when an operation is accepted, completed, or visible. Use [practice exercises](./practice.md) and [interview scenarios](./mock.md) to choose between these paths.
