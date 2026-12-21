@@ -1,5 +1,24 @@
 # Concurrency and Thread Safety — Lesson Notes
 
+## Chapter orientation
+
+> **The central question:** Which invariant must survive every permitted interleaving, and what boundary makes its update indivisible?
+
+Begin with shared state and the operation that protects its invariant; choose synchronization only after identifying the full check-and-update boundary. Then examine visibility, contention, capacity, and what happens when work is blocked or rejected.
+
+### Chapter map
+
+1. **Processes, threads, and executors** — understand which state is shared and how work is admitted.
+2. **Thread safety and invariants** — define what must remain true under concurrent calls.
+3. **Coordination primitives** — compare locks, semaphores, atomics, and concurrent collections.
+4. **Atomicity and CAS** — distinguish a single atomic operation from a compound decision.
+5. **Visibility and happens-before** — use language-defined synchronization, not timing assumptions.
+6. **Locks, deadlock, livelock, and starvation** — reason about progress as well as mutual exclusion.
+7. **Immutability, ownership, and collections** — reduce shared mutation where possible.
+8. **Producer-consumer and backpressure** — bound queued work and define saturation behavior.
+9. **Rate limiting** — control admission over time and make its scope explicit.
+
+
 Concurrency is a property of a system's execution: multiple tasks can make progress
 overlapping in time. Parallelism means tasks are executing at the same instant,
 usually on different processors or cores. A concurrent design must be correct
@@ -224,3 +243,22 @@ that a local in-memory limiter coordinates all servers.
 - Use language-defined synchronization for visibility and safe publication.
 - Test interleavings and invariants; do not use sleeps as proof of correctness.
 - Measure contention and throughput before adding complex synchronization.
+
+
+## Worked example: reserve one seat
+
+Suppose two requests try to reserve the same seat. The invariant is not merely “the seat is marked occupied”; it is “at most one active reservation owns this seat.” A `SeatInventory.tryReserve(seatId)` operation must combine the availability check with the state change under one synchronization boundary, or delegate to a storage operation that provides the same atomic guarantee. Locking only the write leaves a gap in which both callers can pass the check.
+
+For a small shared in-memory inventory, a lock around the full transition is usually easier to verify than a custom CAS loop. A single-owner worker and message queue can avoid shared mutation, but adds queueing and failure semantics. Test simultaneous attempts and assert exactly one succeeds. Also define what happens when the request queue is full; thread safety does not by itself provide backpressure or prevent overload.
+
+---
+
+## Chapter check
+
+Use a seat-inventory reservation to test the concurrency model:
+
+1. Which check and update must be atomic so two callers cannot claim the same seat?
+2. When is a lock clearer than a CAS loop or single-owner queue?
+3. What should happen when the worker queue or rate limit is saturated?
+
+If you can name the shared invariant, its synchronization boundary, and the behavior under overload, use [practice exercises](./practice.md) and [interview scenarios](./mock.md) to test the result.

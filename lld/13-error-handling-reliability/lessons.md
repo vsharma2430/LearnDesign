@@ -1,5 +1,23 @@
 # Error Handling and Reliability — Lesson Notes
 
+## Chapter orientation
+
+> **The central question:** After an operation fails or times out, what does the caller know, and what is the safe next action?
+
+Treat error handling as part of the operation contract. Classify failure by recovery, identify where errors change vocabulary, and distinguish a known rejection from an uncertain side effect before choosing retries, timeouts, or fallback behavior.
+
+### Chapter map
+
+1. **Classify failure by recovery** — connect each category to a safe next action.
+2. **Exceptions and result types** — choose how expected and unexpected failures cross a call boundary.
+3. **Error boundaries and information safety** — preserve diagnostic context without leaking secrets.
+4. **Retries, backoff, and idempotency** — bound repeat attempts and prevent duplicate effects.
+5. **Timeouts and deadlines** — bound waiting while acknowledging uncertain completion.
+6. **Circuit breakers and fallbacks** — contain persistent faults without inventing success.
+7. **Observability** — make failure and recovery visible to operators.
+8. **Practical error-handling checklist** — review the full failure contract.
+
+
 Reliable systems do not assume that every operation succeeds. They make
 failures visible, classify them by what can be done next, limit the effect of
 faults, and preserve important business invariants. A useful error design
@@ -181,3 +199,22 @@ behavior.
 - Use durable idempotency and reconciliation where duplicates matter.
 - Define breaker thresholds, probe behavior, and caller-visible fallback.
 - Emit actionable logs, metrics, and traces without excessive or sensitive data.
+
+
+## Worked example: a payment response is lost
+
+A service sends a payment request with a stable idempotency key. The provider may complete the charge while the response is lost, so the service cannot treat a timeout as a rejection. It records the request identity and status durably, then a repeat with the same key returns or reconciles the known outcome rather than creating a second charge. A new key would represent a new logical payment and could duplicate the effect.
+
+The caller needs an honest outcome such as pending or unknown until reconciliation completes. A bounded retry is appropriate only if the provider honors the key; a circuit breaker can suppress calls during a sustained outage but cannot decide whether an earlier charge succeeded. Keep the invariant that one logical payment produces at most one charge, and test both a normal response and a lost-response retry.
+
+---
+
+## Chapter check
+
+Use the payment scenario to test failure semantics:
+
+1. Why does a client timeout not prove that the payment was rejected?
+2. What makes retrying with the same idempotency key safe, and what must be durable?
+3. Which failure should be returned to the caller, retried, or reconciled?
+
+If you can explain the caller-visible outcome, retry budget, and invariant against duplicate effects, use [practice exercises](./practice.md) and [interview scenarios](./mock.md) to test the result.

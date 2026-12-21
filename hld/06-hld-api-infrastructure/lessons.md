@@ -1,5 +1,18 @@
 # API Infrastructure
 
+## Chapter orientation
+
+> **The design question:** Which shared controls belong at the API edge, and which guarantees must remain inside the service?
+
+Think of the gateway as a staffed front door: it can route, authenticate, shape traffic, and record a request, but the service still owns its business rules and data authorization. Central policy improves consistency while also concentrating availability risk.
+
+### Chapter map
+
+1. **API Gateways** — Place cross-cutting ingress policy without moving domain logic to the edge.
+2. **Rate Limiting** — Define identity, budget, interval, and exceed behavior.
+3. **Throttling vs. Rate Limiting** — Separate customer policy from live capacity protection.
+4. **Request Hedging** — Use bounded duplicate reads to reduce tail latency when safe.
+
 API infrastructure is the set of shared components that receives, protects, routes, and regulates API traffic. It sits between clients and application services, so it can enforce consistent cross-cutting policies without requiring every service to implement them independently.
 
 ```mermaid
@@ -204,3 +217,24 @@ Set the hedge delay from measured latency distributions and the end-to-end deadl
 | Failover | A target is unhealthy or unavailable | Route around a failed target | Detection delay and possible overload of remaining targets |
 
 In interviews, explain that hedging should be a measured, bounded optimization layered on top of timeouts, cancellation, and safe request semantics—not a default retry policy.
+
+## Worked example: A search endpoint faces a burst and a slow replica
+
+A gateway can enforce a per-tenant search budget before requests reach services. If the search dependency is saturated, a separate concurrency limit may reject or defer work even for tenants still within quota. Hedging a safe read to an independent replica could reduce a small tail of slow responses, but it must stop when the replicas or shared database are already overloaded.
+
+| Control | Question it answers | Failure it must account for |
+|---|---|---|
+| Rate limit | Is this caller within its allowed request budget? | Counter-store outage or tolerated overshoot. |
+| Concurrency/admission | Can the service safely accept work now? | Queue growth, deadline expiry, or rejection. |
+
+---
+
+## Chapter check
+
+Before moving on, answer these questions without relying on the wording of the lesson:
+
+1. Why should a service still authorize a request after a gateway check?
+2. When is a rate limit different from throttling?
+3. What makes request hedging unsafe or counterproductive?
+
+The edge can provide a consistent first line of defense, but each control needs explicit failure behavior and measured limits. Continue with [practice exercises](./practice.md) and [interview scenarios](./mock.md).

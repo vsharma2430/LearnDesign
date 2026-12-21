@@ -1,5 +1,28 @@
 # Networking Fundamentals
 
+## Chapter orientation
+
+> **The design question:** What happens to one request as it crosses network layers, and which layer owns each guarantee?
+
+Picture a request as an envelope inside envelopes: application semantics travel over transport, through routed packets and local links. DNS helps find an address; it does not prove that the destination is reachable or healthy. Keeping those steps separate makes both design and debugging clearer.
+
+### Chapter map
+
+1. **OSI Model** — Use the layers as a vocabulary for protocol responsibilities and diagnosis.
+2. **IP Addressing** — Understand addressing, prefixes, and routing boundaries.
+3. **TCP vs UDP** — Choose transport behavior based on delivery and timing needs.
+4. **HTTP vs HTTPS** — Separate application semantics from transport protection.
+5. **Domain Name System (DNS)** — Resolve names while accounting for cached answers.
+6. **TLS Handshake Overview** — Establish peer identity and protected session keys.
+7. **Checksums** — Detect accidental corruption at defined boundaries.
+8. **Proxy vs Reverse Proxy** — Place intermediaries according to who they represent.
+9. **NAT and Firewalls** — Reason about address translation and traffic policy.
+10. **HTTP/1.1 vs HTTP/2 vs HTTP/3** — Compare connection and multiplexing behavior.
+11. **Keep-Alive Connections** — Trade connection reuse against resource occupancy.
+12. **HTTP Headers and Security Headers** — Carry protocol metadata and browser policy.
+13. **CORS** — Control browser access across origins.
+14. **Putting the request path together** — Trace the complete route from client to service.
+
 Networking is the path a request takes between a client and a service. In system design, understanding that path helps explain latency, capacity, failure modes, security boundaries, and how to diagnose production issues. The topics below connect protocol fundamentals to practical architecture decisions and make trade-offs easier to reason about.
 
 ## 1) OSI Model
@@ -409,3 +432,24 @@ flowchart LR
 ```
 
 When diagnosing a failure, follow the path in order and distinguish name resolution, connection establishment, TLS negotiation, HTTP response, and application processing. Each stage has different signals and remediation.
+
+## Worked example: Trace a browser request to an API
+
+A browser resolves `api.example.com`, opens a transport connection to the returned address, negotiates TLS, and sends an HTTP request. A successful DNS answer proves only that a name resolved; a TLS certificate check authenticates the server identity for that connection; HTTP authorization still decides whether the caller may read a resource.
+
+| Step | Question answered | Not guaranteed |
+|---|---|---|
+| DNS lookup | Where should the client try to connect? | That the address is reachable or current everywhere. |
+| TLS + HTTP | Is the peer authenticated and what operation is requested? | That the application authorizes the operation. |
+
+---
+
+## Chapter check
+
+Before moving on, answer these questions without relying on the wording of the lesson:
+
+1. Why is DNS resolution not a health check?
+2. Compare TCP and UDP by delivery semantics, not by calling one universally faster.
+3. Name the security guarantees TLS provides and one guarantee it does not provide.
+
+When tracing a network issue, locate the failed step before changing a protocol or adding a proxy. Use [practice exercises](./practice.md) and [interview scenarios](./mock.md) to follow the request path.

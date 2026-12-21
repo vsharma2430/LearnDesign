@@ -1,5 +1,17 @@
 # Microservices Patterns
 
+## Chapter orientation
+
+> **The design question:** Which capabilities deserve independent service ownership, and how can a legacy boundary be moved without losing control of data?
+
+A service boundary creates autonomy only when code, deployment, and data ownership align. Every boundary also creates a network contract, timeout, retry, and operational dependency. Decompose around cohesive business capability rather than technical nouns.
+
+### Chapter map
+
+1. **Routing, discovery, and edge patterns** — Route traffic and client-specific composition without hiding domain ownership.
+2. **Resilience and migration** — Isolate failure and move legacy capability through a reversible boundary.
+3. **Decomposition, data ownership, and testing** — Keep service data private and verify contracts across deployments.
+
 Microservices split a system into independently deployable services, usually aligned to business capabilities and data ownership. The benefit is autonomy; the cost is that local method calls become network calls with partial failure, latency, versioning, and operational overhead. Use them when independent change/scale or organizational boundaries justify that cost.
 
 ## 1. Routing, discovery, and edge patterns
@@ -42,3 +54,24 @@ Testing should progress from unit and contract tests to integration and a small 
 | Strangler migration | Incremental replacement | Dual-run consistency and routing gaps |
 
 See [practice.md](./practice.md) and [mock.md](./mock.md) for decomposition and migration exercises.
+
+## Worked example: Move invoice reads out of a legacy application
+
+A strangler migration first routes a narrow invoice-read path through a new service while the legacy system remains authoritative. Compare responses and monitor errors before shifting more traffic. Avoid uncontrolled dual writes; if both systems must be updated temporarily, make reconciliation and rollback explicit.
+
+| Migration step | Safer move | Risk to make visible |
+|---|---|---|
+| Route a read path | Shadow or compare before switching callers. | Different systems may disagree. |
+| Move writes | Assign one authoritative writer and reconcile. | Dual-write gaps and rollback complexity. |
+
+---
+
+## Chapter check
+
+Before moving on, answer these questions without relying on the wording of the lesson:
+
+1. Why does database-per-service make cross-service reporting harder?
+2. How do a circuit breaker and a bulkhead protect different resources?
+3. What must a strangler migration define before moving writes?
+
+Independence requires ownership and a migration plan, not just another process. Use [practice exercises](./practice.md) and [interview scenarios](./mock.md) to practice decomposition and rollback.

@@ -1,5 +1,17 @@
 # Coordination and Consensus
 
+## Chapter orientation
+
+> **The design question:** How do processes establish one safe owner or agreed log when messages can be delayed and nodes can pause?
+
+Consensus provides an agreed decision under stated membership and fault assumptions; a lease or election alone does not stop a former owner from acting. The resource being protected must be able to reject stale ownership, usually by checking an increasing fencing epoch.
+
+### Chapter map
+
+1. **Consensus and leader election** — Use quorum-backed decisions and distinguish election from safe ownership.
+2. **Gossip and distributed locking** — Use eventual dissemination and locks only with explicit stale-holder protection.
+3. **Byzantine faults and split brain** — Match protocol complexity to the fault and trust model.
+
 Coordination lets independent processes agree on ownership, configuration, or an ordered log despite failures. Consensus is not a generic “distributed lock”: it has assumptions about membership, network communication, and the number/type of failures tolerated.
 
 ## 1. Consensus and leader election
@@ -36,3 +48,24 @@ flowchart TD
 | Byzantine consensus | Arbitrary/malicious participants | Tolerates stronger adversary model | Higher complexity and communication |
 
 Use consensus for small critical metadata or ordered logs, not every request by default. See [practice.md](./practice.md) and [mock.md](./mock.md).
+
+## Worked example: A paused lock holder resumes after its lease expires
+
+Worker A holds fencing token 41, pauses for a long time, and loses its lease. Worker B acquires token 42. If A resumes, the storage service rejects its write carrying token 41; expiring the lock alone would not stop that stale process from sending a request.
+
+| Mechanism | Protection | Caveat |
+|---|---|---|
+| Lease expiry | Lets another worker attempt takeover. | Old holder may resume and still act. |
+| Fencing token checked by resource | Rejects writes from an older ownership epoch. | The protected resource must enforce token order. |
+
+---
+
+## Chapter check
+
+Before moving on, answer these questions without relying on the wording of the lesson:
+
+1. Why can a leader election succeed while split-brain writes remain possible?
+2. What does a quorum guarantee during a network partition?
+3. Where must fencing tokens be checked to protect shared state?
+
+The safe owner is defined by the resource that accepts writes, not by a process’s belief that its lease is still valid. Use [practice exercises](./practice.md) and [interview scenarios](./mock.md).

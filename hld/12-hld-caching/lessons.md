@@ -1,5 +1,18 @@
 # Caching
 
+## Chapter orientation
+
+> **The design question:** Which repeated reads are safe to serve from a copy, and how will the system bound staleness and protect the origin?
+
+A cache is a fast, derived copy—not an automatic source of truth. Imagine a copy of a menu beside a busy kitchen: it speeds service until the menu changes, so the design must say who refreshes the copy and how long an old answer is acceptable.
+
+### Chapter map
+
+1. **Fundamentals and placement** — Place caches near reuse and define freshness expectations.
+2. **Read and write strategies** — Choose which component loads and updates cached values.
+3. **Eviction, invalidation, and consistency** — Control memory use and stale-read windows.
+4. **Stampedes, warming, and hot keys** — Protect the origin from synchronized misses and skewed demand.
+
 Caching stores a reusable copy of data closer to a caller or computation. Its purpose is to reduce latency and load on an authoritative system, not to become an accidental source of truth. A cache is most useful when reads are frequent, values can be reused, and the system has a defined strategy for stale or missing entries.
 
 ## 1. Fundamentals and placement
@@ -51,3 +64,24 @@ A hot key can overload one cache shard even when total capacity is adequate. Opt
 | Cache outage | Bypass with origin protection | Increased origin load / degraded responses |
 
 Design cache keys to include every dimension affecting a response (tenant, locale, permissions, version). Never allow sensitive data to cross authorization boundaries through an under-specified key. See [practice.md](./practice.md) and [mock.md](./mock.md).
+
+## Worked example: A product price changes while the page is cached
+
+A product-page cache key should include dimensions that change the representation, such as product ID and locale. If a price update commits to the database, the application can invalidate or version the cached entry; a short TTL bounds staleness if invalidation is missed, but it does not make the value immediately fresh.
+
+| Choice | Read behavior | Plain-language cost |
+|---|---|---|
+| Cache-aside with TTL | Load on miss; expire old copies later. | Simple, but a stale window remains. |
+| Explicit invalidation/version | Retire the old copy after a write. | Fresher when successful, but invalidation can fail or race. |
+
+---
+
+## Chapter check
+
+Before moving on, answer these questions without relying on the wording of the lesson:
+
+1. What does a cache hit save, and what costs still remain?
+2. Why does TTL not guarantee immediate freshness?
+3. How could an under-specified cache key expose one tenant’s response to another?
+
+For every cache, name its owner, freshness bound, miss behavior, and outage plan. Use [practice exercises](./practice.md) and [interview scenarios](./mock.md) to trace both hit and miss paths.

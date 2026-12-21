@@ -1,5 +1,17 @@
 # Architectural Patterns
 
+## Chapter orientation
+
+> **The design question:** Which organizational and deployment boundaries simplify change without adding unnecessary distributed coordination?
+
+An architecture pattern is a vocabulary for trade-offs, not a deployment checklist. Start with cohesive responsibilities and a clear dependency direction; split deployment units only when ownership, scaling, or release needs justify the operational cost.
+
+### Chapter map
+
+1. **Application and deployment structures** — Compare layered, monolithic, and independently deployed units.
+2. **Flow, events, and domain boundaries** — Choose how responsibilities communicate and where models belong.
+3. **Operational principles** — Make deployment and runtime behavior repeatable.
+
 An architectural pattern is a reusable way to organize responsibilities and dependencies. It is not a recipe to apply by name: select the simplest pattern that meets the system’s deployment, scaling, team, and consistency needs.
 
 ## 1. Application and deployment structures
@@ -46,3 +58,24 @@ The Twelve-Factor App is a set of deployment-oriented principles: configuration 
 | Location | Edge, P2P, space-based | Where state and computation live |
 
 Begin with domain boundaries and quality goals, then revisit the pattern when team scale, deployment needs, or measured bottlenecks demand it. See [practice.md](./practice.md) and [mock.md](./mock.md).
+
+## Worked example: A small product adds a second team and an event pipeline
+
+A modular monolith can preserve order and billing boundaries while teams learn the domain and deploy one application. If billing later needs independent release or scale, it can become a service behind an explicit interface. Starting with two services immediately would also require network timeouts, deployment coordination, and separate data ownership.
+
+| Starting point | Benefit | Cost |
+|---|---|---|
+| Modular monolith | Local calls and transactions with clear internal boundaries. | One deployment and shared runtime. |
+| Microservices | Independent ownership and deployment. | Network failure, observability, and cross-service workflow work. |
+
+---
+
+## Chapter check
+
+Before moving on, answer these questions without relying on the wording of the lesson:
+
+1. How is a bounded module different from an independently deployed service?
+2. Why is event-driven architecture eventually consistent in common designs?
+3. Which measured organizational or workload change would justify a new deployment boundary?
+
+Patterns pay for themselves when they address a demonstrated boundary or quality goal; otherwise they add machinery. Use [practice exercises](./practice.md) and [interview scenarios](./mock.md) to justify the simplest fit.

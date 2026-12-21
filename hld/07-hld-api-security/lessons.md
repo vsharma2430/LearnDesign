@@ -1,5 +1,23 @@
 # API Security
 
+## Chapter orientation
+
+> **The design question:** How does a system prove who is calling, then prove that caller may act on this exact resource?
+
+Security decisions are a sequence, not a single “authenticated” flag: verify an identity, bind it to a request, authorize the requested action against current resource context, and record the security-relevant outcome. A gateway check is useful, but the data-owning service must still enforce object-level access.
+
+### Chapter map
+
+1. **Authentication vs. Authorization** — Keep identity proof separate from permission on a resource.
+2. **Session vs. Token-Based Authentication** — Compare state lookup, revocation, and client storage.
+3. **JSON Web Tokens (JWT)** — Validate issuer, audience, time, signature, and claim meaning.
+4. **OAuth / OAuth 2.0** — Delegate scoped access without sharing a user password.
+5. **Single Sign-On (SSO)** — Establish a trusted cross-application login flow.
+6. **OpenID Connect (OIDC)** — Add an identity layer to OAuth-based authentication.
+7. **API Keys** — Identify applications while limiting credential exposure.
+8. **Multi-Factor Authentication (MFA)** — Raise assurance for sensitive account actions.
+9. **Service-to-Service Authentication** — Authenticate workloads and constrain their privileges.
+
 API security protects data and operations at every boundary where a client, user, service, or operator can make a request. A secure design does not rely on one gateway setting: it combines identity verification, authorization, credential lifecycle, transport protection, least privilege, monitoring, and safe failure behavior.
 
 ```mermaid
@@ -207,3 +225,24 @@ Use least privilege per service and per target, short credential lifetimes, auto
 - Keep secrets out of URLs, source code, logs, client binaries, and error messages.
 - Design revocation, account recovery, key rotation, and dependency failure behavior before launch.
 - Log security-relevant decisions and failures without recording raw credentials or unnecessary personal data.
+
+## Worked example: A valid user requests another tenant’s invoice
+
+A token can correctly identify a user and still be insufficient to authorize `GET /invoices/INV-42`. The invoice service must check that the authenticated subject belongs to the invoice’s tenant and has the required permission. Hiding or changing an invoice ID is not an authorization strategy; the check must be tied to the loaded resource.
+
+| Check | Decision | Typical failure |
+|---|---|---|
+| Authentication | Is the credential valid for this identity? | Missing, expired, or invalid credential. |
+| Object authorization | May this identity read this invoice in this tenant? | Valid caller lacks access to the target resource. |
+
+---
+
+## Chapter check
+
+Before moving on, answer these questions without relying on the wording of the lesson:
+
+1. In one sentence, distinguish authentication from authorization.
+2. Why is validating a JWT signature not enough to authorize an API operation?
+3. Where should tenant/resource access be checked if a gateway already validated the token?
+
+Trace authorization all the way to the object being read or changed; identity alone is not permission. Use [practice exercises](./practice.md) and [interview scenarios](./mock.md) to reason through security boundaries.

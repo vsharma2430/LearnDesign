@@ -1,5 +1,17 @@
 # System Design Trade-offs
 
+## Chapter orientation
+
+> **The design question:** Given a workload and user-visible goal, which architecture meets the requirement with the smallest acceptable cost and risk?
+
+A useful trade-off is conditional: “For this workload and SLO, choose this approach; accept this cost; revisit when this signal changes.” Avoid ranking patterns in the abstract. The same cache, replica, queue, or region can improve one objective and weaken another.
+
+### Chapter map
+
+1. **Scaling, concurrency, and state** — Compare capacity gains with distribution and recovery work.
+2. **Communication and consistency** — Choose the interaction and freshness contract per operation.
+3. **Latency, cost, and capacity** — Include tail behavior, operating cost, and headroom in the decision.
+
 Every architecture optimizes a set of constraints and accepts costs elsewhere. A useful trade-off explanation names the workload, the measurable goal, the alternative, and the condition under which the choice should be revisited.
 
 ## 1. Scaling, concurrency, and state
@@ -38,3 +50,24 @@ flowchart TD
 ```
 
 Do not present trade-offs as universal laws: quantify assumptions, identify user-visible consequences, and describe migration triggers. See [practice.md](./practice.md) and [mock.md](./mock.md).
+
+## Worked example: A product feed can be stale by seconds but checkout cannot
+
+A feed read may use a cached projection if a short freshness delay is acceptable; checkout inventory must still reserve against authoritative state. Applying one consistency rule to both paths wastes coordination on reads or weakens a critical invariant. State the freshness requirement for each operation.
+
+| Operation | Reasonable starting point | Accepted trade-off |
+|---|---|---|
+| Feed display | Cache or asynchronously refreshed projection | Briefly stale content. |
+| Inventory reservation | Authoritative conditional write | More coordination on the critical path. |
+
+---
+
+## Chapter check
+
+Before moving on, answer these questions without relying on the wording of the lesson:
+
+1. Name one trade-off introduced by horizontal rather than vertical scaling.
+2. Why does tail latency matter more as a request fans out to dependencies?
+3. What workload or measurement would make you revisit your chosen design?
+
+Explain an architecture choice with the workload, goal, cost, and revisit trigger in the same breath. Use [practice exercises](./practice.md) and [interview scenarios](./mock.md) to practice that reasoning.

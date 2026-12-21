@@ -1,5 +1,24 @@
 # API Design
 
+## Chapter orientation
+
+> **The design question:** What contract lets clients perform useful work while remaining predictable under retries, evolution, and partial failure?
+
+An API is a boundary with two responsibilities: make valid operations easy to express and make invalid or uncertain outcomes understandable. Design the contract around resources and domain guarantees, then choose a communication style and encoding that fit the consumers.
+
+### Chapter map
+
+1. **API Fundamentals** — Identify consumers, ownership, failure semantics, and compatibility needs.
+2. **Data Formats** — Trade human readability against size, processing, and schema tooling.
+3. **API Architectural Styles** — Choose REST, GraphQL, RPC, or events from the interaction pattern.
+4. **REST API Design** — Use resources and HTTP semantics to make behavior predictable.
+5. **GraphQL Deep Dive** — Balance client-shaped reads against query-cost controls.
+6. **gRPC Deep Dive** — Use typed RPC where generated contracts and streaming fit.
+7. **API Versioning** — Evolve contracts without stranding older consumers.
+8. **Idempotency** — Make retries of side-effecting requests safe.
+9. **Pagination and Filtering** — Bound collection responses and provide stable traversal.
+10. **Errors and Retry Semantics** — Tell clients which failures may be retried and how.
+
 An API is a versioned communication contract between a producer and a consumer. It defines the **allowed operations, data shape, authentication, failure behavior, compatibility rules, and operational limits**.
 
 A strong interview answer should cover more than endpoint names. It should explain:
@@ -982,3 +1001,24 @@ The strongest design balances:
 | Performance and protection | Fast enough and bounded against abuse |
 | Sync and async behavior | Immediate for reads, durable for uncertain writes |
 | Convenience and security | Good developer experience with least privilege |
+
+## Worked example: A client retries a payment request
+
+A mobile client sends `POST /payments` and loses the connection before receiving the response. It cannot infer whether the server created the payment. With an idempotency key scoped to the caller and operation, the retry can return the original result rather than creating a second payment. Reusing the key with a different payload should be rejected rather than silently treated as the same intent.
+
+| Contract choice | What it communicates | Why it matters on retry |
+|---|---|---|
+| No idempotency key | A new POST attempt | The server may create a second payment. |
+| Stable idempotency key | The same logical payment attempt | The server can return the recorded outcome for that attempt. |
+
+---
+
+## Chapter check
+
+Before moving on, answer these questions without relying on the wording of the lesson:
+
+1. Explain how `PUT` differs from `PATCH` when fields are omitted.
+2. For a timed-out payment call, what does the client know and not know?
+3. Name two controls needed to keep a flexible GraphQL query from becoming unbounded work.
+
+A good API answer covers the successful request, the retry, the error, and the next compatible change—not just the endpoint name. Use [practice exercises](./practice.md) and [interview scenarios](./mock.md) to test a complete contract.

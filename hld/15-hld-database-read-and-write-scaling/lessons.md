@@ -1,5 +1,16 @@
 # Database Read and Write Scaling
 
+## Chapter orientation
+
+> **The design question:** Which measured database bottleneck should be addressed first, and what new consistency or routing obligation comes with the fix?
+
+Scaling is a sequence, not a shopping list: inspect query plans and saturation, reduce avoidable work, then add replicas or partitions when evidence points there. Each extra copy or shard increases the number of states and paths the application must understand.
+
+### Chapter map
+
+1. **Query performance and read paths** — Improve selective reads and route freshness-sensitive queries deliberately.
+2. **Data layout and write scaling** — Partition or shard only after choosing ownership and query boundaries.
+
 Scale the access pattern before adding infrastructure. Inspect slow queries, rows scanned, index selectivity, lock waits, connection saturation, and read/write skew. Every replica, shard, or materialized copy creates operational and consistency obligations.
 
 ## 1. Query performance and read paths
@@ -32,3 +43,25 @@ flowchart LR
 | Sharding | Horizontal capacity and isolation | Routing, rebalancing, cross-shard operations |
 
 For cross-shard workflows, use application-level orchestration or sagas when atomic distributed commits are not practical. Measure per-shard latency and utilization; averages hide hot keys. See [practice.md](./practice.md) and [mock.md](./mock.md).
+
+## Worked example: A dashboard query slows as the orders table grows
+
+First inspect the filter, selected columns, and execution plan; a missing composite index or per-row query pattern may be the cause. A read replica helps when the database is read-capacity bound, but it does not fix a bad query and may return stale data. Sharding is a later choice when one database’s write or storage capacity is actually exhausted.
+
+| Observed cause | Try first | Trade-off |
+|---|---|---|
+| Excess rows scanned | Index/query-shape improvement | Indexes consume storage and add write work. |
+| Read capacity bound | Read replica or materialized view | Freshness and refresh behavior must be explicit. |
+| Single-node write/storage ceiling | Partitioning or sharding | Routing, rebalance, and cross-shard work. |
+
+---
+
+## Chapter check
+
+Before moving on, answer these questions without relying on the wording of the lesson:
+
+1. How can an execution plan reveal work the application did not intend?
+2. What read-after-write behavior changes when a replica is used?
+3. What makes a shard key poor even if it evenly divides stored rows?
+
+Tune measured query work before distributing it; if distribution is necessary, make freshness and ownership part of the API contract. Practice the decision sequence with [practice exercises](./practice.md) and [interview scenarios](./mock.md).

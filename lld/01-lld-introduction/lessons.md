@@ -1,5 +1,21 @@
 # LLD Introduction — Lesson Notes
 
+## Chapter orientation
+
+> **The central question:** How do you turn a feature request into a small implementation model whose objects own their state and rules, and whose collaborations can be tested?
+
+LLD lives between a requirement and working code. Read it by moving from scope to responsibilities, then trace one operation across those responsibilities. Keep the model only as detailed as needed to explain valid behavior, important boundaries, and likely change.
+
+### Chapter map
+
+1. **What low-level design means** — turn requirements into responsibilities, contracts, and invariants.
+2. **LLD, HLD, and machine coding** — choose the right level of detail for the task.
+3. **Interview types and evaluation** — make assumptions and trade-offs visible.
+4. **Functional design and object-oriented design** — choose between transformations and state-owning objects.
+5. **When not to use OOP** — recognize when a function or plain data is the clearer model.
+6. **How to think in an LLD interview** — clarify, model, trace, and revise one scenario.
+
+
 ## What low-level design means
 
 Low-level design (LLD) describes the internal structure of a software component: its types, responsibilities, interfaces, state, and collaborations. It is the bridge between a requirement and an implementation plan.
@@ -371,3 +387,23 @@ The key lessons from this introduction are:
 - Good communication matters as much as the design itself.
 
 Once you internalize this, later LLD problems become easier because you are not trying to memorize patterns—you are reasoning from first principles.
+
+## Worked example: reserve a parking spot
+
+Suppose the requirement is to admit a vehicle and issue a ticket. Keep the first model small: `ParkingLot` owns spot availability, `Vehicle` supplies the attributes needed for matching, and `Ticket` records the successful reservation. A request flows from an entry operation to spot selection, then to a state change and ticket creation. The key invariant is that one spot cannot be assigned to two active tickets.
+
+The allocation decision belongs at the boundary that can make the check and state change indivisible. A `ParkingLot` operation is a reasonable owner for a small in-memory model; a separate allocation policy becomes useful if matching rules vary. A controller can collect input, but should not independently check availability and then update a spot, because another request could intervene. Payment and gate hardware remain out of scope until the requirement includes them.
+
+Trace both outcomes: a compatible free spot yields exactly one active ticket; no compatible spot yields a clear rejection and changes no spot state. This is enough detail to guide implementation without designing the entire parking business.
+
+---
+
+## Chapter check
+
+Use the parking example, or another requirement you know, to check your model:
+
+1. Which part belongs to LLD, and which questions would require a higher-level system view?
+2. Which object owns the reservation invariant, and what interaction changes its state?
+3. What is the simplest valid model, and what test would expose a duplicate assignment?
+
+If you can explain the boundary, trace a successful and rejected request, and justify one simpler alternative, you are ready to apply the concepts. Use [practice exercises](./practice.md) to test the result.

@@ -1,5 +1,20 @@
 # SOLID Principles — Lesson Notes
 
+## Chapter orientation
+
+> **The central question:** Which boundary lets a requirement change without breaking unrelated behavior or violating a caller's contract?
+
+Start with a change request and follow its impact. SRP separates reasons to change; OCP contains real variation; LSP protects users of a contract; ISP narrows what clients depend on; DIP points policy toward capabilities rather than infrastructure.
+
+### Chapter map
+
+1. **A practical way to use these notes** — diagnose a concrete change before naming a principle.
+2. **SRP and OCP** — isolate distinct reasons to change and credible new variants.
+3. **LSP and ISP** — preserve behavioral promises and keep client contracts focused.
+4. **DIP** — make stable policy depend on the capability it needs.
+5. **Applying the principles together** — compare the benefit of a boundary with its indirection cost.
+
+
 SOLID is a set of design rules that help us preserve flexibility as software changes. The principles are valuable because they reduce coupling, clarify responsibilities, and make it easier to add behavior without rewriting large parts of the system.
 
 The best way to use SOLID is not as a slogan checklist. It is as a lens for asking whether a specific design boundary actually reduces change cost. If a principle adds complexity without reducing real maintenance risk, it is being applied too aggressively.
@@ -480,3 +495,22 @@ When answering design questions, explain the trade-off:
 - when the abstraction would become over-engineering
 
 Good SOLID answers are practical, not doctrinal. Real software design is about managing cost, not memorizing rules.
+
+
+## Worked example: add CSV to the report workflow
+
+An order-report workflow loads orders, formats them, and sends the result. If one `ReportService` owns database queries, HTML formatting, and delivery, CSV support changes it for a new reason (SRP). Extracting the formatter gives the workflow one capability it can depend on; an HTML or CSV implementation can fulfill the same contract (OCP). The formatter must preserve the contract for all valid reports, not throw for a supported format (LSP), and a query-only client should not inherit formatting methods it does not use (ISP).
+
+Keep the workflow dependent on a report-formatting capability, with concrete formatters assembled at startup (DIP). This split is justified if formats are genuine variants; for one permanent output, a small conditional may be clearer. The invariant is that the chosen format represents the same order data and does not change loading or delivery semantics. Test the new formatter against representative and empty reports, and verify that the workflow delegates without changing its other responsibilities.
+
+---
+
+## Chapter check
+
+Use the report example to check the principles:
+
+1. Which distinct reasons to change justify the report boundaries?
+2. What behavior must every formatter preserve so it can substitute for another?
+3. Which clients need a narrow contract, and where should implementations be wired?
+
+If you can explain both the coupling removed and the abstractions added, use [practice exercises](./practice.md) and [interview scenarios](./mock.md) to test the result.

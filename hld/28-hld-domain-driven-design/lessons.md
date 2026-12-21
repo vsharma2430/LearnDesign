@@ -1,5 +1,17 @@
 # Domain-Driven Design
 
+## Chapter orientation
+
+> **The design question:** Where does a business rule belong, and which meanings should remain local to a bounded context?
+
+Domain-Driven Design treats language and invariants as architecture inputs. A model is useful within the context where its terms and rules are understood; forcing every team to share one universal model can create more translation and coupling than consistency.
+
+### Chapter map
+
+1. **Domain language and bounded contexts** — Make terminology explicit and map context relationships.
+2. **Entities, value objects, and aggregates** — Place identity and invariant enforcement at the right boundary.
+3. **Domain events and anti-corruption layers** — Translate external models and publish meaningful business facts.
+
 Domain-Driven Design (DDD) aligns software models and team boundaries with the business domain. It is most valuable when rules are complex and language ambiguity causes defects; it is usually excessive for straightforward data-entry applications.
 
 ## 1. Domain language and bounded contexts
@@ -40,3 +52,24 @@ flowchart LR
 | Anti-corruption layer | Translation at context boundary | Map partner status into internal fulfillment state |
 
 Use events for meaningful business changes, not every internal setter. Define whether a rule is local to an aggregate or requires a workflow across contexts. See [practice.md](./practice.md) and [mock.md](./mock.md).
+
+## Worked example: “Account” means different things to identity and billing
+
+Identity may define an account as a login and credential set; billing may define one as a payer with invoices and tax details. A bounded context lets each model stay coherent. An anti-corruption layer translates between them rather than allowing one schema to dictate the other’s rules.
+
+| Term/model | Identity context | Billing context |
+|---|---|---|
+| Account | Principal that can authenticate. | Party responsible for payment and invoices. |
+| Integration | Stable contract plus translation | Avoids leaking one model’s assumptions into the other. |
+
+---
+
+## Chapter check
+
+Before moving on, answer these questions without relying on the wording of the lesson:
+
+1. Why is a bounded context not automatically a microservice?
+2. What invariant should an aggregate root protect?
+3. When is an anti-corruption layer worth its translation code?
+
+Use shared language to clarify boundaries, then enforce invariants where the domain can actually keep them. Continue with [practice exercises](./practice.md) and [interview scenarios](./mock.md).

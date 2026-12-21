@@ -1,5 +1,21 @@
 # Design Principles — Lesson Notes
 
+## Chapter orientation
+
+> **The central question:** Which design principle reduces a real cost of change here—and what complexity would applying it add?
+
+Use these principles as tests of a concrete design, not as rules to maximize. Look for duplicated knowledge, unnecessary machinery, independent variation, or a call chain that exposes private structure; then compare the smallest credible alternatives.
+
+### Chapter map
+
+1. **DRY** — centralize one rule, but do not merge merely similar policies.
+2. **KISS** — minimize concepts, not simply lines of code.
+3. **YAGNI** — delay speculative extension machinery while keeping real changes localized.
+4. **Composition over inheritance** — combine independent behaviors without false subtype claims.
+5. **Law of Demeter / Least Knowledge** — ask collaborators for domain behavior instead of exposing object-graph structure.
+6. **How these principles work together** — balance simplicity, duplication, and justified variation.
+
+
 These principles are not commandments. They are decision tools. A good design usually comes from balancing trade-offs: fewer moving parts, less duplication, lower coupling, and enough flexibility to handle real change without building a big abstraction before the need is proven.
 
 When we talk about design principles, the real question is not “Which slogan wins?” but “What is the likely cost of change?” If a design makes the next feature easier to add and easier to reason about, it is probably a good fit. If it adds complexity without fixing a real problem, it is not.
@@ -337,3 +353,22 @@ A principle is useful only if it reduces confusion and maintenance cost. If it c
 ### One-line summary
 
 Good software design is not about blindly following slogans. It is about choosing the simplest structure that captures real domain relationships, avoids duplicate knowledge, and keeps future change manageable without overbuilding.
+
+
+## Worked example: add a second pricing rule
+
+Suppose checkout currently applies one fixed discount. A direct calculation may be the clearest design; a `DiscountPolicy` interface and a registry would add concepts without serving a current requirement. When the product now needs separate member and seasonal rules, first determine whether those rules represent one shared business fact or genuinely distinct policies. Centralize shared eligibility knowledge (DRY), but keep distinct calculations distinct rather than hiding them in a generic helper.
+
+If the policies vary independently and are selected at runtime, composition can keep checkout stable while each policy remains testable. If the set is small and closed, a `switch` may still be simpler. The invariant is that checkout applies the selected rule exactly once and never silently falls back to a different discount. This example shows how YAGNI and OCP work together: postpone the extension point until the variation is real, then add only the boundary that isolates it.
+
+---
+
+## Chapter check
+
+Use the pricing example to check your judgment:
+
+1. Is repeated code duplicate knowledge, or only similar-looking implementation?
+2. When does a policy interface reduce change cost more than it adds indirection?
+3. What invariant must hold when a strategy is selected, and how would you test it?
+
+If you can name the concrete pressure, explain a simpler alternative, and state what evidence would justify revisiting the design, use [practice exercises](./practice.md) and [interview scenarios](./mock.md) to test the result.

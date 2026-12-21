@@ -1,5 +1,25 @@
 # Dependency Management and Extensibility — Lesson Notes
 
+## Chapter orientation
+
+> **The central question:** Which collaborators are real requirements of an object, and where should their concrete implementations be selected?
+
+Make dependencies visible at the boundary where they are needed. Separate the consumer’s capability contract from construction and lifecycle policy, then compare explicit wiring with framework indirection and hidden global lookup.
+
+### Chapter map
+
+1. **Dependencies and coupling** — distinguish a necessary collaborator from an avoidable detail.
+2. **Dependency Injection and Inversion of Control** — separate supplying a dependency from delegating control.
+3. **Injection styles** — choose constructor, setter, method, or locator based on lifetime and necessity.
+4. **Manual wiring and DI frameworks** — compare visibility with lifecycle automation.
+5. **Contracts and dependency direction** — make the consumer depend on a focused capability.
+6. **Test seams and alternatives** — isolate meaningful behavior without mocking every detail.
+7. **Designing for credible change** — add extension points for demonstrated variation.
+8. **Hidden dependencies and service locators** — expose dependencies rather than fetching ambient state.
+9. **Lifecycle and scopes** — align object lifetime with state, resource ownership, and concurrency.
+10. **Practical design checklist** — verify wiring, contracts, and lifetimes together.
+
+
 Good dependency design makes collaboration explicit, keeps policy testable,
 and leaves object construction in a clear place. Extensibility is not a goal
 to add abstractions for every imaginable future; it is the ability to change
@@ -178,3 +198,22 @@ rules explicit and consistent with the framework's actual semantics.
 - Are lifecycle and concurrent-use assumptions clear?
 - Can tests exercise behavior without relying on hidden global state?
 - Is a DI framework removing real complexity, or adding indirection?
+
+
+## Worked example: wire a receipt service
+
+A `ReceiptService` needs the capability to send a message, not SMTP configuration or a vendor SDK. Give it a required `MessageSender` at construction; application startup creates the concrete sender and supplies it. A test can provide a small fake that records the message or reports a failure. The composition root owns the implementation choice, while the service owns the decision about when a receipt should be sent.
+
+Constructor injection keeps the service valid as soon as it exists. Passing a sender to one method is more accurate if only that operation needs it; a setter is justified only if optionality or replacement is part of the lifecycle. Manual wiring is usually clearest for a small object graph, while a DI framework can help manage many registrations and scopes. In either case, a shared sender must satisfy its concurrency and lifecycle contract.
+
+---
+
+## Chapter check
+
+Use a receipt service and message sender to review the design:
+
+1. Which dependency is required at construction, and which is needed for only one operation?
+2. Where is the concrete sender selected, and what should the service contract promise?
+3. When would a manual composition root be clearer than a DI framework?
+
+If you can trace construction, use, testing, and disposal without hidden global state, use [practice exercises](./practice.md) and [interview scenarios](./mock.md) to test the result.

@@ -1,5 +1,23 @@
 # OOP Fundamentals — Lessons
 
+## Chapter orientation
+
+> **The central question:** Which concepts should own state and behavior, and what contract keeps each object valid as it changes?
+
+Follow an object from construction through a meaningful operation and, where relevant, to cleanup. At each step ask what callers may rely on, which state is protected, and whether a function, value, interface, or class is the simplest fit.
+
+### Chapter map
+
+1. **Classes, objects, state, and behavior** — distinguish a type definition from a particular object and its current state.
+2. **Encapsulation and abstraction** — protect rules behind operations with useful guarantees.
+3. **Interfaces, inheritance, and polymorphism** — vary implementations while preserving the promised contract.
+4. **Construction, lifecycle, and static/final members** — create valid objects, manage resources, and make sharing constraints explicit.
+5. **Enums and state transitions** — represent closed alternatives without allowing invalid transitions.
+6. **Immutability and equality** — decide when value-based sharing is safer than mutation.
+7. **Entities, value objects, DTOs, and domain models** — separate identity, domain rules, and transport shape.
+8. **Anemic and rich domain models** — place business behavior where it can be enforced without needless ceremony.
+
+
 Object-oriented programming (OOP) is a way to organize a program around concepts that own state and provide behavior. The aim is not to turn every noun into a class. A good model makes valid operations easy to find, prevents invalid states, and gives callers a small, dependable contract.
 
 Examples use Java-like pseudocode. The design ideas apply in other languages, although syntax and features (such as access modifiers, destructors, and interfaces) differ.
@@ -325,3 +343,22 @@ Try to answer without looking back:
 6. Give one case where an anemic model is reasonable and one where domain behavior should live with state.
 
 Use the exercises in [practice.md](practice.md) to apply these ideas to complete designs.
+
+
+## Worked example: an order moves through its lifecycle
+
+Treat an `Order` as an entity because its identity persists while its status changes. Keep line items and their quantities with the order if they define that order's purchase; represent `Money` as an immutable value whose equality depends on amount and currency. The order can expose operations such as `addItem`, `pay`, and `ship` rather than public setters that let any caller skip a rule.
+
+An API request/response object can remain a DTO; it does not need to be the object that enforces the lifecycle. A pure calculation such as tax can remain a function if it has no state to protect. The trade-off is intentional: a rich `Order` adds behavior to the domain model, while a data-only record plus service may be simpler for straightforward CRUD. In either design, one clear boundary must reject shipping before payment and repeated transitions that are not allowed.
+
+---
+
+## Chapter check
+
+Use the order model to check your understanding:
+
+1. Why is `Order` an entity while `Money` is a value object?
+2. Which contract prevents an unpaid order from shipping, and where should it live?
+3. Which calculation can remain a pure function instead of becoming another stateful class?
+
+If you can explain object identity, a protected invariant, and one reason to prefer a simpler alternative, use [practice exercises](./practice.md) and [interview scenarios](./mock.md) to test the result.

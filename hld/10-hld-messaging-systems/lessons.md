@@ -1,5 +1,24 @@
 # Messaging Systems
 
+## Chapter orientation
+
+> **The design question:** How can producers and consumers exchange durable work while tolerating retries, lag, and independent deployment?
+
+A broker is not a magic delivery guarantee. Think of a message as a durable record with an owner, key, retention horizon, acknowledgment rule, and consumer effect. End-to-end correctness depends on the producer’s write, broker delivery, and consumer’s idempotent state change.
+
+### Chapter map
+
+1. **Kafka for System Design** — Understand logs, partitions, offsets, and consumer groups.
+2. **RabbitMQ vs SQS vs SNS vs Pulsar** — Select broker semantics from routing and retention needs.
+3. **Message Acknowledgments** — Define when work is safe to remove from delivery.
+4. **Message Ordering** — Scope ordering to a key or partition where possible.
+5. **Message Retention** — Keep records long enough for recovery and replay.
+6. **Transactional Outbox Pattern** — Close the gap between a database commit and message publication.
+7. **Inbox Pattern** — Deduplicate consumer effects with durable message identity.
+8. **Schema Registry and Schema Evolution** — Evolve message contracts across independently deployed clients.
+9. **Fan-Out and Fan-In** — Model one event feeding several consumers and combined results.
+10. **Command Message and Message Envelope** — Separate instruction from metadata needed to route and trace it.
+
 Messaging systems let components exchange work and facts without requiring the sender and receiver to be available at the same time. A broker can buffer bursts, isolate failures, distribute data to independent consumers, and retain events for replay. These benefits come with new design responsibilities: delivery is usually asynchronous, duplicates are possible, consumers can lag, schemas evolve, and ordering is limited to a defined scope.
 
 Start with the business contract rather than a broker feature list:
@@ -302,3 +321,24 @@ Before choosing or operating a messaging design, state:
 6. Retry/backoff, DLQ, redrive, delayed work, and cancellation behavior.
 7. Capacity bounds, batching thresholds, backpressure, and overload response.
 8. Schema compatibility, observability, and operator recovery procedure.
+
+## Worked example: An order event is delivered twice after a worker restart
+
+The order service writes its order row and an outbox event in one local transaction. A publisher may send the event and crash before recording that it did so, making a duplicate delivery possible. The consumer records the event ID with its local effect, so replay can be recognized without claiming that the broker delivered exactly once end to end.
+
+| Boundary | Reliable design | Remaining responsibility |
+|---|---|---|
+| Database to broker | Transactional outbox | Publisher may send a duplicate. |
+| Broker to consumer state | Inbox/idempotent handler | Deduplication retention and transaction scope. |
+
+---
+
+## Chapter check
+
+Before moving on, answer these questions without relying on the wording of the lesson:
+
+1. Why can an acknowledgment made before durable processing lose work?
+2. How does a partition key affect ordering and parallelism?
+3. Where does an outbox help, and why does it not remove the need for idempotent consumers?
+
+State the delivery guarantee at each boundary and make repeated processing safe where the business effect requires it. Use [practice exercises](./practice.md) and [interview scenarios](./mock.md) to trace retries.

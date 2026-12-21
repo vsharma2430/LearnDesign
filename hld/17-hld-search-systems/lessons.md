@@ -1,5 +1,17 @@
 # Search Systems
 
+## Chapter orientation
+
+> **The design question:** How should text be transformed, matched, and ranked so users find relevant documents without confusing the search index for the source of truth?
+
+Search has two stages: an analyzer turns text into searchable terms, then a retrieval and ranking process decides which documents best answer a query. Improving recall can reduce precision, while richer matching and aggregation consume more compute.
+
+### Chapter map
+
+1. **Text analysis and inverted indexes** — Build terms-to-document structures with compatible query analysis.
+2. **Relevance and fuzzy matching** — Balance exactness, recall, ranking quality, and query cost.
+3. **Facets and search architecture** — Support guided filtering while controlling aggregation cost.
+
 Search is a retrieval and ranking problem, not merely a database query. Define whether users need exact lookup, full-text relevance, typo tolerance, autocomplete, or faceted exploration; these needs often require different indexes and latency budgets.
 
 ## 1. Text analysis and inverted indexes
@@ -38,3 +50,24 @@ flowchart LR
 | Faceted aggregation | Supports guided filtering | Cost rises with cardinality and result breadth |
 
 Monitor indexing lag, query latency percentiles, zero-result rate, click-through with bias awareness, and shard imbalance. Evaluate analyzer changes through side-by-side relevance tests before rollout. See [practice.md](./practice.md) and [mock.md](./mock.md).
+
+## Worked example: A shopper searches for a misspelled product name
+
+An exact term query is cheap and precise but may return no result for a typo. A fuzzy fallback can help when exact retrieval is empty, though it may return unrelated names and take more work. The product record remains authoritative in the database; an outbox or change stream lets the search index catch up and be rebuilt.
+
+| Search path | Benefit | Risk |
+|---|---|---|
+| Exact match first | Fast, predictable matches. | Misses misspellings or alternate forms. |
+| Fuzzy fallback | Improves recall for likely typos. | More compute and lower precision. |
+
+---
+
+## Chapter check
+
+Before moving on, answer these questions without relying on the wording of the lesson:
+
+1. What does an inverted index map?
+2. Why can a fresh database write be absent from search results temporarily?
+3. When is a fuzzy fallback preferable to applying fuzzy matching to every query?
+
+Treat relevance as a measurable product behavior and the index as a rebuildable projection. Use [practice exercises](./practice.md) and [interview scenarios](./mock.md) to compare query paths.

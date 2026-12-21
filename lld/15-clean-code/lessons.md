@@ -1,5 +1,23 @@
 # Clean Code for LLD — Lesson Notes
 
+## Chapter orientation
+
+> **The central question:** Can a reader understand the intent, ownership, and failure behavior without reconstructing the whole program?
+
+Evaluate code by the effort required to understand and safely change it, not by line count or stylistic slogans. Trace names, side effects, responsibilities, and invariants through one real operation, then refactor only where the boundary becomes clearer.
+
+### Chapter map
+
+1. **Naming** — describe domain meaning and actual behavior.
+2. **Function design** — keep purpose, inputs, outputs, and side effects legible.
+3. **Class responsibilities and cohesion** — group behavior by a coherent contract and reason to change.
+4. **God objects and responsibility placement** — move decisions to owners rather than splitting by line count.
+5. **Readability and control flow** — keep the ordinary path visible and failures explicit.
+6. **Comments and documentation** — explain rationale and constraints, not syntax.
+7. **Error behavior and testing** — make outcomes observable through contracts and invariants.
+8. **Refactoring with intent** — preserve behavior while improving internal structure.
+
+
 Clean code is code whose intent, responsibilities, and behavior can be
 understood and changed without unnecessary effort. It is not a particular
 formatting style or a contest to minimize lines. In low-level design, clarity
@@ -160,3 +178,22 @@ separately where practical.
 - Do comments explain rationale rather than restate code?
 - Do tests verify behavior and invariants rather than private structure?
 - Are external effects isolated only where a useful test or boundary requires it?
+
+
+## Worked example: make booking behavior readable
+
+A `placeBooking` operation should make its successful path visible: validate the request, reserve a seat, persist the booking, then report the outcome according to the notification policy. Names such as `reserveSeat` and `BookingConfirmed` communicate intent better than `process` and `done`. The seat allocator owns the no-double-booking invariant; the workflow coordinates steps but does not duplicate that rule.
+
+A helper is useful when it names a domain decision or isolates a failure boundary. Extracting every line into a tiny method creates navigation without clearer ownership. A test should assert that a failed reservation creates no confirmed booking and that persistence failure is not presented as success. The cleanest design is the one where a reader can see these guarantees from the contract and focused tests, not one with the fewest lines.
+
+---
+
+## Chapter check
+
+Use the booking workflow to review readability:
+
+1. Which names reveal the domain action, and which hide it behind generic wording?
+2. Where is the no-double-booking invariant enforced and tested?
+3. Which extraction clarifies ownership, and which would only add another forwarding step?
+
+If a teammate can trace the successful path and one failure without relying on private implementation details, use [practice exercises](./practice.md) and [interview scenarios](./mock.md) to test the result.

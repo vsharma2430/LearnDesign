@@ -2,6 +2,16 @@
 
 This directory turns the outline in [`../topics/lld.md`](../topics/lld.md) into a self-paced course. Each numbered module has an overview, lesson notes, and practice prompts. Work through modules in order, or use the roadmap to jump to a topic.
 
+## Three-pass study method
+
+For each lesson, read in three passes:
+
+1. **Find responsibilities:** identify entities, owners, invariants, and public operations.
+2. **Study the seams:** compare interfaces and patterns, then ask what changes they isolate.
+3. **Walk behavior:** trace a normal call, a boundary case, and a failure or requirement change.
+
+Complete the practice questions before viewing the solutions. Afterward, sketch the design from memory and explain why every class and interface exists.
+
 ## Modules
 
 1. [LLD Introduction](01-lld-introduction/README.md)

@@ -16,6 +16,16 @@ This directory turns the outline in [`../topics/sql.md`](../topics/sql.md) into 
 10. [Advanced SQL](10-advanced-sql/lessons.md)
 11. [SQL Optimization and Interview Preparation](11-sql-optimization-and-interview-preparation/lessons.md)
 
+## Three-pass study method
+
+For each lesson, read in three passes:
+
+1. **Build the model:** identify rows, keys, relationships, and transaction boundaries.
+2. **Trace the behavior:** follow filtering, joins, aggregation, locking, or index use through the database.
+3. **Verify and measure:** test edge rows, inspect an execution plan, and explain the cost.
+
+Complete the practice questions before viewing reference answers. Afterward, write the query and explain both the result and the database work.
+
 ## Suggested study loop
 
 1. Learn relational modeling and transaction behavior before tuning queries.

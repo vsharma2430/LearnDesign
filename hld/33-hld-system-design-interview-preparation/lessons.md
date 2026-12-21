@@ -1,5 +1,17 @@
 # System Design Interview Preparation
 
+## Chapter orientation
+
+> **The design question:** How can you make a defensible design under time pressure when requirements are incomplete and the interviewer can change constraints?
+
+Treat the interview as a collaborative investigation. Move from user goals to measurable constraints, then to data flow and the first bottleneck. A useful answer exposes assumptions and changes depth when the evidence or interviewer’s priorities change.
+
+### Chapter map
+
+1. **A repeatable interview structure** — Clarify scope, estimate scale, and sketch a coherent baseline.
+2. **Bottlenecks and trade-off justification** — Trace critical paths and explain alternatives with evidence.
+3. **Communication and case-study practice** — Narrate decisions and adapt the design when assumptions change.
+
 A system design interview evaluates how you reason through an underspecified problem, not whether you recall a canonical diagram. Make assumptions visible, prioritize the core user journey, and adapt depth to the interviewer’s signals.
 
 ## 1. A repeatable interview structure
@@ -42,3 +54,24 @@ flowchart LR
 ```
 
 Practice end-to-end cases such as URL shortening, feeds, chat, rate limiting, order processing, and analytics. For each, change one constraint—write rate, global consistency, retention, or cost—and explain what changes. See [practice.md](./practice.md) for drills and [mock.md](./mock.md) for interviewer-led cases.
+
+## Worked example: A URL-shortener prompt becomes a capacity question
+
+Start by asking whether links expire, whether redirects must be globally low-latency, and how much abuse protection is required. Estimate reads versus writes before choosing a storage and cache strategy. If the interviewer raises redirect volume, revisit the read path; if links need strong uniqueness, revisit ID generation and write coordination.
+
+| Interview move | Useful output | Avoid |
+|---|---|---|
+| Clarify and estimate | Explicit assumptions and dominant workload. | A long questionnaire or false precision. |
+| Deep dive and compare | One critical path, one failure, and a revisit trigger. | A diagram full of components without data flow. |
+
+---
+
+## Chapter check
+
+Before moving on, answer these questions without relying on the wording of the lesson:
+
+1. What assumptions would you clarify before designing a URL shortener?
+2. How do rough estimates change a storage or caching choice?
+3. Give a concise “given X, choose Y because Z; the cost is C” explanation.
+
+A strong interview design is a sequence of justified decisions, not a memorized reference diagram. Use [practice exercises](./practice.md) for drills and [mock interviews](./mock.md) for timed discussion.

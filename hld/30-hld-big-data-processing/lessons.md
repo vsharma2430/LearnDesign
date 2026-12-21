@@ -1,5 +1,17 @@
 # Big Data Processing
 
+## Chapter orientation
+
+> **The design question:** How fresh must an analytical result be, and what replay, lateness, and quality guarantees are needed to produce it?
+
+Batch and streaming are different processing contracts. Batch works over a bounded dataset and makes recomputation straightforward; streaming continuously updates state and must define event time, late data, recovery, and backpressure.
+
+### Chapter map
+
+1. **Batch, streams, and processing models** — Match latency and replay needs to bounded or unbounded input.
+2. **Architectures and processing semantics** — Choose how events are replayed and how duplicates are handled.
+3. **Serving, quality, and governance** — Deliver trusted data with lineage, freshness, and access controls.
+
 Big-data architecture moves, transforms, and serves datasets that exceed the convenient scale or latency model of one application/database. Start with freshness, replayability, query shape, data volume, and correctness—not the label “big data.”
 
 ## 1. Batch, streams, and processing models
@@ -47,3 +59,24 @@ Data lineage records where data originated and how it was transformed. Quality c
 | OLAP | Columnar scans/aggregates | Reporting and exploration | Data freshness and pipeline ownership |
 
 See [practice.md](./practice.md) and [mock.md](./mock.md) for streaming and analytics designs.
+
+## Worked example: A sales dashboard receives late events
+
+A stream processor can update the current sales window quickly, but an event may arrive after its event-time window has closed. The system needs a watermark and a policy: revise the aggregate, emit a correction, or stop accepting late updates. A scheduled batch recomputation can provide a reconciliation path, but it trades freshness for simpler historical calculation.
+
+| Mode | Strength | Cost |
+|---|---|---|
+| Streaming | Low-latency updates as events arrive. | State, late data, replay, and backpressure semantics. |
+| Batch recomputation | Clear bounded input and reproducible result. | Result is delayed until the job completes. |
+
+---
+
+## Chapter check
+
+Before moving on, answer these questions without relying on the wording of the lesson:
+
+1. How does event time differ from processing time?
+2. What end-to-end condition makes an effect effectively once despite at-least-once delivery?
+3. Why should analytics quality checks include freshness and lineage?
+
+Choose the processing model from the freshness contract and define what happens when history changes after a result is served. Practice with [practice exercises](./practice.md) and [interview scenarios](./mock.md).

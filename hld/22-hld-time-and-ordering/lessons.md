@@ -1,5 +1,16 @@
 # Time and Ordering
 
+## Chapter orientation
+
+> **The design question:** Which notion of time is needed—human-readable time, elapsed duration, total order, or causal order?
+
+A timestamp answers “what did this clock report?”; it does not automatically answer “which event caused which?” Use wall clocks for calendar context, monotonic clocks for durations, and explicit logical or sequence metadata when ordering affects correctness.
+
+### Chapter map
+
+1. **Clocks, timestamps, and ordering** — Separate clock readings from causal and total ordering.
+2. **Vector clocks** — Detect whether versions are ordered or concurrent.
+
 Wall-clock time is an imperfect estimate of when an event occurred. Clock skew arises from drift, synchronization error, VM pauses, and network delay. A timestamp can help with display and diagnostics, but it does not prove causal order across machines.
 
 ## 1. Clocks, timestamps, and ordering
@@ -32,3 +43,24 @@ flowchart LR
 | Central sequence | Total order at one authority | Per-aggregate ordered events | Coordination and throughput bottleneck |
 
 Choose the weakest ordering guarantee that satisfies the product, document timestamp uncertainty, and test clock jumps and out-of-order delivery. See [practice.md](./practice.md) and [mock.md](./mock.md).
+
+## Worked example: Two offline edits arrive after reconnect
+
+Two devices edit the same document while offline. Their wall-clock timestamps may be skewed, so choosing the numerically later time can discard a concurrent change. Version vectors can show that neither edit causally follows the other; the application then needs a merge rule or conflict UI.
+
+| Metadata | What it tells you | Limitation |
+|---|---|---|
+| Wall-clock timestamp | Approximate civil time. | Clock skew can misorder events. |
+| Vector clock | Causal precedence or concurrency. | Does not decide how business data should merge. |
+
+---
+
+## Chapter check
+
+Before moving on, answer these questions without relying on the wording of the lesson:
+
+1. Why use a monotonic clock for measuring elapsed time?
+2. What does it mean when two vector clocks are incomparable?
+3. When is per-entity ordering enough instead of one global sequence?
+
+Choose ordering metadata to match the invariant and do not use clock comparison as a substitute for conflict policy. Continue with [practice exercises](./practice.md) and [interview scenarios](./mock.md).

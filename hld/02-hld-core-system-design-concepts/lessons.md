@@ -1,5 +1,26 @@
 # Core System Design Concepts
 
+## Chapter orientation
+
+> **The design question:** Which system property is limiting the design, and which change improves it without quietly weakening another guarantee?
+
+Think of scalability, availability, reliability, latency, throughput, and consistency as different dials—not synonyms. A change such as adding replicas may increase read capacity and availability while introducing lag that affects read-after-write behavior.
+
+### Chapter map
+
+1. **Scalability** — Separate the bottleneck from the mechanism used to add capacity.
+2. **Availability** — Define what it means for a user request to succeed.
+3. **Reliability** — Protect correctness through retries, durable writes, and recovery.
+4. **Single Point of Failure (SPOF)** — Find components whose loss removes a critical capability.
+5. **Latency vs Throughput vs Bandwidth** — Distinguish time per operation, work rate, and data-transfer capacity.
+6. **Consistent Hashing** — Limit how much placement changes when a node joins or leaves.
+7. **CAP Theorem** — Reason about consistency and availability during a network partition.
+8. **Consistency Models** — Select freshness guarantees for each operation.
+9. **Back-of-the-Envelope Estimation** — Use rough arithmetic to expose the dominant resource.
+10. **Resilience** — Keep core behavior useful through partial failure.
+11. **Maintainability** — Preserve the ability to change the design safely.
+12. **Autoscaling** — Add or remove capacity in response to measured demand.
+
 System design is not about memorizing definitions. It is about understanding trade-offs: cost vs. latency, correctness vs. responsiveness, simplicity vs. resilience, and speed vs. operational risk.
 
 A strong interview answer explains what the system is optimizing for, what it is protecting against, and what the failure modes are.
@@ -314,3 +335,24 @@ The real skill in system design is not reciting definitions. It is recognizing t
 | Maintainability | Can the system evolve safely? | Simpler systems are easier to change, but may cap growth |
 
 The best system design answers explain the objective, the constraints, the bottlenecks, and the trade-offs. That is what makes a design sound rather than merely plausible.
+
+## Worked example: A feed grows beyond one database
+
+A photo feed begins with one application and one database. When reads dominate, a cache and read replica may relieve pressure; if writes or retained data become the limit, those changes do not solve the same problem. Sharding may spread write load, but adds routing and cross-shard query costs. Measure the bottleneck before choosing the lever.
+
+| Observed limit | Plausible first lever | New cost |
+|---|---|---|
+| Read-heavy database | Cache or read replica | Staleness and cache invalidation. |
+| Write or storage capacity | Partition or shard | Data placement and cross-partition work. |
+
+---
+
+## Chapter check
+
+Before moving on, answer these questions without relying on the wording of the lesson:
+
+1. Give an example where a system is available but unreliable.
+2. For a read-heavy feed, compare a replica with a shard and explain why they solve different limits.
+3. Estimate which measurement you would inspect before scaling a database.
+
+Use precise terms: name the property that is failing, the lever that addresses it, and the trade-off that lever introduces. Continue with [practice exercises](./practice.md) and [interview scenarios](./mock.md).

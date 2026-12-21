@@ -1,5 +1,17 @@
 # Database Fundamentals and Storage Engines
 
+## Chapter orientation
+
+> **The design question:** How do logical data models and physical storage engines shape correctness, recovery, and workload performance?
+
+A database model describes how the application asks for data; a storage engine determines how those reads and writes become durable bytes. Choose from invariants and query shape, then validate the engine with realistic reads, writes, and recovery tests.
+
+### Chapter map
+
+1. **Database models and schema** — Match entities, relationships, and constraints to access patterns.
+2. **Transactions, ACID, and concurrency** — Protect invariants while concurrent requests change state.
+3. **Durability and storage engine internals** — Understand logs, pages, compaction, and crash recovery.
+
 Database selection starts with access patterns, consistency requirements, transaction boundaries, data shape, and operating constraints—not a SQL/NoSQL slogan. A storage engine is the mechanism that turns logical reads and writes into indexed, durable physical data.
 
 ## 1. Database models and schema
@@ -45,3 +57,24 @@ flowchart TD
 | MVCC | Readers see snapshots with reduced blocking | Old versions consume space until safely reclaimed |
 
 The right design follows workload and correctness. Benchmark representative queries, inspect query plans, and test recovery—not just steady-state throughput. See [practice.md](./practice.md) and [mock.md](./mock.md).
+
+## Worked example: An order write must survive a process crash
+
+For an order with a unique external reference, a relational constraint can prevent duplicate rows while a transaction changes the order and its payment state. The write-ahead log makes committed changes recoverable according to the configured flush and replication policy. The application still needs backups for operator error or broader loss.
+
+| Design choice | Useful guarantee | Cost to account for |
+|---|---|---|
+| Unique constraint + transaction | Enforces a local invariant atomically. | Contention and transaction scope matter. |
+| WAL + tested backup | Supports crash recovery and point-in-time restore. | Durability depends on configuration and restore practice. |
+
+---
+
+## Chapter check
+
+Before moving on, answer these questions without relying on the wording of the lesson:
+
+1. What does ACID isolation protect that a storage model alone does not?
+2. Compare B+ trees and LSM trees by read/write workload and maintenance cost.
+3. Why are replicas not substitutes for independent backups?
+
+The database choice should follow the invariant and workload, while durability claims should name the failure model they cover. Use [practice exercises](./practice.md) and [interview scenarios](./mock.md) to reason from a workload.

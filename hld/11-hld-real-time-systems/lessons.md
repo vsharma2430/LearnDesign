@@ -1,5 +1,22 @@
 # Real-Time Systems
 
+## Chapter orientation
+
+> **The design question:** How do you keep live state responsive while preserving durable history and handling clients that disconnect?
+
+Real-time systems have different lifetimes of state: a typing indicator may expire quickly, a chat message must survive offline time, and a collaborative edit needs a conflict model. Give each state type its own storage, ordering, and recovery rules instead of treating every update as a durable broadcast.
+
+### Chapter map
+
+1. **Presence, Online Status, and Typing Indicators** — Represent short-lived signals with leases and bounded freshness.
+2. **Chat Message Storage** — Persist messages and define conversation ordering.
+3. **Offline Message Delivery** — Let reconnecting clients catch up without losing history.
+4. **Connection Management** — Scale gateways, heartbeats, and per-client backpressure.
+5. **Real-Time Leaderboards** — Balance update freshness, ranking cost, and abuse controls.
+6. **Real-Time Collaboration** — Choose document consistency based on user experience.
+7. **Operational Transformation (OT)** — Transform concurrent edits against an evolving operation history.
+8. **CRDTs (Conflict-Free Replicated Data Types)** — Merge supported concurrent operations under defined data types.
+
 Real-time systems deliver changes while they are still useful. In web products, “real-time” usually means a latency objective such as “most updates appear within 300 ms,” not a hard deadline guarantee. A sound design separates authoritative state from live delivery: persist important changes, publish them quickly, and make reconnect or replay capable of repairing gaps.
 
 ## 1. Presence, Online Status, and Typing Indicators
@@ -260,3 +277,24 @@ Neither approach is universally superior. Compare concrete libraries and data ty
 - Plan for disconnect, reconnect storms, stale presence, and lost notifications.
 - For collaboration, specify conflict semantics, operation versions, snapshots, and compaction.
 - Measure end-to-end freshness, not only transport availability or queue depth.
+
+## Worked example: A chat recipient reconnects after being offline
+
+A typing indicator should expire when its connection lease expires; storing it as permanent history would leave stale “typing” state. A message, by contrast, is durable: after reconnect, the client asks for messages after its last acknowledged sequence and can safely retry delivery using message IDs. The live socket improves latency but is not the record of truth.
+
+| State | Lifetime and source | Reconnect behavior |
+|---|---|---|
+| Typing indicator | Ephemeral lease | Expires without replay. |
+| Chat message | Durable conversation log | Catch up from last acknowledged position. |
+
+---
+
+## Chapter check
+
+Before moving on, answer these questions without relying on the wording of the lesson:
+
+1. Why is presence usually a lease rather than a durable fact?
+2. What must an offline catch-up protocol identify to avoid gaps or duplicates?
+3. When would OT or a CRDT be a better fit than a single-writer document model?
+
+Separate “currently connected” from “must never be lost,” and design reconnect behavior around durable identifiers and acknowledgments. Continue with [practice exercises](./practice.md) and [interview scenarios](./mock.md).

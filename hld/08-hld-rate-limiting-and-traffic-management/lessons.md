@@ -1,5 +1,21 @@
 # Rate Limiting and Traffic Management
 
+## Chapter orientation
+
+> **The design question:** How can a system enforce customer budgets and preserve service capacity without treating every kind of excess traffic alike?
+
+Traffic control is a layered admission decision: identify who is asking, estimate the work, enforce the relevant budget, then compare demand with current safe capacity. A customer quota and a service overload signal are different inputs and should produce clearly different behavior.
+
+### Chapter map
+
+1. **API Quotas and Usage-Based Limits** — Define the principal, metered unit, period, and overage policy.
+2. **Burst Traffic Handling** — Absorb only the short excess that bounded capacity can recover from.
+3. **Concurrency Limits** — Cap in-flight work that occupies scarce resources.
+4. **Fair Queuing and Priority Queues** — Keep one workload from monopolizing shared service.
+5. **Admission Control** — Reject or defer work when capacity is not safely available.
+6. **Traffic Shaping** — Pace admitted work toward a constrained dependency.
+7. **Distributed Counters** — Choose the precision and failure behavior of shared enforcement.
+
 Traffic management protects shared system capacity while keeping service useful to legitimate clients. It combines customer-facing policy (quotas and fairness) with real-time protection (admission, concurrency, shaping, and shedding). These controls are related, but they answer different questions:
 
 - **Quota:** How much work may this principal consume in a billing or policy period?
@@ -221,3 +237,24 @@ Track allowed and rejected work, queue depth and age, active concurrency, policy
 | Limit spans many gateway replicas | Atomic shared or leased distributed budget | Local fallback and explicit failure mode |
 
 A sound design combines policy enforcement with operational feedback. State who is limited, what is measured, what happens at the boundary, and how the system behaves when the enforcement mechanism itself fails.
+
+## Worked example: A launch creates more reservations than the service can complete
+
+If reservation demand briefly exceeds completion capacity, a bounded queue may absorb some work, but it cannot erase a sustained gap. Separate inexpensive catalog reads from reservations, cap reservation concurrency, and accept only work that can finish before its deadline. Requests beyond the safe budget should receive clear retry guidance or be shed rather than queued forever.
+
+| Response | What it buys | Limit to state |
+|---|---|---|
+| Bounded queue | Smooths a short burst for delay-tolerant work. | Queue size, age, and caller deadline. |
+| Load shedding | Preserves capacity for critical work. | Explicit priority and user-visible rejection. |
+
+---
+
+## Chapter check
+
+Before moving on, answer these questions without relying on the wording of the lesson:
+
+1. How is a monthly quota different from a per-second rate limit?
+2. When does queueing turn a burst into a latency problem?
+3. Which signal would you use to decide whether to admit more expensive work?
+
+A safe traffic policy has a budget, a bounded waiting strategy, and a defined rejection path. Practice capacity and fairness decisions in [practice exercises](./practice.md) and [interview scenarios](./mock.md).

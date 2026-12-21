@@ -1,5 +1,16 @@
 # Failure Handling
 
+## Chapter orientation
+
+> **The design question:** How should a service detect suspected failures, bound waiting, and stop work cleanly without depending on graceful shutdown?
+
+A failure detector is a sensor, not an oracle: delay and overload can look like a crashed process. Combine conservative health signals with deadlines and bounded recovery actions, and make correctness survive the process being killed at any point.
+
+### Chapter map
+
+1. **Heartbeats and failure detection** — Treat missed signals as suspicion and distinguish liveness from readiness.
+2. **Timeouts, retries, and graceful shutdown** — Bound work, avoid retry amplification, and drain safely.
+
 Failures are often ambiguous: a caller may time out after the server committed a request. Robust systems bound waiting, limit retry amplification, and make recovery visible. Define failure behavior for every dependency on the critical path.
 
 ## 1. Heartbeats and failure detection
@@ -35,3 +46,24 @@ sequenceDiagram
 | Graceful drain | Abrupt loss of in-flight work | Long shutdown or stuck deploys |
 
 Observe failure rate, timeout rate, retry count, queue age, health transitions, and shutdown completion. Test process termination and network partitions, not just clean exceptions. See [practice.md](./practice.md) and [mock.md](./mock.md).
+
+## Worked example: A slow dependency triggers nested retries
+
+A request has a 2-second caller deadline and calls two services in sequence. Giving each dependency a fresh 2-second timeout can exceed the user’s budget; passing the remaining deadline keeps the total bounded. Retrying every timeout immediately would increase load on the already slow service, so retries need a budget, backoff, and safe operation semantics.
+
+| Control | What it bounds | Misconfiguration cost |
+|---|---|---|
+| End-to-end deadline | Total caller wait and in-flight work. | Too short may reject work that could complete. |
+| Bounded retry budget | Extra attempts during transient faults. | Too generous can amplify an outage. |
+
+---
+
+## Chapter check
+
+Before moving on, answer these questions without relying on the wording of the lesson:
+
+1. Why should liveness and readiness checks be distinct?
+2. How should downstream calls use the caller’s remaining deadline?
+3. What must remain correct if a process is force-killed before shutdown hooks run?
+
+Assume health signals can be wrong and shutdown can be abrupt; correctness should rely on durable state and bounded protocols. Use [practice exercises](./practice.md) and [interview scenarios](./mock.md).

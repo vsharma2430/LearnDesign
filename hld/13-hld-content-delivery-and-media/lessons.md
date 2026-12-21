@@ -1,5 +1,17 @@
 # Content Delivery and Media
 
+## Chapter orientation
+
+> **The design question:** How can large media move from private upload to fast global playback without turning the origin into the bottleneck?
+
+Separate the control plane from the data path: the application authorizes a transfer, while object storage and a CDN carry most of the bytes. Transform only the variants the product needs, and make expiry, cacheability, and media quality part of the design.
+
+### Chapter map
+
+1. **Signed URLs and signed cookies** — Grant short-lived scoped access without an application lookup per segment.
+2. **Image optimization** — Trade visual quality and processing cost against delivered bytes.
+3. **Adaptive video streaming** — Let the player choose among encoded representations as conditions change.
+
 Media systems combine large immutable or versioned objects with latency-sensitive delivery. Separate upload/origin storage from distribution, and decide explicitly how authorization, caching, transformations, and lifecycle work.
 
 ## 1. Signed URLs and signed cookies
@@ -37,3 +49,24 @@ flowchart LR
 | CDN delivery | Global, repeatable reads | Cache invalidation, authorization, and egress cost |
 
 Keep manifests and segments cacheable where possible, but align token expiry with playback duration and segment access. Encrypt content and use DRM only where the product and licensing requirements demand it; DRM adds client and operational complexity. Instrument startup delay, rebuffer ratio, bitrate switches, delivery errors, and completion rates. See [practice.md](./practice.md) and [mock.md](./mock.md).
+
+## Worked example: A viewer starts a video on a variable connection
+
+The application authorizes playback and issues a signed access token. The player fetches a manifest and begins with a representation appropriate to its buffer and estimated bandwidth; later it can switch bitrate. CDN-cached segments reduce origin load, while token expiry must remain compatible with the intended playback session.
+
+| Delivery choice | What the viewer gets | Trade-off |
+|---|---|---|
+| One fixed progressive file | Simple playback and fewer variants. | No bitrate adaptation; poor fit for changing bandwidth. |
+| Segmented adaptive stream | Player can switch among representations. | More encoding, manifests, segments, and cache policy. |
+
+---
+
+## Chapter check
+
+Before moving on, answer these questions without relying on the wording of the lesson:
+
+1. Why should signatures be treated like bearer credentials?
+2. What does adaptive bitrate change when bandwidth falls?
+3. Name two metrics that describe playback quality better than total bytes served.
+
+Media delivery works best when authorization, transformation, storage, and edge caching are designed as one path. See [practice exercises](./practice.md) and [interview scenarios](./mock.md).

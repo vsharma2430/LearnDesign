@@ -1,5 +1,23 @@
 # LLD Interview Approach — Lesson Notes
 
+## Chapter orientation
+
+> **The central question:** How can you make a design conversation concrete, revisable, and correct under the assumptions that matter?
+
+Treat the interview as collaborative reasoning. Clarify only requirements that affect the model, state remaining assumptions, assign each invariant an owner, and use one end-to-end scenario to test whether the design is coherent.
+
+### Chapter map
+
+1. **A repeatable sequence** — move from scope to concepts, responsibilities, interactions, and tests.
+2. **Clarifying requirements** — ask about rules and constraints that change the design.
+3. **Modeling entities, values, and policies** — represent identity and behavior without turning every noun into a class.
+4. **Responsibilities, ownership, and invariants** — place each rule where it can be enforced.
+5. **Diagrams and code-first communication** — select a representation that answers the current question.
+6. **Patterns and principles** — apply vocabulary only when it solves a demonstrated pressure.
+7. **Scenario validation and follow-ups** — update the smallest affected boundary when assumptions change.
+8. **Time, communication, and common failure modes** — keep the discussion focused and evidence-based.
+
+
 An LLD interview is a collaborative design conversation, not a race to list
 patterns or produce a complete codebase. The goal is to turn an ambiguous
 problem into a small, coherent model, explain important trade-offs, and show
@@ -178,3 +196,22 @@ the design.
 - Are the abstractions justified by a real variation or test seam?
 - Did I describe key trade-offs and what would change my choice?
 - Can I incorporate a new requirement with a focused update?
+
+
+## Worked example: scope a parking-lot design
+
+Begin by asking which vehicle types and spot types matter, how a spot is selected, whether reservations or payments are in scope, and whether simultaneous entry requests must be handled. State any unanswered assumptions rather than designing every possible feature. Under a basic assumption, `ParkingLot` or an allocation policy selects a compatible free spot, `ParkingSpot` changes availability, and `Ticket` records the active assignment.
+
+Walk a normal entry through the objects, then trace “no compatible spot” and two concurrent requests for the same spot. The invariant is one active ticket per occupied spot. A direct allocation method is enough for one fixed rule; a replaceable policy is justified when the prompt requires multiple allocation strategies. If a follow-up adds reservations, update the smallest affected state transition and explain what remains unchanged.
+
+---
+
+## Chapter check
+
+Use the parking-lot prompt to rehearse a concise design discussion:
+
+1. Which clarifying question could change the assignment model or its concurrency boundary?
+2. Can you trace a successful reservation and an unavailable-spot response end to end?
+3. What would change if allocation policy became configurable, and what would remain invariant?
+
+If you can explain assumptions, object ownership, one success, one failure, and a reasoned alternative, use [practice exercises](./practice.md) and [interview scenarios](./mock.md) to rehearse the approach.

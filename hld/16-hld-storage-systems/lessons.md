@@ -1,5 +1,17 @@
 # Storage Systems
 
+## Chapter orientation
+
+> **The design question:** Should data be addressed as blocks, paths, or whole objects, and how will it remain durable and recoverable?
+
+Storage interfaces are shaped by the unit of access. A database wants small random reads and writes; a media service often wants immutable objects; a shared workspace needs path and directory semantics. Durability then depends on placement, repair, and recovery—not simply the number of copies.
+
+### Chapter map
+
+1. **Storage interfaces and distributed files** — Choose block, file, or object semantics for the client workload.
+2. **Durability, replication, and erasure coding** — Trade redundancy and recovery cost across failure domains.
+3. **Data organization and lifecycle** — Plan integrity, retention, tiering, deletion, and restore.
+
 Choose storage by access unit, latency, sharing, durability, and lifecycle. Object, file, and block storage are interfaces with different semantics; none is universally “best.”
 
 ## 1. Storage interfaces and distributed files
@@ -37,3 +49,24 @@ Hot/warm/cold tiers trade access latency and retrieval cost against storage pric
 | Erasure coding | Data/parity fragments | Large, cold or durable datasets | Reconstruction and repair overhead |
 
 Make retention, tenant isolation, encryption keys, regional residency, and deletion verifiable. Monitor capacity forecasts, repair backlog, checksum failures, restore time, and lifecycle transitions. See [practice.md](./practice.md) and [mock.md](./mock.md).
+
+## Worked example: Store an uploaded video and retain a recoverable copy
+
+The upload service can store the original video as an object, issue a key, and let a CDN deliver derived segments. Erasure coding may reduce capacity cost for a large cold archive, while full replicas may offer simpler or faster reads. Neither protects against an accidentally propagated deletion unless independent backup and restore procedures cover it.
+
+| Choice | Strength | Cost |
+|---|---|---|
+| Replication | Full copies simplify reads and repair. | Consumes more raw capacity. |
+| Erasure coding | Parity fragments reduce storage overhead at scale. | Reconstruction and repair use extra work and time. |
+
+---
+
+## Chapter check
+
+Before moving on, answer these questions without relying on the wording of the lesson:
+
+1. What access semantics distinguish object from file storage?
+2. Why place replicas or coded fragments across failure domains?
+3. How does an archive differ from a backup?
+
+Choose storage from the access unit and recovery objective, and test that the data can actually be restored. Use [practice exercises](./practice.md) and [interview scenarios](./mock.md).

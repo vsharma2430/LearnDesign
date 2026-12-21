@@ -1,5 +1,17 @@
 # Multi-Tenancy
 
+## Chapter orientation
+
+> **The design question:** How can one product share infrastructure across customers without allowing data leakage or noisy-neighbor behavior?
+
+Tenant identity is a security and resource boundary that must travel with the request through storage, cache, jobs, events, and operations. A `tenant_id` column helps only when every read, write, and derived copy is scoped and verified.
+
+### Chapter map
+
+1. **Data models and isolation** — Compare shared, schema-separated, and dedicated deployment models.
+2. **Fairness, security, and lifecycle** — Control resource usage, credential scope, export, and deletion.
+3. **Operations and observability** — Make tenant migration and isolation measurable and auditable.
+
 Multi-tenancy lets one product serve multiple customer organizations while balancing isolation, cost, and operational efficiency. A tenant boundary affects identity, storage, caches, quotas, encryption, observability, backups, and deletion—not only a `tenant_id` column.
 
 ## 1. Data models and isolation
@@ -44,3 +56,24 @@ Provisioning and migration should be resumable and idempotent. Tenant-level moni
 | Tenant-specific deletion | Filtered purge is complex | Simpler boundary, still includes backups/derived data |
 
 See [practice.md](./practice.md) and [mock.md](./mock.md) for isolation and noisy-neighbor scenarios.
+
+## Worked example: A shared SaaS endpoint serves two organizations
+
+The server derives tenant identity from a verified membership claim, then scopes the invoice query and cache key to that tenant. A request parameter alone must not select another organization. A large tenant may later move to a dedicated cell, but the migration needs a verified cutover and a consistent ownership rule.
+
+| Model | Advantage | Obligation |
+|---|---|---|
+| Shared tables | Efficient for many small tenants. | Every query and derived key needs strict tenant scoping. |
+| Dedicated database/cell | Stronger resource isolation. | Provisioning, migrations, and fleet operations multiply. |
+
+---
+
+## Chapter check
+
+Before moving on, answer these questions without relying on the wording of the lesson:
+
+1. Where should tenant identity come from?
+2. Name two derived systems that must preserve tenant scope beyond the primary database.
+3. What noisy-neighbor metric would reveal unfair resource use?
+
+Treat tenant scope as a cross-cutting invariant and test isolation at every data boundary. Use [practice exercises](./practice.md) and [interview scenarios](./mock.md) to evaluate isolation tiers.

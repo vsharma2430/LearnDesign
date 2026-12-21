@@ -1,5 +1,17 @@
 # Data Structures for Scale
 
+## Chapter orientation
+
+> **The design question:** Can a compact data structure answer the required query accurately enough, and what does approximation make impossible?
+
+Choose a structure from the question it answers, not its name: spatial candidate lookup, ordered access, integrity comparison, distinct counting, or frequency estimation. Approximation saves memory or time, but the tolerated error and any exact confirmation path must be explicit.
+
+### Chapter map
+
+1. **Spatial indexing: geohash, quadtrees, and R-trees** — Narrow spatial candidates before exact geometric filtering.
+2. **Ordered and integrity structures** — Support ordered updates or locate divergent data efficiently.
+3. **Streaming sketches** — Estimate cardinality or frequency using bounded memory.
+
 Large-scale data structures trade exact answers, update cost, memory, and query speed. Select them from a clear query contract: exact or approximate, update frequency, mergeability, and acceptable error.
 
 ## 1. Spatial indexing: geohash, quadtrees, and R-trees
@@ -37,3 +49,24 @@ flowchart TD
 | Count-Min Sketch | Approximate frequency | Overestimates from collisions |
 
 For any approximate structure, document error bounds, merge behavior, reset/aging strategy, and whether decisions require exact confirmation. See [practice.md](./practice.md) and [mock.md](./mock.md).
+
+## Worked example: Estimate unique viewers for a live event
+
+A dashboard can merge HyperLogLog sketches from many regions to estimate unique viewers using compact state. It cannot provide the list of viewers, and its estimate has error. Billing or access enforcement that needs exact identities must use a different data path.
+
+| Structure | Can answer | Cannot promise |
+|---|---|---|
+| HyperLogLog | Approximate distinct count; mergeable summaries. | Exact membership or a list of members. |
+| Exact identity store | Which viewers are present. | The same compact memory footprint as a sketch. |
+
+---
+
+## Chapter check
+
+Before moving on, answer these questions without relying on the wording of the lesson:
+
+1. Why can a geohash query need neighboring cells and exact distance filtering?
+2. What does a Count-Min Sketch collision do to a frequency estimate?
+3. Which product decisions must not rely on an approximate count without confirmation?
+
+Write down the error model, merge behavior, and limits of an approximate structure before putting it on a correctness path. Practice with [practice exercises](./practice.md) and [interview scenarios](./mock.md).

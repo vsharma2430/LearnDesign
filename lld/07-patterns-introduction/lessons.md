@@ -1,5 +1,21 @@
 # Design Patterns Introduction — Lesson Notes
 
+## Chapter orientation
+
+> **The central question:** When does a named pattern make a real design pressure easier to explain than direct code?
+
+Treat patterns as reusable design vocabulary, not templates. Start with a concrete requirement, compare the direct implementation with a pattern-shaped alternative, and retain the extra roles only when they clarify ownership or isolate likely change.
+
+### Chapter map
+
+1. **What problem do patterns solve?** — locate a recurring pressure in creation, structure, or behavior.
+2. **Why use a pattern?** — identify the responsibility, variation, or boundary it clarifies.
+3. **When not to use patterns** — recognize when a function, constructor, or conditional is already clear.
+4. **Anti-patterns and pattern overuse** — see how a once-useful structure can become needless machinery.
+5. **A practical selection method** — choose the smallest structure that solves the current problem.
+6. **Explain the trade-off** — state the benefit, added concepts, and simpler alternative.
+
+
 A design pattern is a named, recurring approach to a design problem in a particular context. It describes a set of roles, the collaboration between them, and the trade-offs involved; it is not a complete implementation to copy into every program.
 
 Patterns are useful design vocabulary. Saying “this is a Strategy” can communicate that a behavior is intentionally interchangeable, but the name alone does not make the design correct. A pattern is a candidate solution to a pressure you can explain. Start with the problem and constraints, then decide whether the pattern is a simpler way to express the solution.
@@ -83,3 +99,22 @@ When presenting a design, describe the pressure, the chosen boundary, and what t
 > “The tax rule is currently fixed, so I kept it as a direct calculation. If we add independently selected tax policies, I would introduce a policy interface at the point where the rule varies. That seam would isolate the change, but adding it now would create indirection without a current benefit.”
 
 This is stronger than saying “I used Strategy because it is extensible.” It explains why the abstraction is justified now and names the simpler alternative.
+
+
+## Worked example: shipping choices
+
+A checkout flow that always uses one shipping calculation can call that calculation directly. When ground and express delivery become independently selectable, a `ShippingPolicy` contract gives each rule one implementation and lets checkout delegate the calculation. The client or composition boundary selects the policy; checkout still owns the common order flow. The invariant is that every policy returns a cost for the same order inputs and does not alter the order while pricing it.
+
+A small closed set may remain a conditional, which is easier to navigate than several classes. Strategy becomes useful when the alternatives change independently, need separate tests, or are selected at runtime. The pattern's value is localized variation, not the presence of an interface named `Strategy`.
+
+---
+
+## Chapter check
+
+Use the shipping-rule example to test your pattern choice:
+
+1. What current change pressure justifies a replaceable policy?
+2. When is a conditional clearer than Strategy, and what changes that balance?
+3. What behavior should remain invariant when a shipping policy is replaced?
+
+If you can explain the pressure and the cost of the pattern without relying on its name as proof, use [practice exercises](./practice.md) and [interview scenarios](./mock.md) to test the result.

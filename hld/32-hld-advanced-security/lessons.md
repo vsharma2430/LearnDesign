@@ -1,5 +1,17 @@
 # Advanced Security
 
+## Chapter orientation
+
+> **The design question:** Which assets, trust boundaries, and abuse cases matter, and what layered controls reduce their impact?
+
+Security is a chain of checks around identity, transport, data, and operations—not a perimeter product. Threat modeling asks what an attacker or mistake could reach, while least privilege limits the damage if one credential or component is compromised.
+
+### Chapter map
+
+1. **Transport, identity, and secrets** — Protect communication and constrain credential scope and lifetime.
+2. **Zero trust and common web risks** — Validate each request and address risks at the relevant boundary.
+3. **Threat modeling and operations** — Track residual risk, detection, and recovery throughout change.
+
 Security design begins with assets, trust boundaries, threat actors, and impact. Apply defense in depth and least privilege; do not rely on one perimeter control or treat encryption as a substitute for authorization.
 
 ## 1. Transport, identity, and secrets
@@ -36,3 +48,24 @@ flowchart TD
 ## 3. Threat modeling and operations
 
 Threat modeling identifies assets, entry points, trust boundaries, abuse cases, mitigations, and residual risk. Revisit after architecture changes. Protect audit pipelines from tampering, restrict retention, alert on high-risk access, and rehearse credential compromise response. See [practice.md](./practice.md) and [mock.md](./mock.md).
+
+## Worked example: A service credential is exposed in an operational log
+
+If a service token appears in a log, encryption of the database does not revoke it. The response needs to contain the credential, rotate or revoke it, review audit events for its use, and prevent sensitive values from being logged again. Short token lifetimes and narrow scopes limit the window and reachable operations.
+
+| Control | Reduces | Does not replace |
+|---|---|---|
+| Short-lived scoped credential | Exposure duration and available actions. | Detection, revocation, and safe secret handling. |
+| Audit trail | Time to identify use and impact. | Preventive authorization checks. |
+
+---
+
+## Chapter check
+
+Before moving on, answer these questions without relying on the wording of the lesson:
+
+1. What does TLS protect, and what does it not authorize?
+2. Why can a valid identity token still be unsafe to accept for a particular resource?
+3. Which response steps follow a credential exposure?
+
+For each threat, identify prevention, detection, containment, and recovery; no single layer carries the entire guarantee. Use [practice exercises](./practice.md) and [interview scenarios](./mock.md) to test the model.
