@@ -1,41 +1,53 @@
 # Deep-Dive Study Additions
 
-### In-depth lessons for each listed topic
-- Create a one-page concept note for each topic.
-- Explain the problem, architecture pattern, trade-offs, and common failure modes.
-- Connect each concept to at least one production system example.
-- Summarize the key decisions, constraints, and assumptions.
+This module connects recurring HLD decisions that appear across product designs. Use it as a framework for making constraints explicit, tracing a request through a system, and checking what changes when scale or failure assumptions change.
 
-### Practice questions and answers
-- Q: How would you design a URL shortener service?
-  A: Define the problem, estimate scale, propose services for write/read paths, storage choice, rate limits, caching, sharding, and observability.
-- Q: How would you design a notification system?
-  A: Use message queues, fan-out patterns, retry logic, dead-letter queues, idempotency, and delivery tracking.
-- Q: How do you scale a read-heavy social feed service?
-  A: Add caching, CDN support, read replicas, denormalized models, timeline sharding, and asynchronous fan-out.
-- Q: What trade-offs do you evaluate when choosing SQL vs NoSQL?
-  A: Consider consistency, query flexibility, transaction needs, operational complexity, and cost per workload.
-- Q: How do you handle a database hotspot?
-  A: Identify hot keys, rebalance partitions, shard by hash or tenant, add caching, and reduce write amplification.
+## 1. Start from contracts and workload
 
-### Mock interview Q&A
-- Q: Design a chat application with 10M daily active users.
-  A: Start with traffic estimation, define APIs, choose persistent storage, message queues, real-time delivery using WebSockets, presence tracking, offline message sync, and failure handling.
-- Q: Design a rate-limited API gateway.
-  A: Use token buckets or leaky buckets, distributed counters, quota tracking, per-client limits, per-route policies, and circuit breakers.
-- Q: Design a distributed cache layer.
-  A: Explain cache topology, replication, invalidation, warming, eviction policy, hot key handling, and failover strategy.
-- Q: Design an e-commerce order system.
-  A: Separate order creation, payment orchestration, inventory checks, retry workflows, outbox pattern, and eventual consistency with compensating actions.
-- Q: Design a real-time analytics pipeline.
-  A: Use event ingestion, stream processing, bounded windows, aggregation services, storage layers, and alerting dashboards.
+For each design, separate functional requirements (what users can do) from non-functional requirements (latency, availability, durability, freshness, privacy, and cost). Specify the meaning of “accepted,” “delivered,” and “consistent.” Estimate average and peak requests, data retained, payload size, and read/write mix. State which numbers are assumptions and which come from product requirements.
 
-### Interview checklist
-- Clarify scope and constraints.
-- State assumptions upfront.
-- Estimate traffic and data volume.
-- Show a high-level architecture.
-- Explain key components and responsibilities.
-- Discuss read/write paths and failure modes.
-- Compare alternatives and justify decisions.
-- End with operational considerations and monitoring plans.
+Choose storage and partitioning from access patterns and invariants. A relational database is often a strong default for transactional relationships; a key-value/document/wide-column model can suit predictable, high-throughput access patterns. Search engines and caches are usually derived systems; retain a source of truth and a rebuild path. Sharding scales capacity but makes cross-shard operations more expensive. Multi-region writes require an explicit conflict and ownership strategy.
+
+| Decision | Options to compare | Ask before choosing |
+|---|---|---|
+| Service boundaries | Modular monolith, services, serverless | Do teams or workloads need independent deployment/scale? |
+| Storage | Relational, document, key-value, search index | What are the invariants and dominant queries? |
+| Read performance | Index, cache, replica, materialized view | What freshness is acceptable and where is the bottleneck? |
+| Async work | Queue, event log, direct synchronous call | Must work survive retries, bursts, and consumer outages? |
+| Consistency | Strong, session, eventual | Which user-visible invariant must hold immediately? |
+| Availability | Single-region, multi-AZ, multi-region | What are measured RTO/RPO and failure domains? |
+
+## 2. Reliability, security, and operability
+
+Treat timeouts, retries, duplicates, partial failures, hot keys, and overload as normal operating conditions. Bound retries, use idempotency for mutations, isolate dependencies, and define durable queues and dead-letter recovery. Replication improves availability but can copy corruption; back up independently and test restore. Use an outbox or equivalent to close database/event dual-write gaps.
+
+Secure every boundary: authenticate identities, authorize resources and tenants, protect secrets, encrypt transport/storage, and audit sensitive actions. Threat-model entry points and abuse cases. Instrument the user journey with logs, metrics, traces, SLOs, and runbooks. Observe tail latency, saturation, queue age, stale data, and recovery time—not only request averages.
+
+```mermaid
+flowchart LR
+    C[Client] --> E[Edge: auth, rate limits]
+    E --> A[Application services]
+    A --> DB[(Source of truth)]
+    A --> Q[Durable event/queue]
+    Q --> W[Workers and projections]
+    W --> X[(Cache / search / analytics)]
+    A --> O[Logs, metrics, traces, alerts]
+    W --> O
+```
+
+## 3. Evolving a design
+
+Prefer the simplest architecture that meets current requirements and leaves a credible evolution path. Scale vertically or optimize a query before sharding; introduce services when ownership/deployment boundaries justify network costs. Use queues to smooth bursts, not to hide unbounded overload. Degrade optional features while preserving the system’s critical invariants.
+
+Compare frameworks by the problem they solve rather than treating labels as equivalents:
+
+| Framework/pattern | Primary concern | Distinguishing trade-off |
+|---|---|---|
+| CQRS | Separate command and query models | Projection lag and duplicated representations |
+| Event sourcing | Event history as source of truth | Replay/versioning and deletion complexity |
+| Saga | Multi-step business workflow | Compensation is not atomic rollback |
+| Circuit breaker | Stop calls to failing dependencies | Tuning and half-open recovery behavior |
+| Multi-AZ vs multi-region | Failure-domain coverage | Regional complexity, latency, and cost |
+| Batch vs stream | Processing freshness | Simplicity/replay versus continuous state/recovery |
+
+For every major decision, record the assumption, failure mode, operational signal, and migration trigger. See [practice.md](./practice.md) and [mock.md](./mock.md) for exercises and interview cases.

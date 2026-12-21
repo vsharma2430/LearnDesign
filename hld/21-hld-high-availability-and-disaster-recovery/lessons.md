@@ -1,11 +1,45 @@
 # High Availability and Disaster Recovery
 
-### Key topics
-- Active-Active vs Active-Passive
-- Hot, Warm and Cold Standby
-- Failover Strategies
-- Disaster Recovery
-- RTO and RPO
-- Backup and Point-in-Time Recovery
-- Chaos Engineering and Fault Injection
-- Multi-AZ Deployment
+High availability limits interruption during routine component failures; disaster recovery restores service and data after a larger event such as regional loss, corruption, or accidental deletion. Replication improves failover but can also replicate corruption. Backups and tested recovery procedures remain essential.
+
+## 1. Availability topologies and failover
+
+Active-active regions serve traffic concurrently. They improve local latency and can fail over quickly, but require conflict handling, global routing, and careful data ownership. Active-passive keeps a standby ready to take over, simplifying writes but potentially increasing failover time and leaving capacity underused.
+
+Hot standby is provisioned and synchronized for rapid takeover; warm standby needs scaling or recovery work; cold standby is cheaper but takes longer. Multi-AZ deployments protect against a zone failure only when dependencies and network paths are also distributed. Failover needs health criteria, traffic steering, fencing to prevent dual writers, and a tested failback plan.
+
+| Pattern | Recovery speed | Cost/complexity | Typical trade-off |
+|---|---|---|---|
+| Active-active | Fast routing failover | Highest conflict and coordination complexity | Local serving with multi-writer consistency challenges |
+| Active-passive hot | Fast | Standby capacity and replication cost | Simpler authority, standby resource cost |
+| Warm standby | Moderate | Partial capacity/automation | Scale-up delay |
+| Cold standby | Slow | Lowest continuously running cost | Longer restore and validation |
+
+## 2. RTO, RPO, backup, and point-in-time recovery
+
+Recovery Time Objective (RTO) is the target time to restore service. Recovery Point Objective (RPO) is the maximum acceptable data loss measured in time. These targets must be derived from business impact and validated by exercises; they are not guaranteed by choosing a topology.
+
+Backups should be isolated from production credentials and failure domains, encrypted, retained according to policy, and regularly restore-tested. Point-in-time recovery combines a base backup with logs/change records to restore to a selected moment. Validate integrity and application consistency before exposing restored data. Replicas are not backups because deletes and corruption can propagate.
+
+```mermaid
+flowchart LR
+    P[Primary region] -->|continuous replication| S[Standby region]
+    P -->|scheduled snapshots + logs| B[(Isolated backups)]
+    F[Failure / corruption] --> D[Detect and declare]
+    D --> R[Promote or restore]
+    R --> V[Validate data and dependencies]
+    V --> T[Route traffic and monitor]
+```
+
+## 3. Chaos engineering and recovery readiness
+
+Fault injection tests a hypothesis about resilience under controlled conditions: instance loss, latency, dependency outage, or zone disruption. Start in low-risk environments, define blast radius and abort criteria, and verify customer-visible outcomes. Chaos testing does not replace backup restoration or regional failover drills.
+
+| Exercise | Validates | Must measure |
+|---|---|---|
+| Kill one instance | Replication and health routing | Error rate, failover delay |
+| Disable one zone | Fault-domain independence | Capacity, dependency placement |
+| Restore backup | Recoverability | Actual RTO/RPO and data correctness |
+| Regional failover | Runbook and traffic shift | Data loss, split-brain prevention |
+
+Track achieved RTO/RPO, backup age, restore success, failover time, and unresolved runbook steps. See [practice.md](./practice.md) and [mock.md](./mock.md).
