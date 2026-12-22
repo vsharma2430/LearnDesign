@@ -87,15 +87,26 @@ test("uses the SVG brand mark for both page headers and the favicon", async () =
 });
 
 test("allows hiding and restoring the progress and topic sidebar", async () => {
-  const [reader, script, styles] = await Promise.all([
+  const [landing, reader, script, styles] = await Promise.all([
+    readSiteFile("index.html"),
     readSiteFile("reader.html"),
     readSiteFile("assets/reader.js"),
     readSiteFile("assets/styles.css"),
   ]);
 
-  assert.match(reader, /id="sidebar-toggle"[^>]*aria-controls="lesson-sidebar"[^>]*aria-expanded="true"/);
+  assert.match(reader, /class="reader-header-actions">[\s\S]*?<button class="settings-button sidebar-toggle" id="sidebar-toggle"[^>]*aria-controls="lesson-sidebar"[^>]*aria-expanded="true"/);
+  assert.match(reader, /<svg class="sidebar-icon-hide"/);
+  assert.match(reader, /<svg class="sidebar-icon-show"/);
+  assert.match(reader, /<a class="reader-topics-link" href="index\.html" aria-label="All topics" title="All topics">[\s\S]*?<svg/);
+  assert.equal((reader.match(/class="chapter-arrow"/g) || []).length, 2);
+  assert.doesNotMatch(reader, /PREVIOUS LESSON|NEXT LESSON/);
+  assert.match(script, /previous\.setAttribute\("aria-label", previousLesson \? `Previous lesson:/);
+  assert.match(script, /next\.setAttribute\("aria-label", nextLesson \? `Next lesson:/);
+  assert.match(script, /sidebarToggle\.setAttribute\("aria-label", label\)/);
   assert.match(script, /learndesign-sidebar-hidden-v1/);
   assert.match(script, /setSidebarHidden\(hidden\)/);
   assert.match(styles, /\.reader-layout\.sidebar-hidden \.lesson-sidebar \{ display: none; \}/);
   assert.match(styles, /\.reader-layout\.sidebar-hidden \{ grid-template-columns: minmax\(0, 1fr\); \}/);
+  assert.doesNotMatch(reader, /<span>Settings<\/span>/);
+  assert.doesNotMatch(landing, /<span>Settings<\/span>/);
 });

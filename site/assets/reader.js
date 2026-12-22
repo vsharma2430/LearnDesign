@@ -16,7 +16,9 @@ let progress = { completed: [], lastLesson: "" };
 const setSidebarHidden = (hidden) => {
   readerLayout.classList.toggle("sidebar-hidden", hidden);
   sidebarToggle.setAttribute("aria-expanded", String(!hidden));
-  sidebarToggle.textContent = hidden ? "Show progress & topics" : "Hide progress & topics";
+  const label = hidden ? "Show progress and topics" : "Hide progress and topics";
+  sidebarToggle.setAttribute("aria-label", label);
+  sidebarToggle.title = label;
 };
 
 try {
@@ -96,8 +98,10 @@ const renderChapterControls = () => {
   next.classList.toggle("is-disabled", !nextLesson);
   previous.href = previousLesson ? `?lesson=${encodeURIComponent(previousLesson.id)}` : "#";
   next.href = nextLesson ? `?lesson=${encodeURIComponent(nextLesson.id)}` : "#";
-  previous.querySelector("strong").textContent = previousLesson?.title || "Start of lessons";
-  next.querySelector("strong").textContent = nextLesson?.title || "End of lessons";
+  previous.setAttribute("aria-label", previousLesson ? `Previous lesson: ${previousLesson.title}` : "No previous lesson");
+  next.setAttribute("aria-label", nextLesson ? `Next lesson: ${nextLesson.title}` : "No next lesson");
+  previous.title = previousLesson ? `Previous lesson: ${previousLesson.title}` : "No previous lesson";
+  next.title = nextLesson ? `Next lesson: ${nextLesson.title}` : "No next lesson";
   previous.setAttribute("aria-disabled", String(!previousLesson));
   next.setAttribute("aria-disabled", String(!nextLesson));
 };
