@@ -1,86 +1,138 @@
-# System Design Learning Repository
+# Learn System Design
 
-[![GitHub Pages](https://img.shields.io/badge/GitHub-Pages-blue)](https://vsharma2430.github.io/LearnDesign/)
+[![GitHub Pages](https://img.shields.io/badge/Open-Learning%20Site-blue)](https://vsharma2430.github.io/LearnDesign/)
+[![Node tests](https://img.shields.io/badge/Tests-node--test-brightgreen)](./tests/site.test.mjs)
 
-A structured learning repository for software engineers preparing for system design interviews or strengthening their architecture fundamentals.
+A structured, self-paced repository for learning computer science foundations, database concepts, and high- and low-level system design.
 
 **[Open the interactive learning site](https://vsharma2430.github.io/LearnDesign/)**
 
-The landing page lists only the available topics; selecting one transitions into its responsive lesson reader. Reader settings include system/light/dark/daylight appearance, font size and type, and paragraph indentation. Preferences and lesson progress are saved in the browser. Google Fonts and the Markdown, DOMPurify, and Mermaid readers are loaded from their CDNs. The lesson catalog is generated from `topics/*.md` and the matching lesson directories.
-
 ## Learning tracks
 
-| Track | What you will learn | Start here |
-| --- | --- | --- |
-| Networking | Network foundations, routing, transport protocols, DNS, HTTP/HTTPS, and request flow | [Roadmap](./topics/network.md) · [Lessons](./network/) |
-| Operating systems | Processes, threads, scheduling, synchronization, memory, I/O, file systems, and Linux | [Roadmap](./topics/os.md) · [Lessons](./os/) |
-| SQL and databases | Relational modeling, transactions, indexing, query plans, joins, scaling, and SQL practice | [Roadmap](./topics/sql.md) · [Lessons](./sql/) |
-| High-Level Design | Scalability, availability, caching, storage, messaging, distributed systems, and architecture trade-offs | [Roadmap](./topics/hld.md) · [Modules](./hld/) |
-| Low-Level Design | OOP, relationships, SOLID principles, UML, design patterns, concurrency, and clean code | [Roadmap](./topics/lld.md) · [Modules](./lld/) |
+| Track | Topics covered | Modules | Start |
+| --- | --- | ---: | --- |
+| Foundations: Networking | Routing, transport protocols, DNS, HTTP/HTTPS, and request flow | 8 | [Roadmap](./topics/network.md) · [Lessons](./network/) |
+| Foundations: Operating Systems | Processes, threads, scheduling, synchronization, memory, I/O, and Linux | 11 | [Roadmap](./topics/os.md) · [Lessons](./os/) |
+| Foundations: SQL and Databases | Relational design, transactions, indexing, query plans, joins, and scaling | 11 | [Roadmap](./topics/sql.md) · [Lessons](./sql/) |
+| High-Level Design | Scalability, availability, caching, storage, messaging, distributed systems, and architecture trade-offs | 34 | [Roadmap](./topics/hld.md) · [Modules](./hld/) |
+| Low-Level Design | OOP, relationships, SOLID, UML, design patterns, concurrency, and clean code | 16 | [Roadmap](./topics/lld.md) · [Modules](./lld/) |
 
-## How to use this repository
+Each numbered module contains lesson notes and, where applicable, practice questions and mock interview prompts.
 
-1. **Build your foundation.** Study networking, operating systems, and databases alongside one another.
-2. **Move to high-level design.** Learn how requirements become architecture, and compare alternatives for scalability and reliability.
-3. **Practice low-level design.** Model responsibilities and class interactions, then implement or test a small solution.
-4. **Use active recall.** Close the notes and explain the concept, draw the flow, and defend each design decision.
-5. **Repeat and revise.** Revisit weak areas through the roadmaps and interview-style prompts.
+## Start learning
 
-### 12-week study plan
+### 1. Choose a path
+
+- New to system design: begin with networking, operating systems, and SQL.
+- Preparing for HLD interviews: review the foundations, then follow the HLD modules in order.
+- Preparing for LLD interviews: start with OOP and SOLID principles, then practice a design problem after each patterns section.
+
+### 2. Use a repeatable study loop
+
+1. **Learn** the concept and identify its assumptions.
+2. **Trace** the normal flow and failure modes.
+3. **Practice** recall and answer the interview prompts.
+4. **Build** a diagram, query, or small implementation.
+5. **Review** the trade-offs and revisit the topic after a few days.
+
+For a full design, use:
+
+```text
+requirements -> constraints -> architecture -> trade-offs -> validation
+```
+
+For a low-level design, use:
+
+```text
+requirements -> entities -> responsibilities -> interactions -> edge cases -> tests
+```
+
+### 3. Add interview practice
+
+Do not read a mock answer before attempting the problem. State assumptions, draw the primary flow, identify bottlenecks and failure points, then compare at least two alternatives.
+
+## 12-week study plan
 
 | Phase | Weeks | Focus |
 | --- | --- | --- |
 | Foundations | 1–3 | Networking, operating systems, relational design, transactions, and SQL |
 | Core architecture | 4–6 | APIs, load balancing, caching, storage, messaging, and traffic management |
 | Distributed systems | 7–9 | Consistency, failure handling, availability, consensus, observability, and architecture patterns |
-| Interview practice | 10–12 | HLD scenarios, LLD implementation, diagrams, mock prompts, and timed explanations |
+| Interview practice | 10–12 | HLD scenarios, LLD implementation, diagrams, timed explanations, and weak-area revision |
 
-Adjust the pace to your background. The same topic can be revisited in several study loops:
+Adjust the pace to your background. Four or five focused sessions per week are enough to make progress, but revisit difficult topics with spaced repetition.
 
-- **Fundamentals:** concept → example → edge cases → explanation
-- **HLD:** requirements → constraints → architecture → trade-offs → validation
-- **LLD:** requirements → entities → responsibilities → interactions → edge cases → tests
-- **SQL:** model the data → write the query → verify correctness → inspect performance
+## Interactive reader
+
+The learning site provides:
+
+- Topic catalog with module counts
+- Responsive lesson reader
+- Light, dark, daylight, and system themes
+- Adjustable font family and size
+- Paragraph indentation and reader preferences
+- Saved lesson progress in local browser storage
+- Mermaid diagrams and sanitized Markdown rendering
+
+The catalog is generated from `topics/*.md` and each track's numbered module directories. The reader loads Google Fonts and third-party rendering libraries from CDNs.
 
 ## Repository layout
 
 ```text
-network/         Numbered networking lessons
-os/              Numbered operating-systems lessons
-sql/             Numbered database and SQL lessons
-hld/             High-level design modules, lessons, mocks, and practice
-lld/             Low-level design modules, lessons, and practice
-topics/          Roadmaps and topic checklists used to build the site catalog
-site/            Static learning-site source and generated content
-scripts/         Node.js script that builds the lesson catalog
+network/         Networking modules
+os/              Operating-system modules
+sql/             Database and SQL modules
+hld/             High-level design modules
+lld/             Low-level design modules
+topics/          Roadmaps used to build the site catalog
+site/            Static learning-site source
+scripts/         Dependency-free Node.js catalog builder
+tests/           Site and catalog behavior tests
 books/           Supplemental PDF study material
+.github/workflows/GitHub Pages deployment
 ```
 
-## Run the learning site locally
+Within the HLD and foundation tracks, a typical module is organized as:
 
-The site build has no third-party dependencies. Node.js 18 or newer is recommended.
+```text
+lessons.md       Core lesson notes
+practice.md      Exercises and practice prompts
+mock.md          Interview-style questions and answers
+```
+
+Not every module has every optional file. For example, some HLD modules do not include an overview README, so the catalog uses `lessons.md` as the primary lesson content.
+
+## Run locally
+
+Node.js 18 or newer is recommended. The build has no third-party package dependencies.
 
 ```bash
-# From the repository root
+# Build the catalog and copy module content into site/
 node scripts/build-site.mjs
 
-# Start a static server in another terminal
+# Serve the static site
 cd site
 python3 -m http.server 4173
 ```
 
-Open `http://localhost:4173/`. Run `node scripts/build-site.mjs` again whenever repository Markdown or module directories change.
+Open `http://localhost:4173/`.
 
-Run the site tests with `node --test tests/*.test.mjs`.
+Run the build again whenever a Markdown file or module directory changes.
 
-GitHub Pages deployment is handled by [`.github/workflows/pages.yml`](./.github/workflows/pages.yml). Pushing changes to `main` rebuilds and deploys the `site/` directory.
+```bash
+node --test tests/*.test.mjs
+```
+
+## Deploy
+
+GitHub Pages is deployed through [`.github/workflows/pages.yml`](./.github/workflows/pages.yml). Pushing to `main` runs the build and deploys the complete `site/` directory.
 
 ## Contributing
 
-Contributions should make the material easier to understand and practice.
+Keep contributions focused on learner outcomes:
 
-- Add or update content in the appropriate `network/`, `os/`, `sql/`, `hld/`, or `lld/` module.
-- Keep lesson titles and numbering consistent with the surrounding track.
-- Include learning objectives, examples, trade-offs, and practice prompts where relevant.
-- Update the matching file in `topics/` when a roadmap or topic checklist changes.
-- Build the local site and check the changed pages before opening a pull request.
+- Add or update content in the relevant `network/`, `os/`, `sql/`, `hld/`, or `lld/` module.
+- Preserve numbered module ordering and use clear, descriptive titles.
+- Include objectives, examples, assumptions, trade-offs, and practice prompts where applicable.
+- Update the matching roadmap in `topics/` when changing module structure or topic coverage.
+- Run the build and site tests before opening a pull request.
