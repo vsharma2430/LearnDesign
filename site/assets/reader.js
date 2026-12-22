@@ -1,7 +1,5 @@
 const root = document.documentElement;
 const progressKey = "learndesign-progress-v1";
-const themeKey = "learndesign-theme";
-const themeToggle = document.querySelector("#theme-toggle");
 const lessonContent = document.querySelector("#lesson-content");
 const navigation = document.querySelector("#lesson-navigation");
 const saveStatus = document.querySelector("#save-status");
@@ -11,11 +9,6 @@ let currentIndex = -1;
 let currentTrack;
 let trackLessonIndex = -1;
 let progress = { completed: [], lastLesson: "" };
-
-const setTheme = (theme) => {
-  root.dataset.theme = theme;
-  themeToggle.setAttribute("aria-label", `Switch to ${theme === "dark" ? "light" : "dark"} theme`);
-};
 
 const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (character) => ({
   "&": "&amp;",
@@ -200,9 +193,12 @@ const initialize = async () => {
     loadProgress();
 
     const queryLesson = new URLSearchParams(window.location.search).get("lesson");
+    const queryTrack = new URLSearchParams(window.location.search).get("track");
+    const selectedTrack = catalog.tracks.find((track) => track.id === queryTrack);
     const selectedLesson = lessons.some((lesson) => lesson.id === queryLesson)
       ? queryLesson
-      : lessons.some((lesson) => lesson.id === progress.lastLesson) ? progress.lastLesson : lessons[0].id;
+      : selectedTrack?.modules[0].id
+        || (lessons.some((lesson) => lesson.id === progress.lastLesson) ? progress.lastLesson : lessons[0].id);
     await loadLesson(selectedLesson);
   } catch (error) {
     showError(error);
@@ -220,13 +216,7 @@ document.querySelector("#complete-toggle").addEventListener("click", () => {
   renderLesson();
 });
 
-themeToggle.addEventListener("click", () => {
-  const theme = root.dataset.theme === "dark" ? "light" : "dark";
-  setTheme(theme);
-  localStorage.setItem(themeKey, theme);
-  renderMermaidDiagrams();
-});
-setTheme(localStorage.getItem(themeKey) || "light");
+document.addEventListener("learndesign:preferenceschange", () => renderMermaidDiagrams());
 
 document.addEventListener("keydown", (event) => {
   if (!currentTrack || event.altKey || event.ctrlKey || event.metaKey || event.target instanceof HTMLInputElement) return;
