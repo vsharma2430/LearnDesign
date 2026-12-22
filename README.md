@@ -68,6 +68,7 @@ The learning site provides:
 
 - Topic catalog with module counts
 - Responsive lesson reader
+- Option to hide or restore the progress and topic sidebar on any device
 - Light, dark, daylight, and system themes
 - Adjustable font family and size
 - Paragraph indentation and reader preferences

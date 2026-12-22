@@ -85,3 +85,17 @@ test("uses the SVG brand mark for both page headers and the favicon", async () =
   assert.match(brand, /<svg\b[^>]*viewBox="0 0 48 48"/);
   assert.match(brand, /<path\b/);
 });
+
+test("allows hiding and restoring the progress and topic sidebar", async () => {
+  const [reader, script, styles] = await Promise.all([
+    readSiteFile("reader.html"),
+    readSiteFile("assets/reader.js"),
+    readSiteFile("assets/styles.css"),
+  ]);
+
+  assert.match(reader, /id="sidebar-toggle"[^>]*aria-controls="lesson-sidebar"[^>]*aria-expanded="true"/);
+  assert.match(script, /learndesign-sidebar-hidden-v1/);
+  assert.match(script, /setSidebarHidden\(hidden\)/);
+  assert.match(styles, /\.reader-layout\.sidebar-hidden \.lesson-sidebar \{ display: none; \}/);
+  assert.match(styles, /\.reader-layout\.sidebar-hidden \{ grid-template-columns: minmax\(0, 1fr\); \}/);
+});

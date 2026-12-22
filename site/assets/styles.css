@@ -221,6 +221,9 @@ h1, h2, h3, p { margin-top: 0; }
 .lesson-nav-link.is-complete .lesson-check { border-color: #258568; background: #e9f4f0; }
 :root[data-theme="dark"] .lesson-nav-link.is-complete .lesson-check { background: #233d38; color: #74c8ad; }
 .lesson-main { min-width: 0; max-width: 850px; margin: 0 auto; }
+.reader-tools { display: flex; justify-content: flex-end; margin-bottom: .75rem; }
+.sidebar-toggle { min-height: 2.45rem; border: 1px solid var(--line); border-radius: .65rem; background: var(--surface); padding: .45rem .7rem; color: var(--ink); cursor: pointer; font-size: .75rem; font-weight: 650; }
+.sidebar-toggle:hover { border-color: var(--accent); color: var(--accent); }
 .lesson-meta { display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--line); padding: .2rem 0 1rem; }
 .lesson-meta .eyebrow { margin: 0; }
 .lesson-meta > span { color: var(--muted); font-size: .73rem; white-space: nowrap; }
@@ -498,6 +501,8 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px soli
 .lesson-main { max-width: 900px; }
 .reader-layout { width: min(1560px, 100%); grid-template-columns: minmax(230px, 290px) minmax(0, 1fr); }
 .reader-header-actions { gap: .8rem; }
+.reader-layout.sidebar-hidden { grid-template-columns: minmax(0, 1fr); }
+.reader-layout.sidebar-hidden .lesson-sidebar { display: none; }
 
 @media (min-width: 1600px) {
   .topics-section { max-width: 1320px; }
