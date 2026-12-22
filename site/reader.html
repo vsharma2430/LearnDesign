@@ -35,7 +35,7 @@
       </nav>
     </header>
     <main class="reader-layout">
-      <aside class="lesson-sidebar" aria-label="Lesson navigation">
+      <aside class="lesson-sidebar" id="lesson-sidebar" aria-label="Lesson navigation">
         <a class="back-link" href="index.html">← All topics</a>
         <div class="progress-summary">
           <div class="progress-heading"><strong>Your progress</strong><span id="progress-count">0 / 0</span></div>
@@ -46,6 +46,9 @@
         </nav>
       </aside>
       <section class="lesson-main">
+        <div class="reader-tools">
+          <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-controls="lesson-sidebar" aria-expanded="true">Hide progress &amp; topics</button>
+        </div>
         <div class="lesson-meta">
           <p class="eyebrow" id="lesson-track"></p>
           <span id="lesson-position"></span>

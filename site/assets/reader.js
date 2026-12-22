@@ -1,7 +1,10 @@
 const root = document.documentElement;
 const progressKey = "learndesign-progress-v1";
+const sidebarPreferenceKey = "learndesign-sidebar-hidden-v1";
 const lessonContent = document.querySelector("#lesson-content");
 const navigation = document.querySelector("#lesson-navigation");
+const readerLayout = document.querySelector(".reader-layout");
+const sidebarToggle = document.querySelector("#sidebar-toggle");
 const saveStatus = document.querySelector("#save-status");
 let catalog;
 let lessons = [];
@@ -9,6 +12,18 @@ let currentIndex = -1;
 let currentTrack;
 let trackLessonIndex = -1;
 let progress = { completed: [], lastLesson: "" };
+
+const setSidebarHidden = (hidden) => {
+  readerLayout.classList.toggle("sidebar-hidden", hidden);
+  sidebarToggle.setAttribute("aria-expanded", String(!hidden));
+  sidebarToggle.textContent = hidden ? "Show progress & topics" : "Hide progress & topics";
+};
+
+try {
+  setSidebarHidden(localStorage.getItem(sidebarPreferenceKey) === "true");
+} catch (error) {
+  saveStatus.textContent = `Reader layout preference could not be read: ${error.message}`;
+}
 
 const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (character) => ({
   "&": "&amp;",
@@ -214,6 +229,16 @@ document.querySelector("#complete-toggle").addEventListener("click", () => {
   progress.completed = [...completed];
   saveProgress();
   renderLesson();
+});
+
+sidebarToggle.addEventListener("click", () => {
+  const hidden = !readerLayout.classList.contains("sidebar-hidden");
+  setSidebarHidden(hidden);
+  try {
+    localStorage.setItem(sidebarPreferenceKey, String(hidden));
+  } catch (error) {
+    saveStatus.textContent = `Reader layout preference could not be saved: ${error.message}`;
+  }
 });
 
 document.addEventListener("learndesign:preferenceschange", () => renderMermaidDiagrams());
