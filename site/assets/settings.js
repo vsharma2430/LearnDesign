@@ -118,7 +118,7 @@ readSettings();
 syncControls();
 applySettings();
 
-for (const button of document.querySelectorAll(".settings-button")) {
+for (const button of document.querySelectorAll('.settings-button[aria-haspopup="dialog"]')) {
   button.addEventListener("click", () => settingsDialog.showModal());
 }
 
