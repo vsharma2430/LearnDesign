@@ -6,8 +6,12 @@
     <meta name="theme-color" content="#f5f7fb">
     <meta name="description" content="Read and track progress through the LearnDesign lesson library.">
     <title>Lesson reader · System Design Learning Path</title>
-    <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+    <link rel="icon" href="assets/brand.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/styles.css">
+    <script src="assets/settings.js" defer></script>
     <script defer src="https://cdn.jsdelivr.net/npm/marked@15.0.7/marked.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
@@ -17,19 +21,22 @@
     <a class="skip-link" href="#lesson-content">Skip to lesson</a>
     <header class="site-header">
       <nav class="top-nav" aria-label="Main navigation">
-        <a class="brand" href="index.html" aria-label="System Design Learning Path home">
-          <span class="brand-mark" aria-hidden="true">⌘</span>
-          <span class="brand-name">System Design <span>/ Learn</span></span>
+        <a class="brand" href="index.html" aria-label="LearnDesign home">
+          <img class="brand-mark-image" src="assets/brand.svg" alt="" aria-hidden="true">
+          <span class="brand-name">LearnDesign</span>
         </a>
         <div class="reader-header-actions">
-          <a class="text-link" href="index.html">All learning tracks</a>
-          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">Theme</button>
+          <a class="text-link" href="index.html">All topics</a>
+          <button class="settings-button" type="button" aria-haspopup="dialog" aria-label="Open reading settings">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1a1.8 1.8 0 0 1-2.5 2.5l-.1-.1a1.8 1.8 0 0 0-3 .9v.2a1.8 1.8 0 0 1-3.6 0v-.2a1.8 1.8 0 0 0-3-.9l-.1.1a1.8 1.8 0 0 1-2.5-2.5l.1-.1a1.8 1.8 0 0 0-.9-3H3.7a1.8 1.8 0 0 1 0-3.6h.2a1.8 1.8 0 0 0 .9-3l-.1-.1a1.8 1.8 0 0 1 2.5-2.5l.1.1a1.8 1.8 0 0 0 3-.9v-.2a1.8 1.8 0 0 1 3.6 0v.2a1.8 1.8 0 0 0 3 .9l.1-.1a1.8 1.8 0 0 1 2.5 2.5l-.1.1a1.8 1.8 0 0 0 .9 3h.2a1.8 1.8 0 0 1 0 3.6h-.2a1.8 1.8 0 0 0-.9 3Z"/></svg>
+            <span>Settings</span>
+          </button>
         </div>
       </nav>
     </header>
     <main class="reader-layout">
       <aside class="lesson-sidebar" aria-label="Lesson navigation">
-        <a class="back-link" href="index.html">← All tracks</a>
+        <a class="back-link" href="index.html">← All topics</a>
         <div class="progress-summary">
           <div class="progress-heading"><strong>Your progress</strong><span id="progress-count">0 / 0</span></div>
           <div class="progress-track" role="progressbar" aria-label="Overall lesson progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar"><span></span></div>

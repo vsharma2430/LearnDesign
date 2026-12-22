@@ -6,7 +6,7 @@ A structured learning repository for software engineers preparing for system des
 
 **[Open the interactive learning site](https://vsharma2430.github.io/LearnDesign/)**
 
-The concise landing page provides searchable lesson tracks and a revision loop; the mobile-friendly reader renders Markdown and Mermaid diagrams and saves lesson progress in the browser. Bootstrap and Mermaid are loaded from jsDelivr. The lesson catalog is generated from `topics/*.md` and the matching lesson directories.
+The landing page lists only the available topics; selecting one transitions into its responsive lesson reader. Reader settings include system/light/dark/daylight appearance, font size and type, and paragraph indentation. Preferences and lesson progress are saved in the browser. Google Fonts and the Markdown, DOMPurify, and Mermaid readers are loaded from their CDNs. The lesson catalog is generated from `topics/*.md` and the matching lesson directories.
 
 ## Learning tracks
 
@@ -70,6 +70,8 @@ python3 -m http.server 4173
 ```
 
 Open `http://localhost:4173/`. Run `node scripts/build-site.mjs` again whenever repository Markdown or module directories change.
+
+Run the site tests with `node --test tests/*.test.mjs`.
 
 GitHub Pages deployment is handled by [`.github/workflows/pages.yml`](./.github/workflows/pages.yml). Pushing changes to `main` rebuilds and deploys the `site/` directory.
 
