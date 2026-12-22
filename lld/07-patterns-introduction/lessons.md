@@ -1,4 +1,4 @@
-# Design Patterns Introduction — Lesson Notes
+# Design Patterns Introduction
 
 ## Chapter orientation
 

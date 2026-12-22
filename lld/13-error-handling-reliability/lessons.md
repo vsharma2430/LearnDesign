@@ -1,4 +1,4 @@
-# Error Handling and Reliability — Lesson Notes
+# Error Handling and Reliability
 
 ## Chapter orientation
 

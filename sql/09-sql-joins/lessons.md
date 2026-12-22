@@ -12,13 +12,13 @@
 
 ### Chapter map
 
-1. **1. Join Fundamentals** — predict cardinality from the key relationships.
-2. **2. INNER JOIN** — keep only matched pairs.
-3. **3. LEFT JOIN** — preserve every left row, even without a match.
-4. **4. RIGHT and FULL JOIN** — preserve right-side or both-side unmatched rows.
-5. **5. SELF JOIN** — give one table two distinct roles.
-6. **6. CROSS JOIN** — deliberately produce every pair.
-7. **7. Unmatched Rows and Duplicate Results** — detect `NULL`-extended rows and fan-out.
+1. **Join Fundamentals** — predict cardinality from the key relationships.
+2. **INNER JOIN** — keep only matched pairs.
+3. **LEFT JOIN** — preserve every left row, even without a match.
+4. **RIGHT and FULL JOIN** — preserve right-side or both-side unmatched rows.
+5. **SELF JOIN** — give one table two distinct roles.
+6. **CROSS JOIN** — deliberately produce every pair.
+7. **Unmatched Rows and Duplicate Results** — detect `NULL`-extended rows and fan-out.
 
 
 ## 1. Join Fundamentals

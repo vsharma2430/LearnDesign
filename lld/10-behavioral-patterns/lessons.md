@@ -1,4 +1,4 @@
-# Behavioral Patterns — Lesson Notes
+# Behavioral Patterns
 
 ## Chapter orientation
 

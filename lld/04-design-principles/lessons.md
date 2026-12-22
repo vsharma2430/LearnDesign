@@ -1,4 +1,4 @@
-# Design Principles — Lesson Notes
+# Design Principles
 
 ## Chapter orientation
 

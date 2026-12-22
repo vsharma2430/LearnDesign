@@ -1,4 +1,4 @@
-# Dependency Management and Extensibility — Lesson Notes
+# Dependency Management and Extensibility
 
 ## Chapter orientation
 

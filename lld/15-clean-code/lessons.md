@@ -1,4 +1,4 @@
-# Clean Code for LLD — Lesson Notes
+# Clean Code for LLD
 
 ## Chapter orientation
 

@@ -12,13 +12,13 @@
 
 ### Chapter map
 
-1. **1. SELECT** — project columns and expressions without changing source rows.
-2. **2. WHERE** — retain rows whose predicates evaluate to true.
-3. **3. ORDER BY** — define a stable, explicit result order.
-4. **4. LIMIT** — cap a result only after defining which rows come first.
-5. **5. DISTINCT** — remove duplicate projected rows, not duplicates by an unstated key.
-6. **6. Aliases** — name expressions and distinguish table roles.
-7. **7. SQL Execution Order** — understand why clause order in the text differs from logical evaluation.
+1. **SELECT** — project columns and expressions without changing source rows.
+2. **WHERE** — retain rows whose predicates evaluate to true.
+3. **ORDER BY** — define a stable, explicit result order.
+4. **LIMIT** — cap a result only after defining which rows come first.
+5. **DISTINCT** — remove duplicate projected rows, not duplicates by an unstated key.
+6. **Aliases** — name expressions and distinguish table roles.
+7. **SQL Execution Order** — understand why clause order in the text differs from logical evaluation.
 
 
 ## 1. SELECT

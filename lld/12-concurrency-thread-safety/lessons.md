@@ -1,4 +1,4 @@
-# Concurrency and Thread Safety — Lesson Notes
+# Concurrency and Thread Safety
 
 ## Chapter orientation
 

@@ -1,4 +1,4 @@
-# LLD Interview Approach — Lesson Notes
+# LLD Interview Approach
 
 ## Chapter orientation
 
