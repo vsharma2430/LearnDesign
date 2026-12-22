@@ -1,4 +1,4 @@
-# SOLID Principles — Lesson Notes
+# SOLID Principles
 
 ## Chapter orientation
 

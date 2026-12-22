@@ -12,11 +12,11 @@
 
 ### Chapter map
 
-1. **1. What Is a Transaction?** — make a multi-statement business change all-or-nothing.
-2. **2. ACID in Depth** — connect transaction guarantees to checks and recovery.
-3. **3. Isolation Anomalies** — predict what two overlapping transactions can observe.
-4. **4. Locking and MVCC** — compare waiting on conflicts with reading snapshots.
-5. **5. Deadlocks** — identify cycles and retry safely.
+1. **What Is a Transaction?** — make a multi-statement business change all-or-nothing.
+2. **ACID in Depth** — connect transaction guarantees to checks and recovery.
+3. **Isolation Anomalies** — predict what two overlapping transactions can observe.
+4. **Locking and MVCC** — compare waiting on conflicts with reading snapshots.
+5. **Deadlocks** — identify cycles and retry safely.
 
 
 ## 1. What Is a Transaction?

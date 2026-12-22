@@ -12,12 +12,12 @@
 
 ### Chapter map
 
-1. **1. WHERE and HAVING** — filter source rows before grouping and groups after aggregation.
-2. **2. GROUP BY** — define exactly what one output row represents.
-3. **3. Aggregate Functions** — account for `NULL` inputs and empty groups.
-4. **4. COUNT Versus COUNT(*)** — count rows or non-`NULL` values intentionally.
-5. **5. NULL Handling** — use three-valued predicates and explicit fallback rules.
-6. **6. Filtering and Aggregation Interview Problems** — state grain, edge cases, and output before coding.
+1. **WHERE and HAVING** — filter source rows before grouping and groups after aggregation.
+2. **GROUP BY** — define exactly what one output row represents.
+3. **Aggregate Functions** — account for `NULL` inputs and empty groups.
+4. **COUNT Versus COUNT(*)** — count rows or non-`NULL` values intentionally.
+5. **NULL Handling** — use three-valued predicates and explicit fallback rules.
+6. **Filtering and Aggregation Interview Problems** — state grain, edge cases, and output before coding.
 
 
 ## 1. WHERE and HAVING

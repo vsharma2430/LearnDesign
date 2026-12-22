@@ -12,11 +12,11 @@
 
 ### Chapter map
 
-1. **1. Why Indexes Are Used** — compare a scan with a selective lookup.
-2. **2. Clustered and Non-Clustered Indexes** — separate row organization from secondary lookup structures.
-3. **3. Composite and Covering Indexes** — match key order to real predicates and projections.
-4. **4. B-Tree and Hash Structures** — choose by equality, range, ordering, and engine support.
-5. **5. Write, Read, and Storage Trade-Offs** — account for maintenance, size, and changing plans.
+1. **Why Indexes Are Used** — compare a scan with a selective lookup.
+2. **Clustered and Non-Clustered Indexes** — separate row organization from secondary lookup structures.
+3. **Composite and Covering Indexes** — match key order to real predicates and projections.
+4. **B-Tree and Hash Structures** — choose by equality, range, ordering, and engine support.
+5. **Write, Read, and Storage Trade-Offs** — account for maintenance, size, and changing plans.
 
 
 ## 1. Why Indexes Are Used

@@ -1,4 +1,4 @@
-# Architectural and Practical Patterns — Lesson Notes
+# Architectural and Practical Patterns
 
 ## Chapter orientation
 

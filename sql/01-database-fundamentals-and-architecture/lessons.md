@@ -12,11 +12,11 @@
 
 ### Chapter map
 
-1. **1. Why Databases Exist** — shared durable state, integrity rules, and concurrent access.
-2. **2. Types of Databases** — choose a data model that matches the questions the application asks.
-3. **3. Relational Databases Versus NoSQL** — compare transactions, query flexibility, and scaling costs.
-4. **4. Database Architecture** — follow a request through planning, execution, storage, and recovery.
-5. **5. OLTP Versus OLAP** — protect short business transactions from large analytical scans.
+1. **Why Databases Exist** — shared durable state, integrity rules, and concurrent access.
+2. **Types of Databases** — choose a data model that matches the questions the application asks.
+3. **Relational Databases Versus NoSQL** — compare transactions, query flexibility, and scaling costs.
+4. **Database Architecture** — follow a request through planning, execution, storage, and recovery.
+5. **OLTP Versus OLAP** — protect short business transactions from large analytical scans.
 
 
 ## 1. Why Databases Exist

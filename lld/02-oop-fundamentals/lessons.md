@@ -1,4 +1,4 @@
-# OOP Fundamentals — Lessons
+# OOP Fundamentals
 
 ## Chapter orientation
 

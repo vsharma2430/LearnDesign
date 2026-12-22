@@ -1,4 +1,4 @@
-# Creational Design Patterns — Lesson Notes
+# Creational Patterns
 
 ## Chapter orientation
 

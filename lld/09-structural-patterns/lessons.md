@@ -1,4 +1,4 @@
-# Structural Patterns — Lesson Notes
+# Structural Patterns
 
 ## Chapter orientation
 

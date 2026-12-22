@@ -1,4 +1,4 @@
-# Class Relationships — Lessons
+# Class Relationships
 
 ## Chapter orientation
 

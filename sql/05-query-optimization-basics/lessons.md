@@ -12,12 +12,12 @@
 
 ### Chapter map
 
-1. **1. How a Database Executes a Query** — distinguish logical SQL from physical operators.
-2. **2. Reading Execution Plans** — find row-estimate errors, repeated work, and spills.
-3. **3. How Indexes Affect Queries** — test selectivity, ordering, and index eligibility.
-4. **4. Identify Expensive Operations** — separate query work from waits and resource bottlenecks.
-5. **5. Relate Query Shape to Access Paths** — preserve meaning while enabling efficient access.
-6. **6. Validate Changes** — compare like-for-like workloads and guard against regressions.
+1. **How a Database Executes a Query** — distinguish logical SQL from physical operators.
+2. **Reading Execution Plans** — find row-estimate errors, repeated work, and spills.
+3. **How Indexes Affect Queries** — test selectivity, ordering, and index eligibility.
+4. **Identify Expensive Operations** — separate query work from waits and resource bottlenecks.
+5. **Relate Query Shape to Access Paths** — preserve meaning while enabling efficient access.
+6. **Validate Changes** — compare like-for-like workloads and guard against regressions.
 
 
 ## 1. How a Database Executes a Query

@@ -12,13 +12,13 @@
 
 ### Chapter map
 
-1. **1. Subqueries** — return a scalar or relation to filter/compute another result.
-2. **2. Correlated Subqueries** — express a per-row existence or comparison test.
-3. **3. Common Table Expressions** — name query steps and traverse recursive relationships.
-4. **4. CASE Statements** — categorize values with ordered conditions.
-5. **5. Window Functions** — calculate across related rows without collapsing them.
-6. **6. Ranking Functions** — define how ties affect row positions.
-7. **7. Views** — distinguish a stored query definition from stored result data.
+1. **Subqueries** — return a scalar or relation to filter/compute another result.
+2. **Correlated Subqueries** — express a per-row existence or comparison test.
+3. **Common Table Expressions** — name query steps and traverse recursive relationships.
+4. **CASE Statements** — categorize values with ordered conditions.
+5. **Window Functions** — calculate across related rows without collapsing them.
+6. **Ranking Functions** — define how ties affect row positions.
+7. **Views** — distinguish a stored query definition from stored result data.
 
 
 ## 1. Subqueries

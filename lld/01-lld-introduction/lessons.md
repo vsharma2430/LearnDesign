@@ -1,4 +1,4 @@
-# LLD Introduction — Lesson Notes
+# LLD Introduction
 
 ## Chapter orientation
 

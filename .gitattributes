@@ -1,0 +1,28 @@
+# Normalize text files and keep generated/handwritten diffs consistent across platforms.
+* text=auto eol=lf
+
+# Source and documentation
+*.md text diff=markdown
+*.html text diff=html
+*.css text diff=css
+*.js text diff=javascript
+*.mjs text diff=javascript
+*.json text
+*.svg text diff=html
+*.yml text
+*.yaml text
+*.gitignore text
+*.gitattributes text
+
+# Prevent static-site assets and generated formats from skewing repository language statistics.
+*.html linguist-detectable=false
+*.css linguist-detectable=false
+*.svg linguist-detectable=false
+
+# Binary files
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary

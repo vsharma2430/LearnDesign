@@ -12,13 +12,13 @@
 
 ### Chapter map
 
-1. **1. SQL Optimization Techniques** — select a technique for a measured access pattern.
-2. **2. Reading Execution Plans** — follow estimated and actual work from inputs to result.
-3. **3. How Indexes Affect Queries** — weigh selectivity and ordering against maintenance.
-4. **4. Slow Query Analysis** — separate plan cost from waits, contention, and capacity.
-5. **5. Common Interview Patterns** — define top-N, ranking, running-total, and duplicate semantics.
-6. **6. Interview Answer Framework** — make assumptions and validation visible.
-7. **7. SQL Cheat Sheet Review** — recall clause order, join, aggregate, and window behavior.
+1. **SQL Optimization Techniques** — select a technique for a measured access pattern.
+2. **Reading Execution Plans** — follow estimated and actual work from inputs to result.
+3. **How Indexes Affect Queries** — weigh selectivity and ordering against maintenance.
+4. **Slow Query Analysis** — separate plan cost from waits, contention, and capacity.
+5. **Common Interview Patterns** — define top-N, ranking, running-total, and duplicate semantics.
+6. **Interview Answer Framework** — make assumptions and validation visible.
+7. **SQL Cheat Sheet Review** — recall clause order, join, aggregate, and window behavior.
 
 
 ## 1. SQL Optimization Techniques

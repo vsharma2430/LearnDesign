@@ -1,4 +1,4 @@
-# UML Diagrams — Lesson Notes
+# UML Diagrams
 
 ## Chapter orientation
 

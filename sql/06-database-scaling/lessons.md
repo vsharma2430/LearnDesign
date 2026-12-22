@@ -12,12 +12,12 @@
 
 ### Chapter map
 
-1. **1. Replication and Read Replicas** — add copies for availability or read capacity, then manage freshness.
-2. **2. Partitioning** — prune or maintain subsets while preserving one logical table.
-3. **3. Sharding** — route independently owned data to multiple servers.
-4. **4. Consistency Trade-offs** — state which reads may be stale and which writes need coordination.
-5. **5. Database Bottlenecks** — scale the resource that measurements show is saturated.
-6. **6. Scaling Interview Framework** — grow from query fixes toward distributed complexity only as needed.
+1. **Replication and Read Replicas** — add copies for availability or read capacity, then manage freshness.
+2. **Partitioning** — prune or maintain subsets while preserving one logical table.
+3. **Sharding** — route independently owned data to multiple servers.
+4. **Consistency Trade-offs** — state which reads may be stale and which writes need coordination.
+5. **Database Bottlenecks** — scale the resource that measurements show is saturated.
+6. **Scaling Interview Framework** — grow from query fixes toward distributed complexity only as needed.
 
 
 ## 1. Replication and Read Replicas

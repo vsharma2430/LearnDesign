@@ -12,10 +12,10 @@
 
 ### Chapter map
 
-1. **1. Relational Model** — define row grain, keys, and relationship cardinality.
-2. **2. Normalization** — put each fact where its dependencies can be enforced once.
-3. **3. Denormalization** — trade synchronization work for a measured read benefit.
-4. **4. Schema Design Workflow** — turn requirements into constraints and migration steps.
+1. **Relational Model** — define row grain, keys, and relationship cardinality.
+2. **Normalization** — put each fact where its dependencies can be enforced once.
+3. **Denormalization** — trade synchronization work for a measured read benefit.
+4. **Schema Design Workflow** — turn requirements into constraints and migration steps.
 
 
 ## 1. Relational Model
