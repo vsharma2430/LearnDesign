@@ -1,13 +1,16 @@
 import assert from "node:assert/strict";
+import { execFile } from "node:child_process";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
+import { promisify } from "node:util";
 import vm from "node:vm";
 
 const repositoryRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const readSiteFile = (file) => readFile(path.join(repositoryRoot, "site", file), "utf8");
 const appScript = await readSiteFile("assets/app.js");
+const execFileAsync = promisify(execFile);
 
 const renderCatalog = async (response) => {
   const trackGrid = { innerHTML: "" };
@@ -60,6 +63,88 @@ test("shows the catalog request failure instead of leaving topics loading", asyn
 
   assert.match(html, /role="alert"/);
   assert.match(html, /Catalog request failed \(503\)/);
+});
+
+test("handles malformed catalog payloads and network errors safely", async () => {
+  for (const response of [
+    { ok: true, json: async () => ({ tracks: null }) },
+    { ok: true, json: async () => ({ tracks: {} }) },
+  ]) {
+    const html = await renderCatalog(response);
+    assert.match(html, /role="alert"/);
+    assert.match(html, /The topic catalog is empty\./);
+  }
+
+  const rejected = await (async () => {
+    const trackGrid = { innerHTML: "" };
+    const context = {
+      document: {
+        querySelector() {
+          return trackGrid;
+        },
+      },
+      fetch: async () => {
+        throw new Error("Network <offline>");
+      },
+    };
+    vm.runInNewContext(appScript, context, { filename: "site/assets/app.js" });
+    await new Promise((resolve) => setImmediate(resolve));
+    return trackGrid.innerHTML;
+  })();
+
+  assert.match(rejected, /role="alert"/);
+  assert.match(rejected, /Network &lt;offline&gt;/);
+});
+
+test("renders catalog tracks with missing optional fields without unsafe fallbacks", async () => {
+  const html = await renderCatalog({
+    ok: true,
+    json: async () => ({
+      tracks: [
+        { id: "malformed", title: "   ", description: null, modules: null },
+      ],
+    }),
+  });
+
+  assert.match(html, /Untitled topic/);
+  assert.match(html, /0 lessons/);
+  assert.doesNotMatch(html, /null|undefined/);
+  assert.match(html, /href="reader\.html\?track=malformed"/);
+});
+
+test("builds a valid, complete catalog and copies every lesson file", async () => {
+  await execFileAsync(process.execPath, ["scripts/build-site.mjs"], {
+    cwd: repositoryRoot,
+  });
+
+  const catalog = JSON.parse(await readSiteFile("content/catalog.json"));
+  assert.ok(Array.isArray(catalog.tracks));
+  assert.equal(catalog.tracks.length, 5);
+
+  const ids = new Set();
+  let lessonCount = 0;
+  for (const track of catalog.tracks) {
+    assert.equal(typeof track.id, "string");
+    assert.ok(track.id.length > 0);
+    assert.equal(typeof track.title, "string");
+    assert.ok(track.title.length > 0);
+    assert.equal(typeof track.description, "string");
+    assert.ok(track.description.length > 0);
+    assert.ok(Array.isArray(track.modules));
+    assert.ok(track.modules.length > 0);
+    for (const lesson of track.modules) {
+      assert.equal(typeof lesson.id, "string");
+      assert.ok(!ids.has(lesson.id), `duplicate lesson id: ${lesson.id}`);
+      ids.add(lesson.id);
+      assert.equal(typeof lesson.title, "string");
+      assert.ok(lesson.title.length > 0);
+      assert.equal(typeof lesson.path, "string");
+      await readFile(path.join(repositoryRoot, "site", lesson.path), "utf8");
+      lessonCount += 1;
+    }
+  }
+
+  assert.equal(lessonCount, 80);
 });
 
 test("keeps the home page topic-only and credits Vaibhav at the bottom", async () => {

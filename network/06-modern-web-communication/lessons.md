@@ -1,5 +1,11 @@
 # Modern Web Communication
 
+## Chapter orientation
+
+> **The central question:** Which communication pattern matches update frequency, delivery guarantees, and browser or device constraints?
+
+Compare request-response, streaming, and bidirectional protocols by state, backpressure, reconnect, and replay requirements.
+
 ## Communication patterns
 
 | Pattern | Client/server flow | Typical use | Trade-off |

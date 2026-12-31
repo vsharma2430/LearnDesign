@@ -1,5 +1,11 @@
 # Inter-Process Communication (IPC)
 
+## Chapter orientation
+
+> **The central question:** How should independent processes exchange data or signals without losing ordering, synchronization, or resource ownership?
+
+Compare mechanism semantics, copy cost, naming, access control, and failure behavior. (IPC)
+
 ## IPC models
 
 IPC lets processes exchange data or events. **Shared-memory** models expose a common mapped region; **message passing** transfers discrete or stream data through the OS. Every IPC design needs a synchronization and ownership contract.

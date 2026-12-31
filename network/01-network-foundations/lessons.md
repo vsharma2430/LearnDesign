@@ -1,5 +1,11 @@
 # Network Foundations
 
+## Chapter orientation
+
+> **The central question:** How does a layered protocol stack turn application intent into link-local frames and routed packets?
+
+Trace names, addresses, ports, headers, and data units across each boundary, and distinguish a model from a particular implementation.
+
 ## 1. Network basics
 
 A **computer network** is a set of hosts and intermediary devices that exchange data using agreed protocols. A protocol defines syntax (how data is encoded), semantics (what messages mean), and timing. Networks differ in scale: a PAN or LAN might serve a person or building, a MAN a city, and a WAN several sites or the whole internet. The internet is a network of networks, not one owned network.

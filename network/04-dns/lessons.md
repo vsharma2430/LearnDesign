@@ -1,5 +1,11 @@
 # DNS
 
+## Chapter orientation
+
+> **The central question:** How does DNS resolve names to records and what consistency does that resolution provide?
+
+Separate lookup delegation, caching, record semantics, TTL, and propagation from the routing that follows resolution.
+
 ## Why DNS exists
 
 DNS is a distributed, hierarchical system that translates names into resource records, primarily A/AAAA addresses and service metadata. Names are easier for humans and allow infrastructure addresses to change. DNS is namespace and lookup infrastructure; routing still happens through IP.

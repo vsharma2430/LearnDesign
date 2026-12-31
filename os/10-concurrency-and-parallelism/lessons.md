@@ -1,5 +1,11 @@
 # Concurrency and Parallelism
 
+## Chapter orientation
+
+> **The central question:** How do concurrent tasks relate to hardware parallelism, synchronization, and observable speedup?
+
+Separate logical overlap from physical execution and use Amdahl's or workload-specific limits when explaining scaling.
+
 ## Execution models
 
 ### Concurrency versus parallelism

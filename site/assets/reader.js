@@ -74,15 +74,16 @@ const renderProgress = () => {
 
 const renderNavigation = () => {
   navigation.innerHTML = catalog.tracks.map((track) => {
-    const trackLessons = track.modules.map((lesson) => {
+    const modules = Array.isArray(track.modules) ? track.modules : [];
+    const trackLessons = modules.map((lesson) => {
       const selected = lesson.id === lessons[currentIndex]?.id;
       return `<a class="lesson-nav-link${selected ? " is-active" : ""}" href="?lesson=${encodeURIComponent(lesson.id)}" data-lesson-id="${escapeHTML(lesson.id)}"${selected ? ' aria-current="page"' : ""}>
         <span class="lesson-check" aria-hidden="true"></span><span>${escapeHTML(lesson.title)}</span>
       </a>`;
     }).join("");
-    const open = track.modules.some((lesson) => lesson.id === lessons[currentIndex]?.id);
+    const open = modules.some((lesson) => lesson.id === lessons[currentIndex]?.id);
     return `<details class="lesson-nav-track"${open ? " open" : ""}>
-      <summary><span>${escapeHTML(track.title)}</span><small>${track.modules.length}</small></summary>
+      <summary><span>${escapeHTML(track.title)}</span><small>${modules.length}</small></summary>
       <div class="lesson-nav-items">${trackLessons}</div>
     </details>`;
   }).join("");
@@ -156,7 +157,10 @@ const renderMermaidDiagrams = async () => {
 const renderLesson = async () => {
   const lesson = lessons[currentIndex];
   if (!lesson) throw new Error("The requested lesson does not exist in this catalog.");
-  currentTrack = catalog.tracks.find((track) => track.modules.some((module) => module.id === lesson.id));
+  currentTrack = catalog.tracks.find((track) => (
+    Array.isArray(track.modules) && track.modules.some((module) => module.id === lesson.id)
+  ));
+  if (!currentTrack) throw new Error("The lesson does not belong to a track in this catalog.");
   trackLessonIndex = currentTrack.modules.findIndex((module) => module.id === lesson.id);
   const response = await fetch(lesson.path);
   if (!response.ok) throw new Error(`Could not load "${lesson.title}" (${response.status}).`);
@@ -207,16 +211,18 @@ const initialize = async () => {
     const response = await fetch("content/catalog.json");
     if (!response.ok) throw new Error(`Lesson catalog request failed (${response.status}).`);
     catalog = await response.json();
-    lessons = catalog.tracks.flatMap((track) => track.modules);
+    if (!Array.isArray(catalog.tracks)) throw new Error("The lesson catalog has an invalid format.");
+    lessons = catalog.tracks.flatMap((track) => Array.isArray(track.modules) ? track.modules : []);
     if (!lessons.length) throw new Error("The lesson catalog is empty.");
     loadProgress();
 
     const queryLesson = new URLSearchParams(window.location.search).get("lesson");
     const queryTrack = new URLSearchParams(window.location.search).get("track");
     const selectedTrack = catalog.tracks.find((track) => track.id === queryTrack);
+    const firstTrackLesson = Array.isArray(selectedTrack?.modules) ? selectedTrack.modules[0]?.id : undefined;
     const selectedLesson = lessons.some((lesson) => lesson.id === queryLesson)
       ? queryLesson
-      : selectedTrack?.modules[0].id
+      : firstTrackLesson
         || (lessons.some((lesson) => lesson.id === progress.lastLesson) ? progress.lastLesson : lessons[0].id);
     await loadLesson(selectedLesson);
   } catch (error) {

@@ -1,5 +1,11 @@
 # IP Addressing and Routing
 
+## Chapter orientation
+
+> **The central question:** How does an IP address identify a network scope, and how does a router choose the next hop?
+
+Combine CIDR notation, longest-prefix matching, address state, gateways, and route differences into a complete delivery trace.
+
 ## Addressing
 
 An IP address identifies a device interface at the network layer, not every application or process. **IPv4** has 32 bits, displayed as four dotted-decimal octets (for example `10.24.7.19`). It is limited in available unicast space and normally uses subnet masks or CIDR. **IPv6** has 128 bits, displayed as hexadecimal groups (for example `2001:db8::/32`), and provides a much larger address space plus features such as stateless configuration. It does not translate the need for network security or routing policy; it changes addressing and header format.
@@ -15,7 +21,7 @@ Public addresses are routable in the relevant internet context; private and loca
 
 ### CIDR and subnetting
 
-CIDR notation is `<address>/<prefix length>`. `/24` means 24 network bits and 8 host bits: 256 addresses, but IPv4 conventionally has 2 reserved endpoints, so 254 usable unicast addresses in a simple subnet. `/26` provides 64 addresses or 62 usable endpoints. Subnets should reflect failure domains, security boundaries, and routing scale—not merely convenience.
+CIDR notation is `<address>/<prefix length>`. `/24` means 24 network bits and 8 host bits: 256 addresses, but a conventional IPv4 subnet reserves 2 endpoints, so 254 usable unicast addresses. `/26` provides 64 addresses or 62 usable endpoints. IPv6 and special cases such as `/31` or `/32` use different rules. Subnets should reflect failure domains, security boundaries, and routing scale—not merely convenience.
 
 Example: divide `10.0.0.0/24` into four `/26` subnets:
 

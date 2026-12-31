@@ -1,5 +1,11 @@
 # Linux and Interview Preparation
 
+## Chapter orientation
+
+> **The central question:** How do Linux process, memory, IPC, storage, and scheduling concepts appear in concise technical answers?
+
+Anchor each answer to observable behavior, kernel or library boundaries, and one important trade-off.
+
 ## Processes and communication in Linux
 
 ### `fork` versus `exec`
@@ -23,7 +29,7 @@ flowchart LR
 
 A **zombie** is a terminated child whose exit status has not been reaped by its parent. It no longer uses CPU or address space but retains process-table state.
 
-An **orphan** has a parent that exited. It is reparented to a subreaper or PID 1/system service that should reap it. Init processes should never let such children leak.
+An **orphan** has a parent that exited. It is reparented to a subreaper or the system's service manager/PID 1, which is responsible for reaping its exit status. A well-managed init system must not leave orphaned processes unreaped.
 
 Use `wait`/`waitpid` and handle `SIGCHLD` correctly. Avoid calling unsafe or blocking operations from signal handlers.
 

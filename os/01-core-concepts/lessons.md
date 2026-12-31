@@ -1,5 +1,11 @@
 # Operating System Core Concepts
 
+## Chapter orientation
+
+> **The central question:** How does the operating system turn limited hardware resources into isolated, dependable abstractions for applications?
+
+Trace each resource from its hardware mechanism to the policy and system-call API that applications use. Pay attention to privilege boundaries, failure effects, and the cost of crossing between user and kernel modes.
+
 ## 1. What an operating system is
 
 An **operating system (OS)** is the privileged software layer that manages hardware, arbitrates resource use, and provides applications with stable abstractions. Hardware supplies CPU, memory, devices, and storage; the OS supplies processes, virtual memory, files, sockets, and protection.

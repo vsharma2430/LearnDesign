@@ -1,5 +1,11 @@
 # Synchronization and Concurrency
 
+## Chapter orientation
+
+> **The central question:** How can independent execution share state safely while preserving progress and predictable semantics?
+
+Identify shared state, critical sections, ordering requirements, and the effects of interrupts or multiple processors.
+
 ## Correctness and mutual exclusion
 
 ### Race conditions

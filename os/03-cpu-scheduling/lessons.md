@@ -1,5 +1,11 @@
 # CPU Scheduling
 
+## Chapter orientation
+
+> **The central question:** Which scheduling policy gives the desired responsiveness and throughput under a specific workload?
+
+Compare policy decisions with the arrival pattern, preemption rules, and measured latency or utilization goals.
+
 ## Scheduling fundamentals
 
 Scheduling selects which runnable task receives a CPU. It is needed because multiple tasks compete for limited processors and because I/O, interrupts, priorities, fairness, and deadlines require arbitration.

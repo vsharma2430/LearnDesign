@@ -1,4 +1,4 @@
-import { cp, mkdir, readFile, readdir, writeFile } from "node:fs/promises";
+import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -50,6 +50,7 @@ const topicFiles = (await readdir(topicDirectory))
   });
 const tracks = [];
 
+await rm(docsRoot, { recursive: true, force: true });
 await mkdir(docsRoot, { recursive: true });
 
 for (const topicFile of topicFiles) {
