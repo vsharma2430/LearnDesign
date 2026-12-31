@@ -1,5 +1,11 @@
 # HTTP and HTTPS
 
+## Chapter orientation
+
+> **The central question:** How do HTTP semantics and TLS properties combine to create a safe, cacheable, and retryable web request?
+
+Trace the request lifecycle, representation, security boundary, and retry behavior rather than treating a status code or transport as the whole protocol.
+
 ## HTTP fundamentals
 
 HTTP is an application protocol where a client sends a request and a server sends a response. A request has a method, target, HTTP version, headers, optional body, and for HTTP/2 or /3 is transported through protocol frames rather than original text lines. A response has status, headers, optional body, and metadata such state and caching policy.

@@ -1,5 +1,11 @@
 # Networking Interview Preparation
 
+## Chapter orientation
+
+> **The central question:** Can you explain network behavior precisely, trace it step by step, and state the relevant trade-offs?
+
+Review concepts in packet traces rather than isolated definitions, and qualify guarantees by protocol and application behavior.
+
 ## Review plan
 
 Use a five-part interview structure: define concepts, explain the packet/message lifecycle, compare alternatives, apply a scenario, and state trade-offs. Do not claim a protocol guarantees behavior it leaves to application code.
@@ -57,7 +63,7 @@ sequenceDiagram
 |---|---|---|
 | Polling | Updates are rare/simple compatibility | Empty load and latency |
 | Long polling | Moderately frequent update and broad HTTP compatibility | Timeouts/reconnect |
-| SSE | Server sends UTF-8 events | Reconnect/curser/replay |
+| SSE | Server sends UTF-8 events | Reconnect/cursor/replay |
 | WebSocket | Frequent bidirectional data | State, backpressure, reconnect |
 | TCP | Ordered loss-sensitive bytes | Head-of-line/latency/recovery |
 | UDP | Datagram/flexible real-time | Application-level loss/reordering |

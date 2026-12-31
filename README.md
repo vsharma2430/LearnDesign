@@ -3,7 +3,7 @@
 [![GitHub Pages](https://img.shields.io/badge/Open-Learning%20Site-blue)](https://vsharma2430.github.io/LearnDesign/)
 [![Node tests](https://img.shields.io/badge/Tests-node--test-brightgreen)](./tests/site.test.mjs)
 
-A structured, self-paced repository for learning computer science foundations, database concepts, and high- and low-level system design.
+A structured, self-paced repository for learning computer science foundations, database concepts, and high-level and low-level system design.
 
 **[Open the interactive learning site](https://vsharma2430.github.io/LearnDesign/)**
 

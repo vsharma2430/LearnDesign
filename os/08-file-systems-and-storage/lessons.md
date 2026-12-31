@@ -1,5 +1,11 @@
 # File Systems and Storage
 
+## Chapter orientation
+
+> **The central question:** How does the OS organize persistent data, enforce a namespace, and maintain integrity across crashes and device failures?
+
+Follow an operation from an application API through caching, file-system metadata, allocation, and the storage device.
+
 ## File-system fundamentals
 
 A file system maps names to persistent objects and coordinates allocation, metadata, access control, caching, and crash recovery. Typical operations include create, open, read, write, seek, truncate, fsync, close, unlink, and directory lookup.

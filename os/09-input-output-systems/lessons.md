@@ -1,5 +1,11 @@
 # Input/Output Systems
 
+## Chapter orientation
+
+> **The central question:** How should the OS move data between applications and devices with bounded latency and correct ordering?
+
+Distinguish interrupt, DMA, buffering, polling, and device-driver responsibilities before comparing I/O policies.
+
 ## I/O mechanisms
 
 ### Interrupts

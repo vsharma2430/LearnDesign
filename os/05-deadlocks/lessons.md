@@ -1,5 +1,11 @@
 # Deadlocks
 
+## Chapter orientation
+
+> **The central question:** How can resource requests become permanently blocked, and which policy should prevent or recover from that state?
+
+Model allocations and outstanding requests explicitly before choosing prevention, avoidance, detection, or recovery.
+
 ## Understanding deadlocks
 
 A **deadlock** is a set of tasks permanently blocked because each waits for resources held by another. A cycle may involve one task and a resource (a self-dependency) or many tasks.

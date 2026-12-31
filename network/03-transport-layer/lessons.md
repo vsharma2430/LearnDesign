@@ -1,5 +1,11 @@
 # Transport Layer
 
+## Chapter orientation
+
+> **The central question:** Which delivery semantics should an application rely on, and what work remains in the transport and application layers?
+
+Compare ports, connection state, loss recovery, flow control, congestion control, and application-level exactly-once behavior.
+
 ## Ports and socket endpoints
 
 The transport layer multiplexes data for applications. A **port** is a 16-bit number identifying an application endpoint, while a **socket** is the transport endpoint associated with protocol, local address/port, and for connections the remote address/port. Ports 0–1023 are well-known/system ports, 1024–49151 registered, and 49152–65535 commonly dynamic. Port numbers do not by themselves identify security; firewall policy and process ownership still matter.

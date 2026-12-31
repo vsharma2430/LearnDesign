@@ -9,12 +9,15 @@ const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (character) => (
 }[character]));
 
 const renderTrack = (track, index) => {
-  return `<a class="topic-card track-variant-${index % 5}" href="reader.html?track=${encodeURIComponent(track.id)}" aria-label="Explore ${escapeHTML(track.title)}, ${track.modules.length} lessons">
+  const modules = Array.isArray(track.modules) ? track.modules : [];
+  const title = typeof track.title === "string" && track.title.trim() ? track.title : "Untitled topic";
+  const description = typeof track.description === "string" ? track.description : "";
+  return `<a class="topic-card track-variant-${index % 5}" href="reader.html?track=${encodeURIComponent(track.id)}" aria-label="Explore ${escapeHTML(title)}, ${modules.length} lessons">
     <span class="topic-card-icon" aria-hidden="true">${["↔", "⌘", "▤", "◈", "⌗"][index % 5]}</span>
     <span class="topic-card-content">
-      <span class="topic-card-title">${escapeHTML(track.title)}</span>
-      <span class="topic-card-description">${escapeHTML(track.description)}</span>
-      <span class="topic-card-count">${track.modules.length} lessons <span aria-hidden="true">↗</span></span>
+      <span class="topic-card-title">${escapeHTML(title)}</span>
+      <span class="topic-card-description">${escapeHTML(description)}</span>
+      <span class="topic-card-count">${modules.length} lessons <span aria-hidden="true">↗</span></span>
     </span>
     <span class="topic-card-arrow" aria-hidden="true">→</span>
   </a>`;

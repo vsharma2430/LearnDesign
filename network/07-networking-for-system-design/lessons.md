@@ -1,5 +1,11 @@
 # Networking for System Design
 
+## Chapter orientation
+
+> **The central question:** Where do network boundaries, latency, failures, and retries affect a distributed service's behavior?
+
+Identify each hop and trust boundary, then state the timeout, consistency, recovery, and observability choice at that boundary.
+
 ## Network components
 
 A system design must identify every network boundary: client-to-DNS, DNS-to-edge, edge-to-load balancer, load balancer-to-service, service-to-cache/database, service-to-queue, and cross-region links. Different boundaries have distinct latency, failure, trust, encryption, and observability.

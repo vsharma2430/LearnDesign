@@ -1,5 +1,11 @@
 # Memory Management
 
+## Chapter orientation
+
+> **The central question:** How does virtual memory create isolation and capacity while keeping the common working set fast?
+
+Separate address translation, allocation, protection, swapping, and replacement, then connect each to observed performance.
+
 ## Address spaces and allocation
 
 **Logical/virtual addresses** are interpreted through mappings; **physical addresses** identify RAM or devices. A CPU converts virtual addresses with MMU hardware and page tables. Some systems also use segmentation or direct addresses.

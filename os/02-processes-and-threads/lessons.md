@@ -1,5 +1,11 @@
 # Processes and Threads
 
+## Chapter orientation
+
+> **The central question:** How does the operating system represent a unit of execution and protect its state across scheduling and lifecycle changes?
+
+Distinguish process, thread, task, and address-space concepts as you follow creation, scheduling, state transitions, and termination.
+
 ## Processes
 
 ### What is a process?
